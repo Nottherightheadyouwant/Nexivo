@@ -1,23 +1,22 @@
 import emailjs from '@emailjs/browser';
+import { SITE } from '../config/site';
 
 /**
- * Get EmailJS configuration from environment variables or localStorage
+ * EmailJS settings come only from environment variables (set them in Vercel):
+ *   VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID (brochure),
+ *   VITE_EMAILJS_CONTACT_TEMPLATE_ID (contact form), VITE_EMAILJS_PUBLIC_KEY
+ * Until they are set, no email is sent and the forms say so honestly.
  */
-export const getEmailConfig = () => {
-  return {
-    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || localStorage.getItem('nexivo_emailjs_service_id') || '',
-    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || localStorage.getItem('nexivo_emailjs_template_id') || '',
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || localStorage.getItem('nexivo_emailjs_public_key') || '',
-  };
-};
+export const getEmailConfig = () => ({
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
+  contactTemplateId: import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID || '',
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
+});
 
-/**
- * Save EmailJS credentials into localStorage for zero-backend dynamic setup
- */
-export const saveEmailConfig = ({ serviceId, templateId, publicKey }) => {
-  if (serviceId !== undefined) localStorage.setItem('nexivo_emailjs_service_id', serviceId);
-  if (templateId !== undefined) localStorage.setItem('nexivo_emailjs_template_id', templateId);
-  if (publicKey !== undefined) localStorage.setItem('nexivo_emailjs_public_key', publicKey);
+export const isEmailConfigured = () => {
+  const c = getEmailConfig();
+  return Boolean(c.serviceId && c.publicKey && c.templateId);
 };
 
 /**
@@ -25,42 +24,34 @@ export const saveEmailConfig = ({ serviceId, templateId, publicKey }) => {
  */
 export const sendBrochureEmail = async ({ name, email, phone, serviceInterest }) => {
   const config = getEmailConfig();
-  const brochureUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/Nexivo-Services-Brochure-2026.pdf`
-    : 'https://nexivo.in/Nexivo-Services-Brochure-2026.pdf';
+  const brochureUrl = `${SITE.url}${SITE.brochurePath}`;
 
   const templateParams = {
     to_name: name,
     to_email: email,
-    reply_to: 'studio.nexivo@gmail.com',
+    reply_to: SITE.email,
     user_name: name,
     user_email: email,
     user_phone: phone || 'Not provided',
     service_interest: serviceInterest || 'General Services',
     brochure_url: brochureUrl,
     download_link: brochureUrl,
-    agency_email: 'studio.nexivo@gmail.com',
-    agency_phone: '+91 97244 70737',
+    agency_email: SITE.email,
+    agency_phone: SITE.phoneDisplay,
     submission_date: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
   };
 
-  if (!config.serviceId || !config.publicKey) {
-    console.log('[EmailJS Zero-Backend] Credentials pending configuration. Payload prepared:', templateParams);
-    return {
-      success: true,
-      simulated: true,
-      message: 'Lead recorded. EmailJS credentials can be added to .env or Admin settings to deliver live emails.',
-    };
+  if (!config.serviceId || !config.publicKey || !config.templateId) {
+    return { success: true, simulated: true };
   }
 
   try {
     const response = await emailjs.send(
       config.serviceId,
-      config.templateId || 'template_brochure',
+      config.templateId,
       templateParams,
       config.publicKey
     );
-    console.log('[EmailJS Zero-Backend] Email dispatched successfully:', response.status, response.text);
     return { success: true, simulated: false, response };
   } catch (error) {
     console.error('[EmailJS Zero-Backend] Error sending email:', error);
@@ -69,7 +60,7 @@ export const sendBrochureEmail = async ({ name, email, phone, serviceInterest })
 };
 
 /**
- * Sends automated Contact / Lead inquiry email directly to studio.nexivo@gmail.com and client
+ * Sends the contact form enquiry by email (when EmailJS is configured)
  */
 export const sendContactEmail = async ({ name, email, phone, service, message }) => {
   const config = getEmailConfig();
@@ -83,19 +74,19 @@ export const sendContactEmail = async ({ name, email, phone, service, message })
     user_phone: phone,
     service_interest: service,
     user_message: message,
-    agency_email: 'studio.nexivo@gmail.com',
+    agency_email: SITE.email,
     submission_date: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
   };
 
-  if (!config.serviceId || !config.publicKey) {
-    console.log('[EmailJS Zero-Backend] Contact lead prepared:', templateParams);
+  const templateId = config.contactTemplateId || config.templateId;
+  if (!config.serviceId || !config.publicKey || !templateId) {
     return { success: true, simulated: true };
   }
 
   try {
     const response = await emailjs.send(
       config.serviceId,
-      config.templateId || 'template_contact',
+      templateId,
       templateParams,
       config.publicKey
     );

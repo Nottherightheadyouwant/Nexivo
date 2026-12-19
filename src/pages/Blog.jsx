@@ -1,18 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Clock, ArrowRight, User, Tag, Sparkles, BookOpen, MessageSquare } from 'lucide-react';
-import { getStoredPosts, formatDate, getReadTime } from '../utils/blogStorage';
+import { Search, Clock, ArrowRight, Sparkles, BookOpen, MessageSquare } from 'lucide-react';
+import { getPublishedPosts, formatDate, getReadTime } from '../utils/blogStorage';
+import { openWhatsApp } from '../config/site';
 
 export default function Blog() {
-  const [posts, setPosts] = useState([]);
+  const posts = getPublishedPosts();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-
-  useEffect(() => {
-    // Load posts from localStorage (with defaults)
-    const data = getStoredPosts();
-    setPosts(data.filter((p) => p.status === 'published'));
-  }, []);
 
   const categories = ['All', 'Website Development', 'Digital Marketing', 'SEO', 'Google & Meta Ads'];
 
@@ -28,8 +23,7 @@ export default function Blog() {
   const featuredPost = posts.find((p) => p.featured) || posts[0];
 
   const handleWhatsAppConsult = () => {
-    const msg = encodeURIComponent("Hello Nexivo team! I was reading your blog and would like to discuss growing my business with custom web development & digital marketing.");
-    window.open(`https://wa.me/919313888364?text=${msg}`, '_blank');
+    openWhatsApp("Hello Nexivo team! I was reading your blog and would like to discuss growing my business with custom web development & digital marketing.");
   };
 
   return (
@@ -52,6 +46,7 @@ export default function Blog() {
           <input
             type="text"
             placeholder="Search articles, topics or keywords..."
+            aria-label="Search articles"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -75,6 +70,8 @@ export default function Blog() {
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               style={{
                 padding: '0.55rem 1.2rem',

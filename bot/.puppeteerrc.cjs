@@ -4,6 +4,6 @@ const { join } = require('path');
  * @type {import("puppeteer").Configuration}
  */
 module.exports = {
-  // Changes the Cache location for Puppeteer on Render
+  // Keep Chrome inside the bot folder so Render keeps it between build and run.
   cacheDirectory: join(__dirname, '.cache', 'puppeteer'),
 };

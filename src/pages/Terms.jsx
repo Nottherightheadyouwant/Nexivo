@@ -1,121 +1,95 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import LegalPage from '../components/LegalPage';
+import { listStyle } from '../components/legalStyles';
+import { SITE } from '../config/site';
 
 export default function Terms() {
-  return (
-    <main>
-      <section className="page-header">
-        <div className="eyebrow">
-          <ShieldCheck size={16} /> Legal & Governance
-        </div>
-        <h1 className="page-title">
-          Terms & <span className="accent">Conditions</span>
-        </h1>
-        <p className="page-desc">
-          Last Updated: September 16, 2026 • Official terms governing the use of Nexivo services and digital platforms.
+  const sections = [
+    {
+      heading: 'Acceptance of Terms',
+      body: (
+        <p>
+          By using this website or approving a project estimate or proposal from {SITE.name}, you agree to these terms.
+          If you do not agree, please do not use our website or services.
         </p>
-      </section>
+      ),
+    },
+    {
+      heading: 'Scope of Services & Deliverables',
+      body: (
+        <ul style={listStyle}>
+          <li>{SITE.name} provides website design and development, search engine optimisation (SEO), paid advertising, social media and content services.</li>
+          <li>The exact scope, deliverables, timeline and price for each project are set out in a written proposal or quote.</li>
+          <li>Work requested outside the agreed scope is quoted separately before it starts.</li>
+          <li>Prices, timelines and the estimator on this website are a guide. The written proposal is what applies.</li>
+        </ul>
+      ),
+    },
+    {
+      heading: 'Payment Terms',
+      body: (
+        <ul style={listStyle}>
+          <li>Website projects need a 50% advance to start, with the remaining 50% due after final review and before go-live, unless the proposal says otherwise.</li>
+          <li>Invoices are payable within 7 calendar days unless agreed otherwise in writing.</li>
+          <li>Advertising budgets paid to Google, Meta or other platforms are separate from our fees.</li>
+        </ul>
+      ),
+    },
+    {
+      heading: 'Intellectual Property Rights',
+      body: (
+        <p>
+          Once all project fees are paid, the custom code, layouts and creative assets made specifically for you belong to you.
+          {SITE.name} keeps the rights to its general frameworks, reusable tools and third-party libraries.
+        </p>
+      ),
+    },
+    {
+      heading: 'Results',
+      body: (
+        <p>
+          We work hard to improve your website's speed, search visibility and leads, but rankings, traffic and sales depend on things
+          outside our control, such as search engine updates and competition. We do not guarantee specific rankings or results unless
+          a proposal says so in writing.
+        </p>
+      ),
+    },
+    {
+      heading: 'Limitation of Liability',
+      body: (
+        <p>
+          {SITE.name} is not liable for outages of third-party hosting, changes to search engine or advertising platform rules, or
+          changes to external services and APIs that are outside our direct control.
+        </p>
+      ),
+    },
+    {
+      heading: 'Governing Law',
+      body: (
+        <p>
+          These terms are governed by the laws of India. Any dispute will be handled by the courts of {SITE.city}, {SITE.region}.
+        </p>
+      ),
+    },
+  ];
 
-      <section style={{ paddingBottom: '6rem' }}>
-        <div className="legal-container">
-          <div className="legal-card">
-            
-            <p className="legal-intro-text">
-              Welcome to <strong>Nexivo</strong> (&quot;Company&quot;, &quot;we&quot;, &quot;our&quot;, &quot;us&quot;). By accessing or using our website at <strong>www.studionexivo.com</strong> and engaging our web development, SEO, digital marketing, or brand consulting services, you agree to be bound by these Terms & Conditions.
-            </p>
-
-            <div className="legal-section-list">
-              
-              {/* SECTION 1 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">01</span>
-                  <h3 className="legal-section-heading">Acceptance of Terms</h3>
-                </div>
-                <div className="legal-section-body">
-                  By accessing our website or approving a project estimate/proposal, you confirm that you have read, understood, and agreed to these terms. If you do not agree, please refrain from using our services or website.
-                </div>
-              </div>
-
-              {/* SECTION 2 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">02</span>
-                  <h3 className="legal-section-heading">Scope of Services & Deliverables</h3>
-                </div>
-                <div className="legal-section-body">
-                  <p style={{ marginBottom: '0.6rem' }}>
-                    Nexivo provides custom web engineering, Search Engine Optimization (SEO), performance marketing campaigns, and brand strategy consulting.
-                  </p>
-                  <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                    <li>All project scopes, deliverables, timelines, and costs are formalized in official proposals.</li>
-                    <li>Any additional feature requests outside the agreed scope will be quoted separately.</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* SECTION 3 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">03</span>
-                  <h3 className="legal-section-heading">Intellectual Property Rights</h3>
-                </div>
-                <div className="legal-section-body">
-                  Upon full settlement of project fees, all custom source code, website layouts, and creative assets produced specifically for the client belong to the client. Nexivo retains rights to underlying general frameworks, pre-existing utility tools, and core developer libraries.
-                </div>
-              </div>
-
-              {/* SECTION 4 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">04</span>
-                  <h3 className="legal-section-heading">Payment Terms & Milestones</h3>
-                </div>
-                <div className="legal-section-body">
-                  Payments must be remitted in accordance with the agreed milestone schedule. Invoices are payable within 7 calendar days of issuance unless otherwise stipulated in writing.
-                </div>
-              </div>
-
-              {/* SECTION 5 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">05</span>
-                  <h3 className="legal-section-heading">Limitation of Liability</h3>
-                </div>
-                <div className="legal-section-body">
-                  Nexivo shall not be held liable for third-party hosting server outages, search engine core algorithm updates, or external API modifications beyond our direct operational control.
-                </div>
-              </div>
-
-            </div>
-
-            {/* CONTACT FOOTER IN CARD */}
-            <div style={{ marginTop: '2.5rem', paddingTop: '1.75rem', borderTop: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div className="legal-banner-box">
-                <div>
-                  <h5 style={{ fontFamily: 'var(--font-heading)', color: '#ffffff', fontSize: '1rem', fontWeight: 700 }}>Have questions regarding our Terms?</h5>
-                  <p style={{ fontSize: '0.85rem', color: 'rgba(244,242,235,0.6)' }}>Our legal team is available for any clarifications.</p>
-                </div>
-                <a href="mailto:contact@studionexivo.com" className="btn btn-primary" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
-                  Contact Legal Team
-                </a>
-              </div>
-
-              <div className="legal-footer-nav">
-                <Link to="/" style={{ color: 'var(--teal-light)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600 }}>
-                  <ArrowLeft size={16} /> Back to Home
-                </Link>
-                <div style={{ display: 'flex', gap: '1.5rem' }}>
-                  <Link to="/privacy" style={{ color: 'rgba(244,242,235,0.6)', textDecoration: 'none' }}>Privacy Policy</Link>
-                  <Link to="/cookies" style={{ color: 'rgba(244,242,235,0.6)', textDecoration: 'none' }}>Cookie Policy</Link>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </main>
+  return (
+    <LegalPage
+      current="/terms"
+      icon={<ShieldCheck size={16} />}
+      eyebrow="Legal & Governance"
+      titleStart="Terms &"
+      titleAccent="Conditions"
+      summary="The terms that apply to this website and our services."
+      intro={`Welcome to ${SITE.name}. These terms apply when you use ${SITE.url.replace('https://', '')} or work with us on a project.`}
+      sections={sections}
+      banner={{
+        title: 'Questions about these terms?',
+        text: 'Email us and we will be happy to explain anything.',
+        cta: 'Email us',
+        subject: 'Question about your terms',
+      }}
+    />
   );
 }

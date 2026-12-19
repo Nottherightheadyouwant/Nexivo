@@ -23,8 +23,21 @@ dist-ssr
 *.sln
 *.sw?
 
-# WhatsApp Bot Session Data
+# WhatsApp bot session data and browser cache
 .wwebjs_auth
 .wwebjs_cache
+bot/.wwebjs_auth
+bot/.wwebjs_cache
+.cache
+bot/.cache
+bot/node_modules
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Client work and media that don't belong in the website repo
+videos/
+*.docx
 

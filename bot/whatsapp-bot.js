@@ -7,7 +7,6 @@ import http from 'http';
 import { fileURLToPath } from 'url';
 
 import os from 'os';
-import { execSync } from 'child_process';
 
 // Force PUPPETEER_CACHE_DIR to project root workspace folder so Render container retains browser binary
 process.env.PUPPETEER_CACHE_DIR = path.join(process.cwd(), '.cache/puppeteer');
@@ -151,6 +150,7 @@ import puppeteer from 'puppeteer';
 let customExecPath = null;
 
 const searchDirs = [
+  '/opt/render/project/src/bot/.cache/puppeteer',
   '/opt/render/project/src/.cache/puppeteer',
   path.join(process.cwd(), '.cache/puppeteer'),
   path.join(os.homedir(), '.cache/puppeteer'),
@@ -345,7 +345,7 @@ We build fast, phone-optimized custom websites engineered for sub-second speed.
 • *Standard Plan*: Dynamic pages, services showcase, SEO-friendly architecture, 1 month support.
 • *E-commerce / Custom*: Full cart & payment gateway setup.
 
-*Turnaround*: 21 days typical site turnaround (50% advance to start).
+*Turnaround*: Starter sites 10-14 days, Standard sites 14-21 days (50% advance to start).
 Would you like to discuss scope for your business? Reply *5* to speak directly with founder Jay Parmar.`;
     await msg.reply(reply);
     return;

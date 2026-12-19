@@ -17,13 +17,14 @@ export default function Navbar({ openBrochure }) {
 
   return (
     <header>
-      <nav>
+      <nav aria-label="Main">
         <Link to="/" onClick={handleLogoClick} className="nav-logo">
           <span className="logo-brand-wrap">
             <span className="logo-white">Nex</span>
             <span className="logo-teal">ivo</span>
           </span>
-          <span className="pulse-dot"></span>
+          <span className="pulse-dot" aria-hidden="true"></span>
+          <span className="sr-only">Studio Nexivo home</span>
         </Link>
         <ul className="nav-links">
           <li><NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink></li>
@@ -33,8 +34,11 @@ export default function Navbar({ openBrochure }) {
             className="nav-dropdown-wrapper"
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
+            onFocus={() => setDropdownOpen(true)}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDropdownOpen(false); }}
+            onKeyDown={(e) => { if (e.key === 'Escape') setDropdownOpen(false); }}
           >
-            <NavLink to="/services" className={({ isActive }) => isActive ? 'active' : ''}>
+            <NavLink to="/services" aria-haspopup="true" aria-expanded={dropdownOpen} className={({ isActive }) => isActive ? 'active' : ''}>
               Our Services <ChevronDown size={14} style={{ transition: 'transform 0.2s', transform: dropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
             </NavLink>
 
@@ -46,7 +50,7 @@ export default function Navbar({ openBrochure }) {
                   <div className="mega-icon"><Code size={18} color="#5DCAA5" /></div>
                   <div>
                     <div className="mega-link-title">Website Development</div>
-                    <div className="mega-link-desc">React & Vite sub-second speed builds</div>
+                    <div className="mega-link-desc">Fast React & Vite builds</div>
                   </div>
                 </Link>
               </div>
@@ -75,7 +79,7 @@ export default function Navbar({ openBrochure }) {
                   <div className="mega-icon"><Search size={18} color="#5DCAA5" /></div>
                   <div>
                     <div className="mega-link-title">SEO & Maps Ranking</div>
-                    <div className="mega-link-desc">Global & local search domination</div>
+                    <div className="mega-link-desc">Local & national search visibility</div>
                   </div>
                 </Link>
                 <Link to="/services/social-media" className="mega-link" onClick={() => setDropdownOpen(false)}>
@@ -106,13 +110,20 @@ export default function Navbar({ openBrochure }) {
           Get Started <ArrowUpRight size={16} />
         </Link>
 
-        <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)}>
+        <button
+          type="button"
+          className="mobile-toggle"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
       {menuOpen && (
-        <div className="mobile-menu open">
+        <div className="mobile-menu open" id="mobile-menu">
           <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link to="/services" onClick={() => setMenuOpen(false)}>Our Services (All)</Link>
           <Link to="/services/website-development" onClick={() => setMenuOpen(false)}>— Website Development</Link>
@@ -129,4 +140,4 @@ export default function Navbar({ openBrochure }) {
       )}
     </header>
   );
-}
+}

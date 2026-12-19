@@ -1,35 +1,27 @@
 {
   "name": "nexivo",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.js",
-    "bot": "cross-env PUPPETEER_CACHE_DIR=/opt/render/project/src/.cache/puppeteer node scripts/whatsapp-bot.js",
-    "postinstall": "cross-env PUPPETEER_CACHE_DIR=/opt/render/project/src/.cache/puppeteer npx puppeteer browsers install chrome",
+    "preview": "vite preview",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "bot": "npm --prefix bot start"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@sparticuz/chromium": "^153.0.0",
     "lucide-react": "^1.46.0",
-    "puppeteer": "^25.12.0",
-    "puppeteer-core": "^25.12.0",
-    "qrcode-terminal": "^0.12.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4",
-    "sharp": "^0.35.4",
-    "whatsapp-web.js": "^1.34.7"
+    "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
-    "vite": "^8.3.0",
-    "cross-env": "^7.0.3"
+    "vite": "^8.3.0"
   }
 }

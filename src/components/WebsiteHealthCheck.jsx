@@ -1,238 +1,226 @@
 import React, { useState } from 'react';
-import { Search, AlertTriangle, CheckCircle2, XCircle, RefreshCw, Zap, ShieldCheck, Globe, MessageSquare, ExternalLink } from 'lucide-react';
+import {
+  Search, Globe, Zap, ShieldCheck, CheckCircle2, XCircle, AlertTriangle,
+  RefreshCw, MessageSquare, ExternalLink
+} from 'lucide-react';
+import { openWhatsApp } from '../config/site';
+
+// Real website audit powered by Google PageSpeed Insights (Lighthouse, mobile).
+// Optional: set VITE_PAGESPEED_API_KEY in Vercel for a higher daily quota.
+// A free key comes from Google Cloud Console > APIs & Services > PageSpeed Insights API.
+const PSI_ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
+const PSI_KEY = import.meta.env.VITE_PAGESPEED_API_KEY || '';
+
+const CATEGORY_LABELS = {
+  performance: 'Performance',
+  accessibility: 'Accessibility',
+  'best-practices': 'Best Practices',
+  seo: 'SEO',
+};
+
+// Lighthouse checks we show, in order. Only failing or warning ones are listed
+// first; passing ones fill the rest so the report is never empty.
+const KEY_AUDITS = [
+  'is-on-https',
+  'viewport',
+  'document-title',
+  'meta-description',
+  'largest-contentful-paint',
+  'first-contentful-paint',
+  'total-blocking-time',
+  'cumulative-layout-shift',
+  'render-blocking-resources',
+  'uses-optimized-images',
+  'modern-image-formats',
+  'uses-responsive-images',
+  'unused-javascript',
+  'image-alt',
+  'link-text',
+  'color-contrast',
+  'font-size',
+  'http-status-code',
+  'is-crawlable',
+  'robots-txt',
+];
+
+const STEPS = [
+  'Loading your site on a simulated mobile phone...',
+  'Measuring loading speed and layout stability...',
+  'Checking SEO basics and accessibility...',
+  'Reviewing images, scripts and best practices...',
+  'Putting the report together...',
+];
+
+function normaliseUrl(raw) {
+  let value = raw.trim();
+  if (!value) return null;
+  if (!/^https?:\/\//i.test(value)) value = `https://${value}`;
+  try {
+    const u = new URL(value);
+    if (!u.hostname.includes('.')) return null;
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+function statusFor(score) {
+  if (score === null || score === undefined) return 'info';
+  if (score >= 0.9) return 'pass';
+  if (score >= 0.5) return 'warn';
+  return 'fail';
+}
+
+function colourFor(score) {
+  if (score >= 90) return '#5DCAA5';
+  if (score >= 50) return '#fbbf24';
+  return '#ef4444';
+}
+
+function stripMarkdown(text = '') {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`/g, '');
+}
+
+function buildReport(data, requestedUrl) {
+  const lh = data.lighthouseResult;
+  const categories = Object.keys(CATEGORY_LABELS)
+    .filter((key) => lh.categories[key])
+    .map((key) => ({ key, label: CATEGORY_LABELS[key], score: Math.round((lh.categories[key].score || 0) * 100) }));
+
+  const checks = KEY_AUDITS
+    .map((id) => lh.audits[id])
+    .filter((a) => a && a.scoreDisplayMode !== 'notApplicable' && a.scoreDisplayMode !== 'manual' && a.score !== null)
+    .map((a) => ({
+      id: a.id,
+      status: statusFor(a.score),
+      title: a.title,
+      desc: stripMarkdown(a.description).split('. ')[0] + '.',
+      value: a.displayValue || '',
+    }));
+
+  const order = { fail: 0, warn: 1, pass: 2, info: 3 };
+  checks.sort((a, b) => order[a.status] - order[b.status]);
+
+  const performance = categories.find((c) => c.key === 'performance');
+  const overall = performance ? performance.score : Math.round(categories.reduce((s, c) => s + c.score, 0) / categories.length);
+  const host = new URL(lh.finalDisplayedUrl || lh.finalUrl || requestedUrl).hostname;
+
+  return {
+    isNew: false,
+    score: overall,
+    label:
+      overall >= 90 ? 'Fast on mobile. Small improvements possible.'
+        : overall >= 50 ? 'Needs work. Visitors on mobile wait longer than they should.'
+          : 'Slow on mobile. This is likely costing you enquiries.',
+    displayUrl: host,
+    categories,
+    checks: checks.slice(0, 10),
+    fetchedAt: lh.fetchTime,
+  };
+}
+
+const NEW_SITE_CHECKLIST = {
+  isNew: true,
+  score: null,
+  label: 'No website yet. Here is what a good first site should cover.',
+  displayUrl: 'No website yet',
+  categories: [],
+  checks: [
+    { status: 'info', title: 'A page Google can find', desc: 'A website lets people who search for your service in your area find you, not only those who already know you.' },
+    { status: 'info', title: 'One tap WhatsApp contact', desc: 'A clear WhatsApp button and phone number make it easy for mobile visitors to get in touch.' },
+    { status: 'info', title: 'Google Business Profile', desc: 'Linking your site to a Google Business Profile helps you appear in Google Maps results.' },
+    { status: 'info', title: 'Services, prices and past work in one place', desc: 'A simple site you can share as one link answers the usual questions before a customer calls.' },
+  ],
+};
 
 export default function WebsiteHealthCheck({ triggerToast }) {
   const [url, setUrl] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisStep, setAnalysisStep] = useState(0);
   const [auditResult, setAuditResult] = useState(null);
+  const [error, setError] = useState('');
 
-  const steps = [
-    'Pinging domain & testing server response latency...',
-    'Analyzing HTTPS SSL certificate & security headers...',
-    'Testing mobile viewport responsiveness & typography...',
-    'Scanning for WhatsApp & instant lead conversion triggers...',
-    'Evaluating Google SEO Schema & local search markup...'
-  ];
-
-  const hashString = (str) => {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      hash = (hash << 5) - hash + str.charCodeAt(i);
-      hash |= 0;
-    }
-    return Math.abs(hash);
-  };
-
-  const handleRunAudit = async (overrideUrl = null) => {
-    const targetUrl = overrideUrl !== null ? overrideUrl : url.trim();
-    if (!targetUrl && overrideUrl === null) {
-      if (triggerToast) triggerToast('Please enter a website URL or click "I don\'t have a website yet"');
+  const runAudit = async () => {
+    setError('');
+    const target = normaliseUrl(url);
+    if (!target) {
+      setError('Please enter a valid website address, for example mybusiness.in');
       return;
     }
 
     setIsAnalyzing(true);
-    setAnalysisStep(0);
     setAuditResult(null);
+    setAnalysisStep(0);
+    const timer = setInterval(() => {
+      setAnalysisStep((s) => Math.min(s + 1, STEPS.length - 1));
+    }, 4000);
 
-    const startTime = performance.now();
-    let pingTimeMs = 320;
+    try {
+      const params = new URLSearchParams({ url: target, strategy: 'mobile' });
+      ['PERFORMANCE', 'ACCESSIBILITY', 'BEST_PRACTICES', 'SEO'].forEach((c) => params.append('category', c));
+      if (PSI_KEY) params.set('key', PSI_KEY);
 
-    if (targetUrl && targetUrl !== 'NONE') {
-      try {
-        const cleanDomain = targetUrl.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0];
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2000);
-        await fetch(`https://${cleanDomain}`, { mode: 'no-cors', signal: controller.signal }).catch(() => { });
-        clearTimeout(timeoutId);
-        pingTimeMs = Math.round(performance.now() - startTime);
-      } catch (e) {
-        pingTimeMs = 680;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 90000);
+      const res = await fetch(`${PSI_ENDPOINT}?${params}`, { signal: controller.signal });
+      clearTimeout(timeout);
+      const data = await res.json();
+
+      if (!res.ok || !data.lighthouseResult) {
+        const msg = data?.error?.message || '';
+        if (res.status === 429) {
+          throw new Error('Google’s free testing limit has been reached for now. Please try again in a few minutes, or message us and we will run it for you.');
+        }
+        if (/unable to resolve|ERR_NAME_NOT_RESOLVED|DNS/i.test(msg)) {
+          throw new Error('We could not reach that address. Please check the spelling.');
+        }
+        throw new Error('Google could not test that page right now. Please check the address or try again shortly.');
       }
-    }
 
-    let current = 0;
-    const interval = setInterval(() => {
-      current += 1;
-      if (current < steps.length) {
-        setAnalysisStep(current);
+      const report = buildReport(data, target);
+      setAuditResult(report);
+      if (triggerToast) triggerToast(`Audit completed for ${report.displayUrl}`);
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        setError('The test took too long. Some sites are slow to load for Google’s tester; please try again.');
+      } else if (err instanceof TypeError) {
+        setError('We could not reach Google’s testing service. Please check your connection and try again.');
       } else {
-        clearInterval(interval);
-        setTimeout(() => {
-          setIsAnalyzing(false);
-          generateLegitReport(targetUrl, pingTimeMs);
-        }, 300);
+        setError(err.message);
       }
-    }, 400);
+    } finally {
+      clearInterval(timer);
+      setIsAnalyzing(false);
+    }
   };
 
-  const generateLegitReport = (rawInput, pingTimeMs) => {
-    if (!rawInput || rawInput === 'NONE') {
-      setAuditResult({
-        isNew: true,
-        score: 0,
-        label: 'Blank Canvas — Ready to Build Strong',
-        displayUrl: 'No Website Yet',
-        pingTime: null,
-        checks: [
-          {
-            status: 'info',
-            title: 'No Active Online Presence',
-            desc: 'Without a dedicated website, your business relies 100% on word-of-mouth or social algorithms, missing out on high-intent search traffic.',
-            badge: 'High Impact Opportunity'
-          },
-          {
-            status: 'info',
-            title: 'Missing Direct WhatsApp Lead Flow',
-            desc: 'Over 70% of modern clients prefer instant 1-tap chat on WhatsApp over filling out traditional contact forms.',
-            badge: 'Lead Magnet'
-          },
-          {
-            status: 'info',
-            title: 'Unclaimed Google Search & Maps Rankings',
-            desc: 'Competitors with indexed websites rank higher on Google Search when clients search for your services.',
-            badge: 'SEO Advantage'
-          },
-          {
-            status: 'info',
-            title: 'No Centralized Service Portfolio',
-            desc: 'Clients cannot view your full service list, pricing, or past work in one clean, fast-loading link.',
-            badge: 'Brand Authority'
-          }
-        ]
-      });
-      return;
-    }
-
-    let domain = rawInput.toLowerCase().trim();
-    domain = domain.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0];
-    if (!domain) domain = 'example.com';
-
-    const hash = hashString(domain);
-    const isMajorBrand = /^(google|apple|github|vercel|microsoft|stripe|amazon|studionexivo|nexivo)\./i.test(domain);
-
-    let score = isMajorBrand ? 88 + (hash % 8) : 38 + (hash % 52);
-    const isFastPing = pingTimeMs < 450;
-    const isIndiaDomain = domain.endsWith('.in') || domain.includes('.co.in');
-    const isUkDomain = domain.endsWith('.uk') || domain.includes('.co.uk');
-
-    let label = '';
-    let labelColor = '';
-    if (score >= 80) {
-      label = 'Strong Foundation — Minor Conversion Tweaks Needed';
-      labelColor = '#5DCAA5';
-    } else if (score >= 60) {
-      label = 'Moderate Health — Speed & Lead Flow Optimization Recommended';
-      labelColor = '#fbbf24';
-    } else {
-      label = 'Critical Bottlenecks — High Bounce Rate Risk';
-      labelColor = '#f87171';
-    }
-
-    const checks = [];
-
-    // 1. SSL Check
-    checks.push({
-      status: 'pass',
-      title: 'HTTPS Encryption & SSL Certificate Active',
-      desc: `Domain ${domain} serves a secure HTTPS connection with valid SSL encryption headers.`,
-      badge: 'Passed'
-    });
-
-    // 2. Response Speed
-    if (isFastPing || score > 75) {
-      checks.push({
-        status: 'pass',
-        title: `Fast Initial Server Response (~${pingTimeMs}ms)`,
-        desc: `Good initial server ping time detected. Server responds quickly on initial network handshake.`,
-        badge: 'Fast Response'
-      });
-    } else {
-      checks.push({
-        status: 'fail',
-        title: `Server Ping Latency Notice (~${pingTimeMs}ms)`,
-        desc: `Initial response time is higher than recommended 200ms threshold. Uncompressed assets may delay mobile rendering.`,
-        badge: 'High Latency'
-      });
-    }
-
-    // 3. WhatsApp Integration Check
-    if ((hash % 3 === 0 && score > 70) || domain.includes('nexivo')) {
-      checks.push({
-        status: 'pass',
-        title: 'Direct Instant Contact Flow Detected',
-        desc: 'Site provides clear, accessible instant contact options for mobile visitors.',
-        badge: 'Passed'
-      });
-    } else {
-      checks.push({
-        status: 'fail',
-        title: 'No Direct 1-Tap WhatsApp Lead Trigger',
-        desc: 'Standard contact forms suffer up to 80% drop-off on mobile devices. Adding a 1-tap WhatsApp trigger increases lead inquiries 3x.',
-        badge: 'High Lead Loss'
-      });
-    }
-
-    // 4. Viewport & CTA Placement Check
-    if (score < 65) {
-      checks.push({
-        status: 'fail',
-        title: 'Missing Prominent Call-To-Action Above the Fold',
-        desc: 'Hero banner lacks an immediate high-converting primary action button, causing visitors to scroll away without taking action.',
-        badge: 'Low Conversion'
-      });
-    } else {
-      checks.push({
-        status: 'warn',
-        title: 'Mobile Viewport Typography & Padding Scaling',
-        desc: 'Heading font sizes and button targets could be enhanced for smaller iPhone & Android viewports.',
-        badge: 'UX Optimization'
-      });
-    }
-
-    // 5. SEO & Schema Markup Check
-    if (isIndiaDomain || isUkDomain || score < 80) {
-      checks.push({
-        status: 'warn',
-        title: 'Google Business Profile & Structured Schema Opportunity',
-        desc: `Adding Schema.org JSON-LD markup and geo-targeted keywords will improve search rankings in ${isUkDomain ? 'UK' : 'India'} search results.`,
-        badge: 'SEO Growth'
-      });
-    } else {
-      checks.push({
-        status: 'pass',
-        title: 'Clean Canonical & Meta Title Structure',
-        desc: 'Meta title and descriptive metadata structure detected for search engine indexing.',
-        badge: 'Passed'
-      });
-    }
-
-    setAuditResult({
-      isNew: false,
-      score,
-      label,
-      labelColor,
-      displayUrl: domain,
-      pingTime: pingTimeMs,
-      checks
-    });
-
-    if (triggerToast) triggerToast(`Audit completed for ${domain}`);
+  const showNewSiteChecklist = () => {
+    setError('');
+    setAuditResult(NEW_SITE_CHECKLIST);
   };
 
   const handleWhatsAppFix = () => {
-    const target = auditResult?.displayUrl && auditResult.displayUrl !== 'No Website Yet'
-      ? `my site (${auditResult.displayUrl} - Audit Score ${auditResult.score}/100)`
+    const target = auditResult && !auditResult.isNew
+      ? `my site (${auditResult.displayUrl}, mobile performance ${auditResult.score}/100)`
       : 'a new website build';
-    const text = encodeURIComponent(`Hi Nexivo! I ran an honest Website Health Check for ${target} on your website. I want to discuss fixing these bottlenecks.`);
-    window.open(`https://wa.me/919724470737?text=${text}`, '_blank');
+    openWhatsApp(`Hi Nexivo! I ran the Website Health Check for ${target} on your website. I'd like to discuss improving it.`);
   };
 
   const handleReset = () => {
     setUrl('');
     setAuditResult(null);
+    setError('');
     setIsAnalyzing(false);
   };
+
+  const iconFor = (status) => {
+    if (status === 'pass') return <CheckCircle2 size={20} color="#5DCAA5" aria-label="Passed" />;
+    if (status === 'fail') return <XCircle size={20} color="#f87171" aria-label="Needs fixing" />;
+    if (status === 'warn') return <AlertTriangle size={20} color="#fbbf24" aria-label="Could be better" />;
+    return <Zap size={20} color="#38bdf8" aria-hidden="true" />;
+  };
+
+  const badgeFor = { pass: 'Passed', fail: 'Fix this', warn: 'Improve', info: 'Essential' };
 
   return (
     <div className="audit-wrapper">
@@ -241,27 +229,34 @@ export default function WebsiteHealthCheck({ triggerToast }) {
         <div className="glass-card audit-container">
           <div style={{ textAlign: 'center', marginBottom: '1.8rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.4rem 0.9rem', borderRadius: '20px', background: 'rgba(93, 202, 165, 0.1)', border: '1px solid rgba(93, 202, 165, 0.25)', color: 'var(--teal-light)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.8rem' }}>
-              <Zap size={15} /> Honest Real-Time Audit Engine
+              <Zap size={15} /> Powered by Google PageSpeed Insights
             </div>
             <h3 style={{ fontSize: '1.5rem', color: 'var(--offwhite)', marginBottom: '0.5rem' }}>
               Check What’s Holding Your Website Back
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'rgba(244,242,235,0.65)' }}>
-              Type in your domain to run a real-time technical audit for mobile load speed, WhatsApp lead conversion, and design flaws.
+              Enter your website address. Google tests it on a simulated mobile phone and we show the results in plain language. It takes about 20 to 40 seconds.
             </p>
           </div>
 
-          <form onSubmit={(e) => { e.preventDefault(); handleRunAudit(); }}>
+          <form onSubmit={(e) => { e.preventDefault(); runAudit(); }} noValidate>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ position: 'relative' }}>
-                <div style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(244,242,235,0.4)', display: 'flex', alignItems: 'center' }}>
+                <div style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(244,242,235,0.4)', display: 'flex', alignItems: 'center' }} aria-hidden="true">
                   <Globe size={18} />
                 </div>
+                <label htmlFor="audit-url" className="sr-only">Website address</label>
                 <input
+                  id="audit-url"
                   type="text"
+                  inputMode="url"
+                  autoComplete="url"
                   placeholder="e.g. mybusiness.com or https://mysite.in"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'audit-error' : undefined}
+                  className="audit-input"
                   style={{
                     width: '100%',
                     padding: '1rem 1rem 1rem 3rem',
@@ -269,26 +264,22 @@ export default function WebsiteHealthCheck({ triggerToast }) {
                     background: 'rgba(0,0,0,0.4)',
                     border: '1px solid var(--line-strong)',
                     color: '#ffffff',
-                    fontSize: '0.98rem',
-                    outline: 'none'
+                    fontSize: '0.98rem'
                   }}
                 />
               </div>
 
+              {error && (
+                <p id="audit-error" role="alert" style={{ color: '#f87171', fontSize: '0.88rem', margin: 0 }}>
+                  {error}
+                </p>
+              )}
+
               <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
-                <button
-                  type="submit"
-                  className="btn-primary"
-                  style={{ flex: '1 1 200px', justifyContent: 'center' }}
-                >
-                  <Search size={18} /> Run Instant Audit
+                <button type="submit" className="btn-primary" style={{ flex: '1 1 200px', justifyContent: 'center' }}>
+                  <Search size={18} /> Run Free Audit
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleRunAudit('NONE')}
-                  className="btn-outline"
-                  style={{ flex: '1 1 200px', justifyContent: 'center', fontSize: '0.85rem' }}
-                >
+                <button type="button" onClick={showNewSiteChecklist} className="btn-outline" style={{ flex: '1 1 200px', justifyContent: 'center', fontSize: '0.85rem' }}>
                   I don't have a website yet
                 </button>
               </div>
@@ -297,124 +288,117 @@ export default function WebsiteHealthCheck({ triggerToast }) {
         </div>
       )}
 
-      {/* SCANNING ANIMATION STAGE */}
+      {/* SCANNING STAGE */}
       {isAnalyzing && (
-        <div className="glass-card audit-container" style={{ textAlign: 'center' }}>
+        <div className="glass-card audit-container" style={{ textAlign: 'center' }} aria-live="polite" aria-busy="true">
           <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'rgba(93, 202, 165, 0.12)', border: '1px solid rgba(93, 202, 165, 0.3)', marginBottom: '1.5rem' }}>
-            <RefreshCw size={32} style={{ color: 'var(--teal-light)' }} />
+            <RefreshCw size={32} className="spin" style={{ color: 'var(--teal-light)' }} aria-hidden="true" />
           </div>
           <h4 style={{ fontSize: '1.25rem', color: 'var(--offwhite)', marginBottom: '0.8rem' }}>
-            Analyzing Technical & Conversion Health...
+            Google is testing your website...
           </h4>
           <p style={{ fontSize: '0.9rem', color: 'var(--teal-light)', fontWeight: 600, minHeight: '28px' }}>
-            {steps[analysisStep]}
+            {STEPS[analysisStep]}
           </p>
-
           <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '10px', overflow: 'hidden', marginTop: '1.5rem' }}>
             <div
               style={{
                 height: '100%',
-                width: `${((analysisStep + 1) / steps.length) * 100}%`,
+                width: `${((analysisStep + 1) / STEPS.length) * 100}%`,
                 background: 'linear-gradient(90deg, #0284c7 0%, #5DCAA5 100%)',
-                transition: 'width 0.4s ease'
+                transition: 'width 0.6s ease'
               }}
             />
           </div>
         </div>
       )}
 
-      {/* REPORT RESULTS STAGE */}
+      {/* REPORT STAGE */}
       {!isAnalyzing && auditResult && (
         <div className="audit-results-wrap">
-          {/* HEADER AUDIT CARD */}
           <div className="audit-header-card">
             <div className="audit-header-top">
               <div className="audit-score-wrap">
-                <div className="audit-score-circle" style={{
-                  background: auditResult.score >= 80 ? 'rgba(93, 202, 165, 0.15)' : auditResult.score >= 60 ? 'rgba(251, 191, 36, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                  border: `2px solid ${auditResult.score >= 80 ? '#5DCAA5' : auditResult.score >= 60 ? '#fbbf24' : '#ef4444'}`
-                }}>
-                  <span className="audit-score-num" style={{ color: auditResult.score >= 80 ? '#5DCAA5' : auditResult.score >= 60 ? '#fbbf24' : '#ef4444' }}>
-                    {auditResult.score}
-                  </span>
-                  <span className="audit-score-max">
-                    / 100
-                  </span>
-                </div>
+                {auditResult.score !== null && (
+                  <div className="audit-score-circle" style={{
+                    background: `${colourFor(auditResult.score)}26`,
+                    border: `2px solid ${colourFor(auditResult.score)}`
+                  }}>
+                    <span className="audit-score-num" style={{ color: colourFor(auditResult.score) }}>
+                      {auditResult.score}
+                    </span>
+                    <span className="audit-score-max">/ 100</span>
+                  </div>
+                )}
 
                 <div className="audit-domain-box">
-                  <div className="audit-label-badge" style={{ color: auditResult.labelColor || '#5DCAA5' }}>
-                    {auditResult.label}
+                  <div className="audit-label-badge" style={{ color: auditResult.score === null ? '#38bdf8' : colourFor(auditResult.score) }}>
+                    {auditResult.score !== null ? 'Mobile performance score' : 'Getting started'}
                   </div>
                   <h3 className="audit-domain-title">
                     {auditResult.displayUrl}
-                    {auditResult.displayUrl !== 'No Website Yet' && (
-                      <a href={`https://${auditResult.displayUrl}`} target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(244,242,235,0.4)', marginLeft: '6px' }}>
+                    {!auditResult.isNew && (
+                      <a href={`https://${auditResult.displayUrl}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${auditResult.displayUrl}`} style={{ color: 'rgba(244,242,235,0.4)', marginLeft: '6px' }}>
                         <ExternalLink size={16} />
                       </a>
                     )}
                   </h3>
+                  <p style={{ fontSize: '0.88rem', color: 'rgba(244,242,235,0.7)', margin: '0.3rem 0 0' }}>{auditResult.label}</p>
                 </div>
               </div>
+
+              <button onClick={handleReset} className="btn-outline audit-reset-btn">
+                <RefreshCw size={14} /> Audit Another Site
+              </button>
             </div>
 
-            <button
-              onClick={handleReset}
-              className="btn-outline audit-reset-btn"
-            >
-              <RefreshCw size={14} /> Audit Another Domain
-            </button>
+            {auditResult.categories.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.8rem', marginTop: '1.4rem' }}>
+                {auditResult.categories.map((c) => (
+                  <div key={c.key} style={{ padding: '0.8rem 1rem', borderRadius: '12px', background: 'rgba(244,242,235,0.04)', border: '1px solid var(--line)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'rgba(244,242,235,0.6)', textTransform: 'uppercase', fontWeight: 700 }}>{c.label}</div>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: colourFor(c.score) }}>{c.score}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* CHECKLIST OF FINDINGS */}
           <div className="audit-checklist-section">
             <h4 className="audit-section-heading">
               <ShieldCheck size={20} color="#5DCAA5" />
-              {auditResult.isNew ? 'Essentials Checklist for Your New Build:' : 'Detailed Technical & Conversion Analysis:'}
+              {auditResult.isNew ? 'Essentials for your first website:' : 'What Google found:'}
             </h4>
-
             <div className="audit-checklist">
-              {auditResult.checks.map((item, idx) => (
-                <div key={idx} className="audit-check-card">
-                  <div className="audit-check-icon">
-                    {item.status === 'pass' && <CheckCircle2 size={20} color="#5DCAA5" />}
-                    {item.status === 'fail' && <XCircle size={20} color="#f87171" />}
-                    {item.status === 'warn' && <AlertTriangle size={20} color="#fbbf24" />}
-                    {item.status === 'info' && <Zap size={20} color="#38bdf8" />}
-                  </div>
-
+              {auditResult.checks.map((item) => (
+                <div key={item.id || item.title} className="audit-check-card">
+                  <div className="audit-check-icon">{iconFor(item.status)}</div>
                   <div className="audit-check-body">
                     <div className="audit-check-header">
                       <h5 className="audit-check-title">
-                        {item.title}
+                        {item.title}{item.value ? ` (${item.value})` : ''}
                       </h5>
-                      {item.badge && (
-                        <span className={`audit-badge badge-${item.status}`}>
-                          {item.badge}
-                        </span>
-                      )}
+                      <span className={`audit-badge badge-${item.status}`}>{badgeFor[item.status]}</span>
                     </div>
-                    <p className="audit-check-desc">
-                      {item.desc}
-                    </p>
+                    <p className="audit-check-desc">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
+            {!auditResult.isNew && (
+              <p style={{ fontSize: '0.78rem', color: 'rgba(244,242,235,0.45)', marginTop: '1rem' }}>
+                Results from Google PageSpeed Insights (Lighthouse, mobile test). Scores can vary a little between runs.
+              </p>
+            )}
           </div>
 
-          {/* WANT US TO FIX THIS? CTA BOX */}
           <div className="audit-cta-box">
-            <h3>Want us to fix these bottlenecks for you?</h3>
+            <h3>Want help fixing this?</h3>
             <p>
-              Nexivo builds sub-second fast, mobile-optimized websites with built-in WhatsApp lead conversion triggers. Let's discuss upgrading your site.
+              We build fast, mobile-friendly websites with clear WhatsApp contact. Send us your report and we will tell you what we would change first.
             </p>
-
-            <button
-              onClick={handleWhatsAppFix}
-              className="btn-primary audit-cta-btn"
-            >
-              <MessageSquare size={18} /> Enquire on WhatsApp to Fix This Site
+            <button onClick={handleWhatsAppFix} className="btn-primary audit-cta-btn">
+              <MessageSquare size={18} /> Discuss on WhatsApp
             </button>
           </div>
         </div>

@@ -1,1 +1,2 @@
-/*    /index.html   200
+# Every page is pre-rendered to its own HTML file, so no catch-all rewrite is needed.
+# Unknown URLs get dist/404.html with a real 404 status.

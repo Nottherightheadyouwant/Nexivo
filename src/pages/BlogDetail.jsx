@@ -1,56 +1,35 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import {
-  ArrowLeft, Clock, Calendar, User, Share2, MessageSquare,
-  CheckCircle2, Sparkles, Copy, Check, ChevronRight
+  ArrowLeft, Clock, Calendar, MessageSquare, Copy, Check, ChevronRight
 } from 'lucide-react';
-import { getPostBySlug, getStoredPosts, formatDate, getReadTime } from '../utils/blogStorage';
+import { getPostBySlug, getPublishedPosts, formatDate, getReadTime } from '../utils/blogStorage';
+import { openWhatsApp, absoluteUrl } from '../config/site';
+import NotFound from './NotFound';
 
 export default function BlogDetail() {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const [post, setPost] = useState(null);
-  const [relatedPosts, setRelatedPosts] = useState([]);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    const found = getPostBySlug(slug);
-    if (found) {
-      setPost(found);
-      const all = getStoredPosts().filter((p) => p.slug !== slug && p.status === 'published');
-      setRelatedPosts(all.slice(0, 3));
-    } else {
-      // Fallback if slug not found
-      const all = getStoredPosts();
-      if (all.length > 0) {
-        setPost(all[0]);
-      }
-    }
-  }, [slug]);
+  const post = getPostBySlug(slug, { includeDrafts: import.meta.env.DEV });
+  if (!post) return <NotFound />;
 
-  if (!post) {
-    return (
-      <main style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ color: 'rgba(244,242,235,0.6)' }}>Loading article...</p>
-      </main>
-    );
-  }
+  const relatedPosts = getPublishedPosts().filter((p) => p.slug !== slug).slice(0, 3);
+  const pageUrl = absoluteUrl(`/blog/${post.slug}`);
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(pageUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const handleWhatsAppShare = () => {
-    const text = encodeURIComponent(`Check out this insightful article by Nexivo: ${post.title}\n${window.location.href}`);
-    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    const text = encodeURIComponent(`Check out this article by Studio Nexivo: ${post.title}\n${pageUrl}`);
+    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener');
   };
 
   const handleEnquire = () => {
-    const text = encodeURIComponent(`Hello Nexivo team! I just read your article "${post.title}" and would like to consult on my project.`);
-    window.open(`https://wa.me/919313888364?text=${text}`, '_blank');
+    openWhatsApp(`Hello Nexivo team! I just read your article "${post.title}" and would like to consult on my project.`);
   };
 
   return (
@@ -78,7 +57,7 @@ export default function BlogDetail() {
               {post.category}
             </span>
             <span style={{ fontSize: '0.85rem', color: 'rgba(244,242,235,0.6)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <Calendar size={14} /> {formatDate(post.publishedAt)}
+              <Calendar size={14} /> <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
             </span>
             <span style={{ fontSize: '0.85rem', color: 'rgba(244,242,235,0.6)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               <Clock size={14} /> {getReadTime(post.blocks)}
@@ -96,7 +75,7 @@ export default function BlogDetail() {
           {/* AUTHOR INFO & SHARE BUTTONS */}
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', padding: '1.2rem 0', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-              <img src={post.authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'} alt={post.author} style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--line-strong)' }} />
+              <img src={post.authorAvatar} width="44" height="44" alt={post.author} style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--line-strong)' }} />
               <div>
                 <div style={{ fontSize: '0.92rem', fontWeight: '700', color: 'var(--offwhite)' }}>{post.author}</div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--teal-light)' }}>{post.authorRole || 'Author & Strategist'}</div>
@@ -119,7 +98,7 @@ export default function BlogDetail() {
       {post.featuredImage && (
         <section style={{ paddingTop: '0', paddingBottom: '3rem' }}>
           <div style={{ maxWidth: '900px', margin: '0 auto', borderRadius: '20px', overflow: 'hidden', border: '1px solid var(--line)' }}>
-            <img src={post.featuredImage} alt={post.title} style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', display: 'block' }} />
+            <img src={post.featuredImage} alt={post.title} width="1200" height="480" fetchPriority="high" style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', display: 'block' }} />
           </div>
         </section>
       )}
@@ -154,7 +133,7 @@ export default function BlogDetail() {
             if (block.type === 'image') {
               return (
                 <div key={idx} style={{ margin: '2rem 0', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--line)' }}>
-                  <img src={block.src} alt={block.alt || 'Blog illustration'} style={{ width: '100%', height: 'auto', display: 'block' }} />
+                  <img src={block.src} alt={block.alt || ''} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
                   {block.alt && <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'rgba(244,242,235,0.5)', padding: '0.5rem' }}>{block.alt}</p>}
                 </div>
               );
@@ -184,7 +163,7 @@ export default function BlogDetail() {
               Ready to execute this growth strategy for your business?
             </h3>
             <p style={{ fontSize: '0.98rem', color: 'rgba(244,242,235,0.7)', maxWidth: '560px', margin: '0 auto 1.8rem' }}>
-              Connect with Nexivo today. Get a customized website blueprint and SEO strategy with direct 15-minute response on WhatsApp.
+              Connect with Nexivo today. Get a customised website plan and SEO strategy. Message us on WhatsApp and a founder will reply.
             </p>
             <button onClick={handleEnquire} className="btn-primary">
               Start Project Inquiry on WhatsApp <MessageSquare size={18} />
@@ -204,7 +183,7 @@ export default function BlogDetail() {
               {relatedPosts.map((rel) => (
                 <div key={rel.id} className="service-card" style={{ padding: '0', overflow: 'hidden' }}>
                   <div style={{ height: '140px', overflow: 'hidden' }}>
-                    <img src={rel.featuredImage} alt={rel.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={rel.featuredImage} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div style={{ padding: '1.2rem' }}>
                     <div style={{ fontSize: '0.72rem', color: 'var(--teal-light)', fontWeight: '700', textTransform: 'uppercase', marginBottom: '0.4rem' }}>

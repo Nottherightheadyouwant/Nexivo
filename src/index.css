@@ -663,6 +663,8 @@ section {
 .switch {
   width: 42px;
   height: 24px;
+  padding: 0;
+  border: none;
   border-radius: 999px;
   background: rgba(244, 242, 235, 0.12);
   position: relative;
@@ -3001,5 +3003,78 @@ textarea,
 @media (max-width: 480px) {
   .admin-top-section {
     padding-top: 8.2rem !important;
+  }
+}
+
+/* ===== Accessibility & helpers ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10000;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--teal);
+  color: var(--charcoal);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="switch"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--teal-light) !important;
+  outline-offset: 3px;
+}
+
+.form-control:focus-visible,
+.audit-input:focus-visible {
+  outline: 2px solid var(--teal-light) !important;
+  outline-offset: 1px;
+}
+
+.spin {
+  animation: nexivo-spin 1s linear infinite;
+}
+
+@keyframes nexivo-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Respect visitors who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

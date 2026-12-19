@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MessageSquare, Globe, ShoppingBag, RefreshCw, Target, TrendingUp, Share2 } from 'lucide-react';
+import { openWhatsApp } from '../config/site';
 
 export default function ServiceMatrix() {
   const [tab, setTab] = useState(0);
@@ -43,8 +44,7 @@ export default function ServiceMatrix() {
   const currentList = tab === 0 ? webDevs : marketing;
 
   const handleEnquire = (serviceName) => {
-    const text = encodeURIComponent(`Hi Nexivo! I would like to enquire about ${serviceName}.`);
-    window.open(`https://wa.me/919724470737?text=${text}`, '_blank');
+    openWhatsApp(`Hi Nexivo! I would like to enquire about ${serviceName}.`);
   };
 
   return (
@@ -77,4 +77,4 @@ export default function ServiceMatrix() {
       </div>
     </div>
   );
-}
+}

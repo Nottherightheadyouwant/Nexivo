@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Code, TrendingUp, Search, Share2, PenTool, Target, 
-  ArrowRight, CheckCircle2, MessageSquare, Clock
+  ArrowRight, CheckCircle2, Clock
 } from 'lucide-react';
 
 export default function Services() {
@@ -12,10 +12,10 @@ export default function Services() {
       icon: <Code size={30} color="#5DCAA5" />,
       tag: 'Development',
       title: 'Website Development',
-      shortDesc: 'Custom fast React & Vite websites, clinic portals, e-commerce stores, and high-converting redesigns built for sub-second speed.',
+      shortDesc: 'Custom fast React & Vite websites, clinic portals, e-commerce stores, and high-converting redesigns built for speed.',
       budget: 'Starts at ₹7,000',
       timeline: '~10 Days Delivery',
-      highlights: ['React + Vite Sub-Second Load', '95+ Google Lighthouse Score', 'WhatsApp Direct Inquiry Flow']
+      highlights: ['Fast React + Vite Builds', '95+ Lighthouse Score Target', 'WhatsApp Direct Inquiry Flow']
     },
     {
       slug: 'digital-marketing',
@@ -32,7 +32,7 @@ export default function Services() {
       icon: <Search size={30} color="#5DCAA5" />,
       tag: 'Visibility',
       title: 'SEO (Search Engine Optimization)',
-      shortDesc: 'Dominate Google search results and rank top 3 in local and international target markets.',
+      shortDesc: 'Grow your visibility in Google search and Google Maps results in your target area.',
       budget: 'Starts at ₹6,999 / mo',
       timeline: '~14 Days Setup',
       highlights: ['Google Business Profile Ranking', 'Local "Near Me" Domination', 'Maps Pack Top Position']
@@ -132,4 +132,4 @@ export default function Services() {
       </section>
     </main>
   );
-}
+}

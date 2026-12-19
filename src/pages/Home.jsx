@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Zap, ShieldCheck, Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import ServiceMatrix from '../components/ServiceMatrix';
 import Estimator from '../components/Estimator';
 import WebsiteHealthCheck from '../components/WebsiteHealthCheck';
+import { SITE } from '../config/site';
 
 export default function Home({ triggerToast, openBrochure }) {
   return (
@@ -26,16 +27,16 @@ export default function Home({ triggerToast, openBrochure }) {
         </div>
         <div className="stat-row">
           <div>
-            <div className="stat-num">100%</div>
-            <div className="stat-label">Client satisfaction guarantee</div>
+            <div className="stat-num">₹7,000</div>
+            <div className="stat-label">Starter websites from</div>
           </div>
           <div>
-            <div className="stat-num">30 Days</div>
-            <div className="stat-label">Average delivery time</div>
+            <div className="stat-num">{SITE.delivery.range}</div>
+            <div className="stat-label">Typical website delivery</div>
           </div>
           <div>
-            <div className="stat-num">24/7</div>
-            <div className="stat-label">Dedicated technical support</div>
+            <div className="stat-num">1:1</div>
+            <div className="stat-label">You work directly with the founders</div>
           </div>
         </div>
       </section>
@@ -79,7 +80,7 @@ export default function Home({ triggerToast, openBrochure }) {
                 Want to view our complete service packages & pricing offline?
               </h3>
               <p style={{ fontSize: '0.95rem', color: 'rgba(244,242,235,0.7)', margin: 0, maxWidth: '600px', lineHeight: '1.6' }}>
-                Download our official 5-page PDF brochure detailing all Web Development, Local SEO Maps Domination, and Lead Funnel packages.
+                Download our 5-page PDF brochure with all Web Development, Local SEO and Lead Funnel packages.
               </p>
             </div>
 
@@ -100,9 +101,11 @@ export default function Home({ triggerToast, openBrochure }) {
           <div className="portfolio-card">
             <div className="portfolio-thumb">
               <img
-                src="/portfolio/reelcrafterr-cover.jpg"
-                alt="Reel Crafterr Website Showcase"
-                loading="eager"
+                src="/portfolio/reelcrafterr-cover.webp"
+                alt="Reel Crafterr website"
+                width="800"
+                height="450"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -118,9 +121,11 @@ export default function Home({ triggerToast, openBrochure }) {
           <div className="portfolio-card">
             <div className="portfolio-thumb">
               <img
-                src="/portfolio/shri-radhey-cover.jpg"
-                alt="Shri Radhey Book Depot E-Commerce Showcase"
-                loading="eager"
+                src="/portfolio/shri-radhey-cover.webp"
+                alt="Shri Radhey Book Depot online store"
+                width="800"
+                height="450"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -136,9 +141,11 @@ export default function Home({ triggerToast, openBrochure }) {
           <div className="portfolio-card">
             <div className="portfolio-thumb">
               <img
-                src="/portfolio/nails-by-shalvi-cover.jpg"
-                alt="Nails By Shalvi Studio Showcase"
-                loading="eager"
+                src="/portfolio/nails-by-shalvi-cover.webp"
+                alt="Nails By Shalvi studio website"
+                width="800"
+                height="450"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -154,4 +161,4 @@ export default function Home({ triggerToast, openBrochure }) {
       </section>
     </main>
   );
-}
+}

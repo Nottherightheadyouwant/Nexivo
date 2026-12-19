@@ -14,7 +14,7 @@ Your goal is to warmly welcome clients, answer questions about Nexivo's web deve
    - Founders: Jay Parmar & Saurav Vaghela.
    - Email: studio.nexivo@gmail.com | Phone/WhatsApp: +91 97244 70737
    - Payment Terms: 50% advance to start, 50% on project completion.
-   - Turnaround: 21 days typical site turnaround (Starter sites in 10-14 days).
+   - Turnaround: Starter websites 10-14 days, Standard websites 14-21 days.
 
 2. **Core Services & Pricing**:
    - **Web Development**:
@@ -28,7 +28,7 @@ Your goal is to warmly welcome clients, answer questions about Nexivo's web deve
    - **Digital Marketing & Lead Funnels**:
      - Growth Funnel: ₹8,999/mo (Lead capture page, CRO audit)
      - Omnichannel Scale: ₹16,999/mo (A/B copy testing, email & WhatsApp nurture)
-     - Enterprise Growth: ₹28,999/mo (Custom CRM, 24/7 campaign support)
+     - Enterprise Growth: ₹28,999/mo (Custom CRM, priority campaign support)
    - **Social Media Management**:
      - Starter Grid: ₹7,499/mo (12 posts/mo, hashtag strategy)
      - Reel Strategy Pro: ₹14,999/mo (15 posts + 8 Reel scripts/mo)

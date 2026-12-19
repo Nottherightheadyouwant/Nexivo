@@ -9,7 +9,7 @@
     "founders": ["Jay Parmar", "Saurav Vaghela"],
     "locations": ["London, United Kingdom", "Ahmedabad, India"],
     "payment_terms": "50% advance to commence work, balance upon delivery or go-live.",
-    "typical_turnaround": "21 days typical site turnaround",
+    "typical_turnaround": "Starter websites 10-14 days, Standard websites 14-21 days",
     "brochure_pdf_url": "https://www.studionexivo.com/Nexivo-Services-Brochure-2026.pdf"
   },
   "services": [
@@ -20,13 +20,13 @@
         {
           "name": "Starter Plan",
           "price": "₹7,000 one-time",
-          "details": "4 static pages, mobile-responsive design, WhatsApp click-to-chat, Google Maps and contact integration, 1 round of revisions. Live in about 10 days."
+          "details": "4 static pages, mobile-responsive design, WhatsApp click-to-chat, Google Maps and contact integration, 1 round of revisions. Live in 10-14 days."
         },
         {
           "name": "Standard Plan",
           "price": "₹12,000 one-time",
           "tag": "Most Chosen",
-          "details": "Everything in Starter + 1-2 dynamic pages, services & pricing showcase, SEO-friendly architecture, 2 rounds of revisions, 1 month post-launch support. Live in about 14 days."
+          "details": "Everything in Starter + 1-2 dynamic pages, services & pricing showcase, SEO-friendly architecture, 2 rounds of revisions, 1 month post-launch support. Live in 14-21 days."
         },
         {
           "name": "Complete / E-commerce Plan",
@@ -75,7 +75,7 @@
         {
           "name": "Enterprise Growth",
           "price": "₹28,999 / month",
-          "details": "Custom CRM integration, advanced retargeting funnels, dedicated account manager, priority 24/7 campaign support."
+          "details": "Custom CRM integration, advanced retargeting funnels, dedicated account manager, priority campaign support."
         }
       ]
     },

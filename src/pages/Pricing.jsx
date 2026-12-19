@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageSquare, Zap } from 'lucide-react';
 import Estimator from '../components/Estimator';
 import FaqAccordion from '../components/FaqAccordion';
+import { openWhatsApp } from '../config/site';
 
 export default function Pricing({ triggerToast }) {
   const [activeCategory, setActiveCategory] = useState('web-dev');
@@ -148,7 +149,7 @@ export default function Pricing({ triggerToast }) {
           'Custom CRM & webhook integrations',
           'Advanced retargeting campaigns',
           'Dedicated account manager',
-          'Priority 24/7 campaign support'
+          'Priority campaign support'
         ]
       }
     ],
@@ -278,7 +279,7 @@ export default function Pricing({ triggerToast }) {
           'Daily bid & budget management',
           'Real-time Looker Studio ROI dashboard',
           'Dedicated media buyer',
-          '24/7 campaign monitoring'
+          'Ongoing campaign monitoring'
         ]
       }
     ]
@@ -289,8 +290,7 @@ export default function Pricing({ triggerToast }) {
   const handleEnquireTier = (tierName, price) => {
     const categoryObj = pricingCategories.find(c => c.id === activeCategory);
     const categoryName = categoryObj ? categoryObj.label : 'Project';
-    const text = encodeURIComponent(`Hi Nexivo! I am interested in the ${tierName} package for ${categoryName} (${price}). Please provide details.`);
-    window.open(`https://wa.me/919724470737?text=${text}`, '_blank');
+    openWhatsApp(`Hi Nexivo! I am interested in the ${tierName} package for ${categoryName} (${price}). Please provide details.`);
     if (triggerToast) triggerToast(`Opening WhatsApp for ${tierName} package!`);
   };
 
@@ -379,4 +379,4 @@ export default function Pricing({ triggerToast }) {
       </section>
     </main>
   );
-}
+}

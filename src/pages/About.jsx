@@ -1,13 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Target, Zap, MapPin, MessageSquare, ArrowRight, Globe } from 'lucide-react';
-import jayParmarImg from '../assets/jay-parmar.jpg';
-import sauravVaghelaImg from '../assets/saurav-vaghela.jpg';
+import { openWhatsApp } from '../config/site';
 
 export default function About() {
   const handleWhatsAppContact = (name) => {
-    const text = encodeURIComponent(`Hi ${name}! I would like to chat about a website / digital marketing project for my business.`);
-    window.open(`https://wa.me/919724470737?text=${text}`, '_blank');
+    openWhatsApp(`Hi ${name}! I would like to chat about a website / digital marketing project for my business.`);
   };
 
   return (
@@ -37,7 +35,9 @@ export default function About() {
             <div className="founder-img-wrap" style={{ position: 'relative', marginBottom: '1.8rem' }}>
               <div className="founder-img-container">
                 <img
-                  src={jayParmarImg}
+                  src="/team/jay-parmar.webp"
+                  width="480"
+                  height="853"
                   alt="Jay Parmar - Founder & Creative Director / Lead Developer at Nexivo"
                   style={{ width: '100%', height: '360px', objectFit: 'cover', objectPosition: '35% 55%', display: 'block' }}
                 />
@@ -57,7 +57,7 @@ export default function About() {
               </div>
 
               <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.78)', lineHeight: '1.65', marginBottom: '1.5rem' }}>
-                "I co-founded Nexivo to bridge the gap between slow, traditional web agencies and ambitious global brands needing real digital growth. Every platform we craft is engineered to load in sub-seconds and convert visitors into active leads."
+                "I co-founded Nexivo to bridge the gap between slow, traditional web agencies and ambitious global brands needing real digital growth. Every site we build is made to load fast and turn visitors into real enquiries."
               </p>
 
               <div className="founder-actions">
@@ -76,7 +76,9 @@ export default function About() {
             <div className="founder-img-wrap" style={{ position: 'relative', marginBottom: '1.8rem' }}>
               <div className="founder-img-container" style={{ border: '2px solid rgba(55, 138, 221, 0.4)' }}>
                 <img
-                  src={sauravVaghelaImg}
+                  src="/team/saurav-vaghela.webp"
+                  width="480"
+                  height="726"
                   alt="Saurav Vaghela - Co-Founder & Technical Lead at Nexivo"
                   style={{ width: '100%', height: '360px', objectFit: 'cover', objectPosition: 'center 65%', display: 'block' }}
                 />
@@ -126,7 +128,7 @@ export default function About() {
             <Zap size={32} color="#378ADD" style={{ marginBottom: '1rem' }} />
             <h3 style={{ fontFamily: 'Plus Jakarta Sans', marginBottom: '0.6rem' }}>Sub-Second Speed</h3>
             <p style={{ color: 'rgba(244,242,235,0.6)', fontSize: '0.9rem' }}>
-              We build using modern JavaScript stack (Vite + React) that loads under 1 second on mobile networks worldwide.
+              We build with a modern JavaScript stack (Vite + React) so pages load fast, even on mobile networks.
             </p>
           </div>
           <div className="glass-card">
@@ -155,7 +157,7 @@ export default function About() {
           <div className="glass-card">
             <h4 style={{ fontFamily: 'Plus Jakarta Sans', color: '#378ADD', marginBottom: '0.5rem' }}>Direct Instant WhatsApp & Lead Triggers</h4>
             <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.65)' }}>
-              Global buyers value speed and instant communication. We build custom WhatsApp & direct lead triggers into every project to double lead conversion rates.
+              Global buyers value speed and instant communication. We build WhatsApp and direct contact buttons into every project so visitors can reach you in one tap.
             </p>
           </div>
         </div>

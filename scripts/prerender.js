@@ -1,3 +1,9 @@
+// Static pre-rendering (SSG) for Nexivo.
+// Runs after `vite build`. For every public route it writes dist/<route>/index.html
+// with the page content and that page's own title, description, canonical and schema.
+// It also writes dist/404.html (served for unknown URLs with a real 404 status)
+// and dist/sitemap.xml, both built from the live service and blog data.
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,76 +13,62 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
+const HEAD_MARKER = '<!--page-head-->';
+const ROOT_MARKER = '<div id="root"></div>';
 
-const routes = [
-  '/',
-  '/about',
-  '/services',
-  '/services/website-development',
-  '/services/digital-marketing',
-  '/services/brand-identity',
-  '/services/seo',
-  '/services/social-media',
-  '/services/content-creation',
-  '/services/ads-management',
-  '/pricing',
-  '/contact',
-  '/blog',
-  '/blog/why-fast-react-websites-outperform-wordpress',
-  '/blog/mastering-modern-web-design-2026',
-  '/blog/seo-strategies-that-actually-work',
-  '/terms',
-  '/privacy',
-  '/cookies'
-];
+function writePage(filePath, template, { html, head }) {
+  const page = template
+    .replace(HEAD_MARKER, head)
+    .replace(ROOT_MARKER, `<div id="root">${html}</div>`);
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, page, 'utf-8');
+}
 
 async function prerender() {
-  console.log('\n🚀 Starting Nexivo Static Pre-Rendering (SSG) Build...\n');
+  console.log('\nStarting Nexivo static pre-rendering...\n');
 
   const templatePath = path.resolve(distDir, 'index.html');
   if (!fs.existsSync(templatePath)) {
-    console.error('❌ dist/index.html not found! Run "vite build" first.');
+    console.error('dist/index.html not found. Run "vite build" first.');
     process.exit(1);
   }
 
   const template = fs.readFileSync(templatePath, 'utf-8');
+  if (!template.includes(HEAD_MARKER) || !template.includes(ROOT_MARKER)) {
+    console.error(`index.html must contain ${HEAD_MARKER} and ${ROOT_MARKER}.`);
+    process.exit(1);
+  }
 
-  // Launch Vite server in SSR mode to load React components
   const vite = await createServer({
     root: rootDir,
     server: { middlewareMode: true },
-    appType: 'custom'
+    appType: 'custom',
+    logLevel: 'error',
   });
 
-  let generatedCount = 0;
-
   try {
-    const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
+    const { render, getPublicRoutes, generateSitemapXml } = await vite.ssrLoadModule('/src/entry-server.jsx');
+    const routes = getPublicRoutes();
 
-    for (const url of routes) {
-      const { html } = render(url);
-      const appHtml = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-
-      let filePath;
-      if (url === '/') {
-        filePath = path.resolve(distDir, 'index.html');
-      } else {
-        const routeDir = path.resolve(distDir, url.slice(1));
-        if (!fs.existsSync(routeDir)) {
-          fs.mkdirSync(routeDir, { recursive: true });
-        }
-        filePath = path.resolve(routeDir, 'index.html');
-      }
-
-      fs.writeFileSync(filePath, appHtml, 'utf-8');
-      generatedCount++;
-      console.log(`  [SSG] Generated static HTML: ${url} -> ${path.relative(rootDir, filePath)}`);
+    for (const { url } of routes) {
+      const filePath = url === '/'
+        ? path.resolve(distDir, 'index.html')
+        : path.resolve(distDir, url.slice(1), 'index.html');
+      writePage(filePath, template, render(url));
+      console.log(`  [SSG] ${url} -> ${path.relative(rootDir, filePath)}`);
     }
 
-    console.log(`\n✅ Successfully pre-rendered ${generatedCount} static pages for SEO!`);
+    // 404 page: rendered from the NotFound route, marked noindex.
+    writePage(path.resolve(distDir, '404.html'), template, render('/__not-found__'));
+    console.log('  [SSG] 404 -> dist/404.html');
+
+    fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), generateSitemapXml(), 'utf-8');
+    console.log(`  [SSG] sitemap.xml (${routes.length} URLs)`);
+
+    console.log(`\nPre-rendered ${routes.length} pages, a 404 page and the sitemap.`);
   } catch (err) {
-    console.error('❌ Error during pre-rendering:', err);
-    process.exit(1);
+    console.error('Error during pre-rendering:', err);
+    process.exitCode = 1;
   } finally {
     await vite.close();
   }
