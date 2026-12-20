@@ -58,6 +58,10 @@ async function prerender() {
       console.log(`  [SSG] ${url} -> ${path.relative(rootDir, filePath)}`);
     }
 
+    // Admin shell: no pre-rendered content (the editor loads after the GitHub sign-in check).
+    writePage(path.resolve(distDir, 'admin', 'index.html'), template, { html: '', head: render('/admin').head });
+    console.log('  [SSG] /admin -> dist/admin/index.html (empty shell, noindex)');
+
     // 404 page: rendered from the NotFound route, marked noindex.
     writePage(path.resolve(distDir, '404.html'), template, render('/__not-found__'));
     console.log('  [SSG] 404 -> dist/404.html');

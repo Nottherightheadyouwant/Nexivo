@@ -4,14 +4,11 @@
 // That means every visitor sees the same posts, and every published post
 // is pre-rendered to static HTML and added to the sitemap at build time.
 //
-// To write or edit posts: run `npm run dev` and open http://localhost:5173/admin.
-// The local editor saves straight into src/content/posts.json. Commit and push
-// that file and the live site updates on the next deploy. There is no admin
-// page on the live site, so there is nothing for anyone to log in to.
+// To write or edit posts: open https://www.studionexivo.com/admin and sign in with GitHub
+// (only the founders' accounts are allowed). Saving commits posts.json to the repository
+// and Vercel rebuilds the site. Running `npm run dev` gives the same editor locally.
 
 import postsData from '../content/posts.json';
-
-const BLOG_API = '/__nexivo/posts';
 
 function sortByDate(posts) {
   return [...posts].sort(
@@ -35,24 +32,67 @@ export function getPostBySlug(slug, { includeDrafts = false } = {}) {
   return pool.find((p) => p.slug === slug);
 }
 
-// ---------- Local editor (dev only) ----------
+// ---------- Admin editor ----------
+// Live site: the editor talks to /api/posts, which checks the founder's GitHub login and
+// commits posts.json to the repository (Vercel then rebuilds the site).
+// Local development (npm run dev): it saves straight into src/content/posts.json instead.
 
-async function writePosts(posts) {
-  if (!import.meta.env.DEV) {
-    throw new Error('Posts can only be edited in the local editor (npm run dev).');
+const DEV_API = '/__nexivo/posts';
+const LIVE_API = '/api/posts';
+
+async function readError(res) {
+  try {
+    const data = await res.json();
+    return data.error || `Request failed (${res.status})`;
+  } catch {
+    return `Request failed (${res.status})`;
   }
-  const res = await fetch(BLOG_API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(posts, null, 2),
-  });
-  if (!res.ok) {
-    throw new Error(`Saving failed (${res.status})`);
-  }
-  return sortByDate(posts);
 }
 
-export async function savePost(postData, currentPosts) {
+/** Who is signed in to the admin: { login } | { signedOut: true } | { notConfigured: [...] }. */
+export async function getAdminSession() {
+  if (import.meta.env.DEV) return { login: 'local' };
+  const res = await fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });
+  if (res.ok) return res.json();
+  if (res.status === 503) {
+    const data = await res.json().catch(() => ({}));
+    return { notConfigured: data.missing || [] };
+  }
+  return { signedOut: true };
+}
+
+/** Loads every post, drafts included. Returns { posts, sha }. */
+export async function loadAdminPosts() {
+  if (import.meta.env.DEV) return { posts: getAllPosts(), sha: null };
+  const res = await fetch(LIVE_API, { credentials: 'same-origin', cache: 'no-store' });
+  if (!res.ok) throw new Error(await readError(res));
+  const data = await res.json();
+  return { posts: sortByDate(data.posts), sha: data.sha };
+}
+
+async function writePosts(posts, sha, message) {
+  if (import.meta.env.DEV) {
+    const res = await fetch(DEV_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(posts, null, 2),
+    });
+    if (!res.ok) throw new Error(`Saving failed (${res.status})`);
+    return { posts: sortByDate(posts), sha: null };
+  }
+  const res = await fetch(LIVE_API, {
+    method: 'PUT',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ posts, sha, message }),
+  });
+  if (!res.ok) throw new Error(await readError(res));
+  const data = await res.json();
+  return { posts: sortByDate(posts), sha: data.sha };
+}
+
+/** Adds or updates a post. Returns { posts, sha }. */
+export async function savePost(postData, currentPosts, sha) {
   const posts = [...currentPosts];
   const existingIdx = posts.findIndex((p) => p.id === postData.id);
   const slugTaken = posts.some((p) => p.slug === postData.slug && p.id !== postData.id);
@@ -76,11 +116,18 @@ export async function savePost(postData, currentPosts) {
     posts.unshift(formattedPost);
   }
 
-  return writePosts(posts);
+  const verb = existingIdx >= 0 ? 'Update' : 'Add';
+  return writePosts(posts, sha, `Blog: ${verb} "${formattedPost.title}"`);
 }
 
-export async function deletePost(id, currentPosts) {
-  return writePosts(currentPosts.filter((p) => p.id !== id));
+/** Deletes a post. Returns { posts, sha }. */
+export async function deletePost(id, currentPosts, sha) {
+  const target = currentPosts.find((p) => p.id === id);
+  return writePosts(
+    currentPosts.filter((p) => p.id !== id),
+    sha,
+    `Blog: Delete "${target ? target.title : id}"`
+  );
 }
 
 // ---------- Formatting helpers ----------

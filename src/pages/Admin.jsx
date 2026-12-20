@@ -1,19 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Plus, Edit3, Trash2, Eye, Check, X,
   Search, ArrowLeft, Image as ImageIcon, Heading, Type, Quote,
-  List as ListIcon, Code, Globe, Save, MessageSquare, Info
+  List as ListIcon, Code, Globe, Save, MessageSquare, Info, LogOut, LogIn, Lock
 } from 'lucide-react';
 import {
-  getAllPosts, savePost, deletePost, formatDate, slugify, AUTHORS
+  getAdminSession, loadAdminPosts, savePost, deletePost, formatDate, slugify, AUTHORS
 } from '../utils/blogStorage';
 import { WHATSAPP_BOT_SYSTEM_PROMPT } from '../utils/aiPrompt';
 
-// LOCAL BLOG EDITOR
-// This page only exists while running `npm run dev` on your own computer.
-// It is left out of the live site completely, so there is no login to attack.
-// Saving writes to src/content/posts.json. Commit and push that file to publish.
+// BLOG EDITOR
+// Live site: founders sign in with GitHub (only the usernames in ADMIN_GITHUB_USERS are allowed).
+// Every save commits src/content/posts.json to the repository and Vercel republishes the site.
+// The login is checked on the server (api/), so nothing here can be bypassed from the browser.
+
+const LOGIN_ERRORS = {
+  not_allowed: 'That GitHub account is not on the list of Nexivo admins.',
+  login_failed: 'Sign-in did not complete. Please try again.',
+};
 
 // Preset stock images for easy one-click select
 const PRESET_IMAGES = [
@@ -28,8 +33,11 @@ export default function Admin() {
   const [isSaving, setIsSaving] = useState(false);
   const [promptCopied, setPromptCopied] = useState(false);
 
-  // Posts state
-  const [posts, setPosts] = useState(() => getAllPosts());
+  // Session & posts state
+  const [session, setSession] = useState(null); // null = checking
+  const [sha, setSha] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  const [posts, setPosts] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
 
@@ -54,6 +62,26 @@ export default function Admin() {
   const [blocks, setBlocks] = useState([
     { id: 'b-1', type: 'text', text: '' }
   ]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const current = await getAdminSession();
+        if (cancelled) return;
+        setSession(current);
+        if (current.login) {
+          const data = await loadAdminPosts();
+          if (cancelled) return;
+          setPosts(data.posts);
+          setSha(data.sha);
+        }
+      } catch (err) {
+        if (!cancelled) setLoadError(err.message);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const showToast = (type, text) => {
     setNotification({ type, text });
@@ -104,11 +132,12 @@ export default function Admin() {
   };
 
   const handleDeletePost = async (id, postTitle) => {
-    if (!window.confirm(`Delete "${postTitle}"? This removes it from src/content/posts.json.`)) return;
+    if (!window.confirm(`Delete "${postTitle}"? This removes it from the blog.`)) return;
     try {
-      const updated = await deletePost(id, posts);
-      setPosts(updated);
-      showToast('success', 'Article deleted. Commit and push posts.json to update the live site.');
+      const result = await deletePost(id, posts, sha);
+      setPosts(result.posts);
+      setSha(result.sha);
+      showToast('success', publishNote('Article deleted.'));
     } catch (err) {
       showToast('error', err.message);
     }
@@ -186,9 +215,10 @@ export default function Admin() {
     };
 
     try {
-      const updated = await savePost(postData, posts);
-      setPosts(updated);
-      showToast('success', 'Saved to posts.json. Commit and push it to publish on the live site.');
+      const result = await savePost(postData, posts, sha);
+      setPosts(result.posts);
+      setSha(result.sha);
+      showToast('success', publishNote('Saved.'));
       setViewMode('list');
     } catch (err) {
       showToast('error', err.message);
@@ -197,12 +227,54 @@ export default function Admin() {
     }
   };
 
+  const isLocal = session && session.login === 'local';
+  const publishNote = (prefix) => (isLocal
+    ? `${prefix} Commit and push src/content/posts.json to publish.`
+    : `${prefix} The live site updates in about a minute.`);
+
   const filteredPosts = posts.filter((p) => {
     const matchesFilter = filterStatus === 'all' || p.status === filterStatus;
     const q = searchQuery.toLowerCase();
     const matchesSearch = p.title.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
     return matchesFilter && matchesSearch;
   });
+
+  // ----- Sign-in screens -----
+  if (!session || !session.login) {
+    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const loginError = params && LOGIN_ERRORS[params.get('error')];
+    return (
+      <main style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8rem 1rem 4rem' }}>
+        <div className="glass-card" style={{ maxWidth: '440px', width: '100%', padding: '2.5rem', textAlign: 'center', border: '1px solid var(--line-strong)' }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(29,158,117,0.15)', border: '1px solid rgba(29,158,117,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem', color: 'var(--teal-light)' }}>
+            <Lock size={26} />
+          </div>
+          <h1 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--offwhite)', marginBottom: '0.5rem' }}>Nexivo Blog Admin</h1>
+          {!session ? (
+            <p style={{ color: 'rgba(244,242,235,0.6)' }} aria-live="polite">Checking your sign-in...</p>
+          ) : session.notConfigured ? (
+            <p style={{ color: '#ffd166', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              Admin sign-in is not set up yet. Add these environment variables in Vercel and redeploy:{' '}
+              <code>{session.notConfigured.join(', ')}</code>
+            </p>
+          ) : (
+            <>
+              <p style={{ color: 'rgba(244,242,235,0.65)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+                Sign in with the GitHub account that has access to the Nexivo repository.
+              </p>
+              {loginError && (
+                <p role="alert" style={{ color: '#ff6b6b', fontSize: '0.85rem', marginBottom: '1rem' }}>{loginError}</p>
+              )}
+              <a href="/api/auth/login" className="btn-primary" style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}>
+                <LogIn size={18} /> Sign in with GitHub
+              </a>
+            </>
+          )}
+          {loadError && <p role="alert" style={{ color: '#ff6b6b', fontSize: '0.85rem', marginTop: '1rem' }}>{loadError}</p>}
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main style={{ minHeight: '100vh', paddingBottom: '6rem' }}>
@@ -229,6 +301,11 @@ export default function Admin() {
             <Link to="/blog" style={{ textDecoration: 'none' }} className="btn-outline">
               <Globe size={16} /> View Blog
             </Link>
+            {!isLocal && (
+              <a href="/api/auth/logout" className="btn-outline" style={{ textDecoration: 'none' }} title={`Signed in as ${session.login}`}>
+                <LogOut size={16} /> Sign out ({session.login})
+              </a>
+            )}
             {viewMode === 'list' ? (
               <button onClick={handleNewPost} className="btn-primary">
                 <Plus size={16} /> Create New Article
@@ -249,9 +326,11 @@ export default function Admin() {
           <div className="glass-card" style={{ padding: '1.4rem 1.6rem', marginBottom: '2rem', border: '1px solid var(--teal-light)', display: 'flex', gap: '0.9rem', alignItems: 'flex-start' }}>
             <Info size={20} color="#5DCAA5" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div style={{ fontSize: '0.88rem', color: 'rgba(244,242,235,0.8)', lineHeight: 1.6 }}>
-              <strong style={{ color: 'var(--offwhite)' }}>How publishing works:</strong> saving here updates <code>src/content/posts.json</code> on this computer.
-              Commit and push that file and the live site rebuilds with the post pre-rendered, in the sitemap and with its own meta tags.
-              Drafts stay hidden from the public blog.
+              <strong style={{ color: 'var(--offwhite)' }}>How publishing works:</strong>{' '}
+              {isLocal
+                ? <>you are running the site locally, so saving updates <code>src/content/posts.json</code> on this computer. Commit and push it to publish.</>
+                : <>each save is committed to GitHub under your name and the live site rebuilds in about a minute, with the post pre-rendered, in the sitemap and with its own meta tags.</>}
+              {' '}Drafts stay hidden from the public blog.
             </div>
           </div>
 
@@ -593,7 +672,7 @@ export default function Admin() {
                   </div>
 
                   <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                    <Save size={16} /> {isSaving ? 'Saving...' : 'Save to posts.json'}
+                    <Save size={16} /> {isSaving ? 'Saving...' : (isLocal ? 'Save to posts.json' : 'Save & publish')}
                   </button>
                 </div>
 

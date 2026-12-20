@@ -20,9 +20,9 @@ import BlogDetail from './pages/BlogDetail';
 import NotFound from './pages/NotFound';
 import useDocumentMeta from './seo/useDocumentMeta';
 
-// The blog editor only exists in local development (npm run dev).
-// In the production build this is `null`, so the editor code is not shipped at all.
-const Admin = import.meta.env.DEV ? lazy(() => import('./pages/Admin')) : null;
+// The blog editor loads as a separate file, so normal visitors never download it.
+// Access is controlled on the server by the GitHub login in api/.
+const Admin = lazy(() => import('./pages/Admin'));
 
 function RouteEffects() {
   const { pathname } = useLocation();
@@ -66,12 +66,10 @@ export default function AppContent() {
           <Route path="/pricing" element={<Pricing triggerToast={triggerToast} openBrochure={openBrochure} />} />
           <Route path="/blog" element={<Blog openBrochure={openBrochure} />} />
           <Route path="/blog/:slug" element={<BlogDetail openBrochure={openBrochure} />} />
-          {Admin && (
-            <Route
-              path="/admin"
-              element={<Suspense fallback={<main style={{ minHeight: '60vh' }} />}><Admin /></Suspense>}
-            />
-          )}
+          <Route
+            path="/admin"
+            element={<Suspense fallback={<main style={{ minHeight: '60vh' }} />}><Admin /></Suspense>}
+          />
           <Route path="/contact" element={<Contact triggerToast={triggerToast} openBrochure={openBrochure} />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />

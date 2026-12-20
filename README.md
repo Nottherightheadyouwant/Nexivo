@@ -27,13 +27,22 @@ npm run lint     # check the code
 
 ## Writing blog posts
 
-1. Run `npm run dev` and open http://localhost:5173/admin.
-2. Write or edit a post and click **Save to posts.json**. Drafts stay hidden.
-3. Commit and push `src/content/posts.json`. Vercel rebuilds, and the post gets its own page,
-   meta tags and a sitemap entry.
+1. Go to https://www.studionexivo.com/admin and click **Sign in with GitHub**.
+   Only the GitHub usernames listed in `ADMIN_GITHUB_USERS` can get in.
+2. Write or edit a post and click **Save & publish**. Drafts stay hidden.
+3. The save is committed to GitHub under your name, and Vercel republishes the site in about a
+   minute. The post gets its own page, meta tags and a sitemap entry.
 
-The editor only exists in local development. It is not part of the live site, so there is no
-admin login to protect.
+If both founders edit at the same time, the second save is stopped with a message to reload,
+so nobody overwrites the other's work.
+
+Running `npm run dev` gives the same editor at http://localhost:5173/admin without signing in;
+there it saves straight into `src/content/posts.json`.
+
+| Folder / file | What it holds |
+|---|---|
+| `api/auth/*` | GitHub sign-in for the admin (Vercel serverless functions). |
+| `api/posts.js` | Loads and saves posts by committing `src/content/posts.json` to GitHub. |
 
 ## Environment variables
 
@@ -42,6 +51,8 @@ Copy `.env.example` to `.env` for local work and add the same keys in Vercel. Al
 - `VITE_GOOGLE_SHEET_URL`: Google Apps Script web app that saves enquiries to the leads sheet.
 - `VITE_EMAILJS_*`: EmailJS keys to email the brochure and contact enquiries.
 - `VITE_PAGESPEED_API_KEY`: Google PageSpeed Insights key for the Website Health Check.
+- `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`, `ADMIN_GITHUB_USERS`: the admin sign-in
+  (server only, see `.env.example` for how to create the GitHub OAuth app).
 
 ## Lead sheet script
 

@@ -104,6 +104,10 @@ export function getPageMeta(pathname) {
     return meta;
   }
 
+  if (path === '/admin') {
+    return { ...base, title: `Blog Admin | ${SITE.name}`, description: 'Studio Nexivo blog admin.', noindex: true };
+  }
+
   const serviceMatch = path.match(/^\/services\/([^/]+)$/);
   if (serviceMatch) {
     const service = servicesMap[serviceMatch[1]];
