@@ -13,7 +13,7 @@
     "status": "published",
     "featured": false,
     "publishedAt": "2026-12-20T10:23:39.000Z",
-    "updatedAt": "2026-12-20T10:29:34.000Z",
+    "updatedAt": "2026-12-20T10:32:44.000Z",
     "metaTitle": "How to Create Google Business Profile (No Office)",
     "metaDescription": "How to create Google Business Profile without an office in India: set up a service area business, hide your home address and pass video verification.",
     "focusKeyword": "how to create google business profile",
@@ -37,16 +37,12 @@
       {
         "id": "b-4",
         "type": "text",
-        "text": "In its [service area guidelines](https://support.google.com/business/answer/9157481), Google defines 3 types of businesses:"
+        "text": "In its [service area guidelines](https://support.google.com/business/answer/9157481), Google splits businesses into three types."
       },
       {
         "id": "b-5",
-        "type": "list",
-        "items": [
-          "**Storefront:** customers come to your shop, clinic or office, which has permanent signage.",
-          "**Service area business:** you go to the customer to provide the service, and they never come to your address. Plumbers, home tutors, cleaning services and caterers are examples.",
-          "**Hybrid:** customers come to you, and you also go to them. Some salons work this way, offering bridal makeup at the customer's home."
-        ]
+        "type": "text",
+        "text": "A **storefront** is a shop, clinic or office that customers visit, with permanent signage. A **service area business** goes to the customer instead, and customers never come to its address; plumbers, home tutors, cleaning services and caterers are good examples. A **hybrid** business does both, like a salon that welcomes walk-ins but also offers bridal makeup at the customer's home."
       },
       {
         "id": "b-6",
@@ -61,15 +57,13 @@
       },
       {
         "id": "b-8",
-        "type": "list",
-        "items": [
-          "A Google account for the business. Google recommends an email address on your own domain if you have one; otherwise any Gmail address works.",
-          "The exact name you use on your invoices, visiting card and WhatsApp Business. Don't add any other words to it.",
-          "A phone number customers can use to reach you, preferably the same number you use for WhatsApp.",
-          "Your home or base address. Google uses it to verify your business but does not show it to the public.",
-          "The areas you serve, by city, locality or PIN code.",
-          "One document showing your business name, such as an invoice, a Shop and Establishment certificate or a utility bill."
-        ]
+        "type": "text",
+        "text": "Keep a few things ready before you begin. You need a Google account for the business; Google recommends an email address on your own domain if you have one, but any Gmail address works. Use your business name exactly as it appears on your invoices, visiting card and WhatsApp Business, without adding extra words. Have a phone number customers can reach, ideally the one you use for WhatsApp."
+      },
+      {
+        "id": "b-8-2",
+        "type": "text",
+        "text": "You will also need your home or base address, which Google uses to verify the business but never shows to the public, along with the cities, localities or PIN codes you serve. Finally, keep one document with your business name on it handy, such as an invoice, a Shop and Establishment certificate or a utility bill."
       },
       {
         "id": "b-9",
@@ -111,16 +105,12 @@
       {
         "id": "b-14",
         "type": "text",
-        "text": "Google's help pages list a few rules about service areas that are worth knowing before you enter them:"
+        "text": "Google's help pages set a few rules for service areas that are worth knowing before you enter them."
       },
       {
         "id": "b-15",
-        "type": "list",
-        "items": [
-          "Don't cover an area larger than about two hours of driving from where your business is based.",
-          "Don't enter an entire state or country as a service area.",
-          "Include the localities and PIN codes you actually work in. An Ahmedabad based home tutor might add Bopal, Satellite and Prahlad Nagar rather than the whole state."
-        ]
+        "type": "text",
+        "text": "Keep your overall area within about two hours of driving from where your business is based, and never enter a whole state or country. Stick to the localities and PIN codes you actually work in: an Ahmedabad based home tutor, for example, might add Bopal, Satellite and Prahlad Nagar rather than the whole of Gujarat."
       },
       {
         "id": "b-16",
@@ -157,12 +147,8 @@
       },
       {
         "id": "b-22",
-        "type": "list",
-        "items": [
-          "Your video must be one continuous, unedited recording of at least 30 seconds.",
-          "You must record it live through your Business Profile on your phone. You can't upload a video you filmed earlier.",
-          "Don't show bank account, tax or ID numbers, private information about you or anyone else, or other people's faces."
-        ]
+        "type": "text",
+        "text": "The video has to be one continuous, unedited recording of at least 30 seconds, filmed live through your Business Profile on your phone; you can't upload something you recorded earlier. Keep bank account, tax and ID numbers off screen, along with any private information and other people's faces."
       },
       {
         "id": "b-23",
@@ -211,19 +197,17 @@
       {
         "id": "b-30",
         "type": "text",
-        "text": "An incomplete profile won't get you very far. Spend some time on the following:"
+        "text": "An incomplete profile won't get you very far, so spend half an hour filling it in properly."
       },
       {
         "id": "b-31",
-        "type": "list",
-        "items": [
-          "Set business hours that reflect when you're actually available to answer calls and messages.",
-          "Write a plain, clear description of the services you offer and the areas you serve, for customers rather than for Google.",
-          "If you're comfortable doing so, list your services with prices.",
-          "Post photos of jobs you've completed, your tools and your team. With no storefront to show, photos of your work matter a lot.",
-          "Turn on messaging or add your WhatsApp number, so customers can reach you the way they prefer.",
-          "Send each happy customer a WhatsApp message with a direct link to leave a review on your profile."
-        ]
+        "type": "text",
+        "text": "Start with business hours that match when you actually answer calls and messages, and a plain, clear description of your services and the areas you serve, written for customers rather than for Google. If you're comfortable sharing prices, list your services with them."
+      },
+      {
+        "id": "b-31-2",
+        "type": "text",
+        "text": "Photos matter more than usual when there is no storefront to show, so post pictures of finished jobs, your tools and your team. Turn on messaging or add your WhatsApp number so customers can reach you the way they prefer, and after every job send happy customers a WhatsApp message with a direct link to leave a review."
       },
       {
         "id": "b-32",
