@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-x-clip border-t border-line bg-[#090908] pb-10 pt-16 text-fg md:pt-20"
+      className="relative overflow-x-clip border-t border-line bg-[#050507] pb-10 pt-16 text-fg md:pt-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12 md:pb-16">
@@ -81,7 +81,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/book"
-                    className="inline-flex items-center gap-1 text-accent-sky transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-1 text-cobalt-text transition-colors hover:text-accent"
                   >
                     Book call
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,9 +110,9 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${SITE.contact.email}`}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-accent-sky"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-text"
                   >
-                    <Mail className="h-3.5 w-3.5 text-accent-sky" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 text-cobalt-text" aria-hidden="true" />
                     Email
                   </a>
                 </li>

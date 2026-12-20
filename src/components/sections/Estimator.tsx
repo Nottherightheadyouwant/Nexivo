@@ -83,7 +83,7 @@ export function Estimator() {
                 className="mt-4 max-w-[14ch] font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
               >
                 Pick your scope.{" "}
-                <span className="text-accent-sky">See the number.</span>
+                <span className="text-cobalt-text">See the number.</span>
               </h2>
               <p className="mt-4 max-w-[50ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
                 No surprise quotes. Start with our confirmed Starter Website and
@@ -110,7 +110,7 @@ export function Estimator() {
                   <p className="font-display text-2xl font-extrabold text-fg tabular-nums md:text-3xl">
                     {formatINR(pkg.price)}
                   </p>
-                  <p className="font-mono text-[11px] text-accent-sky uppercase tabular-nums">
+                  <p className="font-mono text-[11px] text-cobalt-text uppercase tabular-nums">
                     {pkg.minDays}–{pkg.maxDays} days
                   </p>
                 </div>
@@ -171,7 +171,7 @@ export function Estimator() {
                     </p>
 
                     <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[12px] tabular-nums">
-                      <span className="font-bold text-accent-sky">
+                      <span className="font-bold text-cobalt-text">
                         +{formatINR(addon.price)}
                       </span>
                       <span className="text-[10px] text-fg-subtle uppercase">
@@ -187,10 +187,10 @@ export function Estimator() {
           </div>
 
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="overflow-hidden rounded-[26px] border-2 border-bg bg-fg p-6 text-bg shadow-[10px_10px_0_#5FDBAE] md:p-8">
+            <div className="overflow-hidden rounded-[26px] border-2 border-bg bg-fg p-6 text-bg shadow-[10px_10px_0_#3D5AFF] md:p-8">
               <div className="flex items-center justify-between border-b-2 border-dashed border-bg/20 pb-4 font-mono text-[11px] font-bold tracking-[0.08em] uppercase">
                 <span>Live Estimate</span>
-                <span className="rounded-full bg-bg px-3 py-1 text-accent tabular-nums">
+                <span className="rounded-full bg-spark px-3 py-1 text-bg tabular-nums">
                   {calculation.minDays}–{calculation.maxDays} days
                 </span>
               </div>

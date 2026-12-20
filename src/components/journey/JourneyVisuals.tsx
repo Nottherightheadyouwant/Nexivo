@@ -118,7 +118,7 @@ function DesignStage() {
           <p className="font-display text-5xl font-extrabold leading-none tracking-[-0.06em] text-fg sm:text-6xl">
             Aa
           </p>
-          <p className="mt-1 font-mono text-[10px] tracking-[0.08em] text-accent-sky uppercase">
+          <p className="mt-1 font-mono text-[10px] tracking-[0.08em] text-cobalt-text uppercase">
             Bold type direction
           </p>
         </div>
@@ -142,7 +142,7 @@ function DesignStage() {
         className="rounded-[16px] border border-accent/50 bg-accent-navy/45 p-4 backdrop-blur-sm"
       >
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.08em] text-accent-sky uppercase">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
             <Sparkles className="h-3 w-3" aria-hidden="true" />
             Logo-matched system
           </span>
@@ -169,11 +169,11 @@ function BuildStage() {
           <span className="h-2 w-2 rounded-full bg-accent-sky" />
           <span className="h-2 w-2 rounded-full bg-fg/30" />
         </div>
-        <p className="text-accent-sky">&lt;Page speed=&quot;fast&quot;&gt;</p>
+        <p className="text-cobalt-text">&lt;Page speed=&quot;fast&quot;&gt;</p>
         <p className="pl-3 text-fg/85">&lt;MobileFirst /&gt;</p>
         <p className="pl-3 text-accent">&lt;SEO ready /&gt;</p>
         <p className="pl-3 text-fg/75">&lt;CMS optional /&gt;</p>
-        <p className="text-accent-sky">&lt;/Page&gt;</p>
+        <p className="text-cobalt-text">&lt;/Page&gt;</p>
       </div>
 
       {/* Live phone frame */}
@@ -223,7 +223,7 @@ function LaunchStage() {
       {/* Corner stickers */}
       <span
         data-live="float"
-        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[10px] font-bold text-accent-sky uppercase"
+        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[10px] font-bold text-cobalt-text uppercase"
       >
         <Search className="h-3 w-3" aria-hidden="true" />
         SEO Ready
@@ -281,7 +281,7 @@ function GrowStage() {
             data-live="float-delay"
             className="h-36 w-full rounded-t-[10px] bg-gradient-to-t from-accent to-accent-sky shadow-[0_0_28px_rgba(95,219,174,0.4)]"
           />
-          <span className="font-mono text-[9px] font-bold text-accent-sky uppercase">Scale</span>
+          <span className="font-mono text-[9px] font-bold text-cobalt-text uppercase">Scale</span>
         </div>
       </div>
     </div>

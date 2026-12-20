@@ -9,21 +9,21 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const CARD_THEMES = [
   {
-    bg: "bg-surface border-accent/45",
+    bg: "bg-surface border-accent/55",
     badge: "bg-accent text-bg",
-    glow: "from-accent/25 via-accent-navy/20 to-transparent",
-    placeholderText: "text-accent-sky",
+    glow: "from-accent/25 via-accent-sky/20 to-transparent",
+    placeholderText: "text-accent",
   },
   {
-    bg: "bg-accent-navy/90 border-accent-sky/45",
-    badge: "bg-accent-sky text-bg",
-    glow: "from-accent-sky/25 via-accent/15 to-transparent",
+    bg: "bg-accent-sky border-fg/20 text-fg",
+    badge: "bg-fg text-bg",
+    glow: "from-fg/20 via-accent/15 to-transparent",
     placeholderText: "text-fg",
   },
   {
     bg: "bg-fg text-bg border-bg/15",
-    badge: "bg-bg text-fg",
-    glow: "from-accent/20 via-transparent to-transparent",
+    badge: "bg-spark text-bg",
+    glow: "from-spark/25 via-transparent to-transparent",
     placeholderText: "text-bg",
   },
 ] as const;
@@ -131,7 +131,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
             {project.name}
           </h3>
           <p
-            className={`mt-2 text-[14px] leading-[1.55] md:text-[15px] ${isLight ? "text-bg/75" : "text-fg-muted"
+            className={`mt-2 text-[14px] leading-[1.55] md:text-[15px] ${isLight ? "text-bg/75" : index === 1 ? "text-fg/85" : "text-fg-muted"
               }`}
           >
             {project.summary}
@@ -141,7 +141,9 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
         <p
           className={`border-t pt-3 font-mono text-[11px] tracking-[0.06em] uppercase ${isLight
             ? "border-bg/15 text-bg/60"
-            : "border-fg/12 text-fg-subtle"
+            : index === 1
+              ? "border-fg/20 text-fg/75"
+              : "border-fg/12 text-fg-subtle"
             }`}
         >
           {project.liveUrl ? "Open live project ↗" : "Preview coming soon"}
@@ -176,7 +178,7 @@ export function Work() {
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent-sky uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
               05 / Selected Work
             </span>
             <h2

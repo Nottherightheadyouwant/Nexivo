@@ -26,7 +26,7 @@ export function Founders() {
               className="mt-4 max-w-[14ch] font-display text-[clamp(2.2rem,5vw,4.1rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
             >
               No handoffs.{" "}
-              <span className="text-accent-sky">Work 1:1.</span>
+              <span className="text-cobalt-text">Work 1:1.</span>
             </h2>
           </Reveal>
 
@@ -53,8 +53,8 @@ export function Founders() {
                   <div className="flex items-start justify-between gap-4">
                     <div
                       className={`relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-2 font-display text-4xl font-extrabold tracking-[-0.06em] md:h-28 md:w-28 md:text-5xl ${isPrimary
-                        ? "border-bg bg-accent text-bg shadow-[6px_6px_0_#7CC4F5]"
-                        : "border-bg bg-fg text-bg shadow-[6px_6px_0_#5FDBAE]"
+                        ? "border-bg bg-accent text-bg shadow-[6px_6px_0_#3D5AFF]"
+                        : "border-bg bg-spark text-bg shadow-[6px_6px_0_#F5F2EB]"
                         }`}
                     >
                       {founder.image ? (
@@ -79,7 +79,7 @@ export function Founders() {
                     {founder.name}
                   </h3>
                   <p
-                    className={`mt-2 font-mono text-[12px] font-semibold tracking-[0.05em] uppercase ${isPrimary ? "text-accent" : "text-accent-sky"
+                    className={`mt-2 font-mono text-[12px] font-semibold tracking-[0.05em] uppercase ${isPrimary ? "text-accent" : "text-spark"
                       }`}
                   >
                     {founder.role}

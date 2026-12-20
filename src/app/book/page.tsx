@@ -37,7 +37,7 @@ export default function BookPage() {
             </span>
             <h1 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.65rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase">
               Talk 1:1 with{" "}
-              <span className="text-accent-sky">the founders.</span>
+              <span className="text-cobalt-text">the founders.</span>
             </h1>
             <p className="mt-4 max-w-[42ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
               Tell us what you&apos;re building or trying to grow. No sales

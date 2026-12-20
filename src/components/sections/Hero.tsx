@@ -109,9 +109,9 @@ function ShowcaseDeck() {
 
         <div
           data-deck-card="right"
-          className="absolute right-0 top-6 w-[64%] rotate-[7deg] overflow-hidden rounded-[18px] border border-accent-sky/40 bg-accent-navy p-4 text-fg shadow-2xl will-change-transform sm:p-5"
+          className="absolute right-0 top-6 w-[64%] rotate-[7deg] overflow-hidden rounded-[18px] border border-fg/20 bg-accent-sky p-4 text-fg shadow-2xl will-change-transform sm:p-5"
         >
-          <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.08em] text-accent-sky uppercase">
+          <div className="flex items-center justify-between font-mono text-[10px] font-semibold tracking-[0.08em] text-fg/85 uppercase">
             <span>02 / Store</span>
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
           </div>
@@ -120,11 +120,11 @@ function ShowcaseDeck() {
             <br />
             Book Depot
           </p>
-          <p className="mt-1 text-[11px] text-fg/75">Online store + ledger</p>
+          <p className="mt-1 text-[11px] text-fg/80">Online store + ledger</p>
           <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden="true">
-            <div className="h-5 rounded-[5px] bg-fg/12" />
-            <div className="h-5 rounded-[5px] bg-accent/35" />
-            <div className="h-5 rounded-[5px] bg-accent-sky/30" />
+            <div className="h-5 rounded-[5px] bg-fg/20" />
+            <div className="h-5 rounded-[5px] bg-accent/80" />
+            <div className="h-5 rounded-[5px] bg-spark/90" />
           </div>
         </div>
 
@@ -149,7 +149,7 @@ function ShowcaseDeck() {
           <p className="relative mt-4 font-display text-[22px] font-extrabold leading-[1.0] tracking-[-0.035em] sm:text-[26px]">
             Reel
             <br />
-            <span className="text-accent-sky">Crafterr</span>
+            <span className="text-cobalt-text">Crafterr</span>
           </p>
           <p className="relative mt-1.5 text-[12px] text-fg-muted">
             Videography platform — 1:1 custom build
@@ -172,7 +172,7 @@ function ShowcaseDeck() {
 
         <div
           data-deck-card="badge"
-          className="absolute -bottom-1 right-2 z-20 -rotate-3 rounded-full border-2 border-bg bg-accent-sky px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.06em] text-bg uppercase shadow-xl sm:right-4"
+          className="absolute -bottom-1 right-2 z-20 -rotate-3 rounded-full border-2 border-bg bg-spark px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.06em] text-bg uppercase shadow-xl sm:right-4"
         >
           From ₹7,000
         </div>
@@ -354,11 +354,11 @@ export function Hero() {
               </span>
               <span className="hero-drift-right block will-change-transform">
                 <span className="block overflow-hidden pb-[0.06em]">
-                  <span className="hero-headline-inner inline-flex items-baseline gap-2.5 whitespace-nowrap text-accent-sky">
+                  <span className="hero-headline-inner inline-flex items-baseline gap-2.5 whitespace-nowrap text-cobalt-text">
                     speak.
                     <span
                       aria-hidden="true"
-                      className="hidden h-2.5 w-2.5 rounded-full bg-accent md:inline-block"
+                      className="hidden h-2.5 w-2.5 rounded-full bg-spark md:inline-block"
                     />
                   </span>
                 </span>
@@ -374,7 +374,7 @@ export function Hero() {
                 <Link
                   href="/#estimator"
                   onClick={() => trackEvent("estimate_click", { source: "hero" })}
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-accent-sky sm:w-auto"
+                  className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg sm:w-auto"
                 >
                   {HERO.primaryCta}
                   <ArrowUpRight

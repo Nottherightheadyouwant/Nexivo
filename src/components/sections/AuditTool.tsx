@@ -25,10 +25,10 @@ type AuditResult = {
 };
 
 function scoreColor(score: number | null): string {
-  if (score === null) return "#8B887F";
+  if (score === null) return "#888799";
   if (score >= 90) return "#5FDBAE";
-  if (score >= 50) return "#7CC4F5";
-  return "#F28B82";
+  if (score >= 50) return "#3D5AFF";
+  return "#FF6B4A";
 }
 
 function ScoreRing({ label, score }: { label: string; score: number | null }) {
@@ -42,7 +42,7 @@ function ScoreRing({ label, score }: { label: string; score: number | null }) {
     <div className="flex flex-col items-center rounded-[18px] border border-line bg-bg/80 p-4">
       <div className="relative h-20 w-20">
         <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90" aria-hidden="true">
-          <circle cx="40" cy="40" r={radius} fill="none" stroke="#2B2B25" strokeWidth="6" />
+          <circle cx="40" cy="40" r={radius} fill="none" stroke="#252530" strokeWidth="6" />
           <circle
             cx="40"
             cy="40"
@@ -122,7 +122,7 @@ export function AuditTool() {
 
       <div className="relative z-10 mx-auto max-w-[1040px] px-5 md:px-8 lg:px-12">
         <Reveal className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent-sky uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
             <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
             07 / Free PageSpeed Audit
           </span>
@@ -176,7 +176,7 @@ export function AuditTool() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-13 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-accent-sky disabled:cursor-wait disabled:opacity-75 sm:flex-none"
+                className="inline-flex h-13 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:flex-none"
               >
                 {loading ? (
                   <>
@@ -195,7 +195,7 @@ export function AuditTool() {
 
           {loading ? (
             <div className="mt-6 rounded-[18px] border border-line bg-surface/60 p-5 text-center">
-              <p className="font-mono text-[12px] tracking-[0.06em] text-accent-sky uppercase">
+              <p className="font-mono text-[12px] tracking-[0.06em] text-cobalt-text uppercase">
                 Running live Google Lighthouse check ({strategy})…
               </p>
               <p className="mt-1 text-[13px] text-fg-muted">
@@ -273,7 +273,7 @@ export function AuditTool() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent("whatsapp_click", { source: "audit_cta" })}
-                  className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 font-mono text-[11px] font-bold tracking-[0.07em] text-bg uppercase transition-colors hover:bg-accent-sky"
+                  className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 font-mono text-[11px] font-bold tracking-[0.07em] text-bg uppercase transition-colors hover:bg-fg"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Fix this with Nexivo

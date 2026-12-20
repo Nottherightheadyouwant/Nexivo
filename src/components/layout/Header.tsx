@@ -110,7 +110,7 @@ export function Header() {
             href="/book"
             className={`group inline-flex h-10 items-center gap-1.5 rounded-full px-5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase transition-all ${pathname === "/book"
               ? "bg-fg text-bg"
-              : "bg-accent text-bg hover:bg-accent-sky"
+              : "bg-accent text-bg hover:bg-fg"
               }`}
           >
             <span>Book call</span>
@@ -147,7 +147,7 @@ export function Header() {
                 className="flex items-center justify-between rounded-[14px] px-3 py-3.5 font-display text-2xl font-bold tracking-[-0.03em] text-fg transition-colors hover:bg-surface hover:text-accent"
               >
                 <span>{link.label}</span>
-                <span className="font-mono text-[12px] text-accent-sky tabular-nums">
+                <span className="font-mono text-[12px] text-cobalt-text tabular-nums">
                   0{idx + 1}
                 </span>
               </Link>

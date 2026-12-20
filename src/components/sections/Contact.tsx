@@ -92,7 +92,7 @@ export function Contact() {
                 className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
               >
                 Let&apos;s build{" "}
-                <span className="text-accent-sky">something sharp.</span>
+                <span className="text-cobalt-text">something sharp.</span>
               </h2>
               <p className="mt-4 max-w-[42ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
                 Message the founders directly — quick WhatsApp chat or drop a
@@ -127,7 +127,7 @@ export function Contact() {
                 className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent-sky"
               >
                 <div className="flex items-center gap-3.5">
-                  <Mail className="h-5 w-5 text-accent-sky" aria-hidden="true" />
+                  <Mail className="h-5 w-5 text-cobalt-text" aria-hidden="true" />
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
                       Email
@@ -287,7 +287,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-accent-sky disabled:opacity-70"
+                  className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
                 >
                   {submitting ? (
                     <>

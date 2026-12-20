@@ -190,7 +190,7 @@ export function BookForm() {
                 aria-pressed={active}
                 onClick={() => setTimeline(opt)}
                 className={`rounded-full border px-4 py-2 font-mono text-[11px] font-bold tracking-[0.05em] uppercase transition-colors ${active
-                  ? "border-accent-sky bg-accent-sky text-bg"
+                  ? "border-accent-sky bg-accent-sky text-fg"
                   : "border-line-strong bg-bg text-fg-muted hover:border-fg/40 hover:text-fg"
                   }`}
               >
@@ -237,7 +237,7 @@ export function BookForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-accent-sky disabled:opacity-70"
+          className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
         >
           {submitting ? (
             <>

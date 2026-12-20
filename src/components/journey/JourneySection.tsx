@@ -9,11 +9,11 @@ import {
 } from "@/components/journey/JourneyVisuals";
 
 const MOOD_GLOWS = [
-  "radial-gradient(65% 60% at 70% 45%, rgba(95,219,174,0.22), transparent 72%)",
-  "radial-gradient(65% 60% at 65% 50%, rgba(124,196,245,0.22), transparent 72%)",
-  "radial-gradient(65% 60% at 70% 40%, rgba(27,54,93,0.45), transparent 74%)",
+  "radial-gradient(65% 60% at 70% 45%, rgba(95,219,174,0.24), transparent 72%)",
+  "radial-gradient(65% 60% at 65% 50%, rgba(61,90,255,0.28), transparent 72%)",
+  "radial-gradient(65% 60% at 70% 40%, rgba(255,107,74,0.2), transparent 74%)",
   "radial-gradient(65% 60% at 60% 50%, rgba(95,219,174,0.26), transparent 72%)",
-  "radial-gradient(65% 60% at 72% 48%, rgba(124,196,245,0.28), transparent 72%)",
+  "radial-gradient(65% 60% at 72% 48%, rgba(61,90,255,0.3), transparent 72%)",
   "radial-gradient(65% 60% at 68% 45%, rgba(95,219,174,0.32), transparent 72%)",
 ];
 
@@ -155,7 +155,7 @@ export function JourneySection() {
               className="mt-4 max-w-[15ch] font-display text-[clamp(2.25rem,5.2vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
             >
               From first chat to{" "}
-              <span className="text-accent-sky">live growth.</span>
+              <span className="text-cobalt-text">live growth.</span>
             </h2>
           </div>
 
@@ -199,7 +199,7 @@ export function JourneySection() {
               style={{
                 transform: `scaleY(${Math.max(0.08, (activeIndex + 1) / steps.length)})`,
               }}
-              className="journey-rail absolute bottom-4 left-[11px] top-4 w-[3px] origin-top rounded-full bg-gradient-to-b from-accent via-accent-sky to-accent will-change-transform"
+              className="journey-rail absolute bottom-4 left-[11px] top-4 w-[3px] origin-top rounded-full bg-gradient-to-b from-accent via-accent-sky to-spark will-change-transform"
             />
 
             <ol className="space-y-2">
@@ -229,7 +229,7 @@ export function JourneySection() {
                     >
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-baseline gap-3">
-                          <span className="font-mono text-[12px] font-bold text-accent-sky tabular-nums">
+                          <span className="font-mono text-[12px] font-bold text-cobalt-text tabular-nums">
                             {step.index}
                           </span>
                           <span className="font-display text-[24px] font-extrabold tracking-[-0.03em] text-fg uppercase">
@@ -300,7 +300,7 @@ export function JourneySection() {
               <div className="relative z-10 border-t border-line bg-bg/80 px-6 py-5">
                 <div className="mb-2 flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.07em] uppercase tabular-nums">
                   <span className="text-fg-muted">Typical delivery timeline</span>
-                  <span className="text-accent-sky">
+                  <span className="text-cobalt-text">
                     {JOURNEY.deliveryWindow.minDays}–{JOURNEY.deliveryWindow.maxDays} days
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function JourneySection() {
                   <div
                     ref={desktopBarRef}
                     style={{ transform: `scaleX(${activeStep.progress})` }}
-                    className="journey-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-accent via-accent-sky to-accent will-change-transform"
+                    className="journey-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-accent via-accent-sky to-spark will-change-transform"
                   />
                 </div>
               </div>
@@ -346,7 +346,7 @@ export function JourneySection() {
             ref={mobileRailRef}
             aria-hidden="true"
             style={{ transform: "scaleY(0.16)" }}
-            className="journey-rail absolute bottom-3 left-[11px] top-3 w-[3px] origin-top rounded-full bg-gradient-to-b from-accent via-accent-sky to-accent will-change-transform"
+            className="journey-rail absolute bottom-3 left-[11px] top-3 w-[3px] origin-top rounded-full bg-gradient-to-b from-accent via-accent-sky to-spark will-change-transform"
           />
 
           <ol className="space-y-12">
@@ -370,7 +370,7 @@ export function JourneySection() {
                   />
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[12px] font-bold text-accent-sky tabular-nums">
+                    <span className="font-mono text-[12px] font-bold text-cobalt-text tabular-nums">
                       {step.index}
                     </span>
                     <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-mono text-[10px] font-bold text-fg-muted uppercase tabular-nums">

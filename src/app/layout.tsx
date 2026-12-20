@@ -6,6 +6,8 @@ import { CustomCursor } from "@/components/motion/CustomCursor";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { IntroLoader } from "@/components/motion/IntroLoader";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { MobileDock } from "@/components/layout/MobileDock";
 import "./globals.css";
 
 const syne = Syne({
@@ -30,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#121210",
+  themeColor: "#070709",
   width: "device-width",
   initialScale: 1,
 };
@@ -144,11 +146,13 @@ export default function RootLayout({
         <div aria-hidden="true" className="grain-overlay fixed inset-0 z-[60]" />
         <StructuredData />
         <IntroLoader />
+        <ScrollProgress />
         <SmoothScroll>
           <Header />
           <CustomCursor />
           <main id="main-content">{children}</main>
           <Footer />
+          <MobileDock />
         </SmoothScroll>
       </body>
     </html>

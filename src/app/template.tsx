@@ -25,7 +25,7 @@ export default function Template({ children }: { children: ReactNode }) {
       {/* Bold kinetic double-accent shutter wipe (< 560ms total) */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[4px] origin-left bg-gradient-to-r from-accent via-accent-sky to-accent"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[4px] origin-left bg-gradient-to-r from-accent via-accent-sky to-spark"
         initial={{ scaleX: 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 0 }}
         transition={{

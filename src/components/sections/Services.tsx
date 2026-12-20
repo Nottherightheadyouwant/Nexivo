@@ -41,7 +41,7 @@ export function Services() {
             >
               Build fast.{" "}
               <span className="text-stroke-fg">Grow</span>{" "}
-              <span className="text-accent-sky">louder.</span>
+              <span className="text-cobalt-text">louder.</span>
             </h2>
           </Reveal>
 
@@ -109,7 +109,7 @@ export function Services() {
                   <span
                     className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-[0.08em] uppercase tabular-nums ${isHeroCard
                       ? "bg-bg text-accent"
-                      : "border border-line-strong bg-bg text-accent-sky"
+                      : "border border-line-strong bg-bg text-cobalt-text"
                       }`}
                   >
                     {service.tag}

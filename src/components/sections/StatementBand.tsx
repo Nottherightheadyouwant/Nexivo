@@ -104,10 +104,10 @@ export function StatementBand() {
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <span className="stmt-pill-left inline-flex items-center gap-2 rounded-full border-2 border-bg bg-accent px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.08em] text-bg uppercase shadow-[4px_4px_0_#121210]">
+          <span className="stmt-pill-left inline-flex items-center gap-2 rounded-full border-2 border-bg bg-spark px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.08em] text-bg uppercase shadow-[4px_4px_0_#070709]">
             Direct 1:1 Studio
           </span>
-          <span className="stmt-pill-right inline-flex items-center gap-2 rounded-full border-2 border-bg bg-bg px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.08em] text-accent-sky uppercase shadow-[4px_4px_0_#5FDBAE]">
+          <span className="stmt-pill-right inline-flex items-center gap-2 rounded-full border-2 border-bg bg-accent-sky px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.08em] text-fg uppercase shadow-[4px_4px_0_#070709]">
             Ahmedabad · India
           </span>
         </div>

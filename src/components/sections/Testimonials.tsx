@@ -9,7 +9,7 @@ export function Testimonials() {
     <section
       id="words"
       aria-labelledby="words-heading"
-      className="relative overflow-x-clip bg-fg py-20 text-bg md:py-28"
+      className="relative overflow-x-clip bg-accent-sky py-20 text-fg md:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -19,7 +19,7 @@ export function Testimonials() {
             </span>
             <h2
               id="words-heading"
-              className="mt-4 max-w-[15ch] font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-bg uppercase"
+              className="mt-4 max-w-[15ch] font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
             >
               Real feedback.{" "}
               <span className="underline decoration-accent decoration-[5px] underline-offset-[6px]">
@@ -28,7 +28,7 @@ export function Testimonials() {
             </h2>
           </Reveal>
 
-          <p className="max-w-[34ch] font-mono text-[11px] leading-[1.6] text-bg/65 uppercase">
+          <p className="max-w-[34ch] font-mono text-[11px] leading-[1.6] text-fg/85 uppercase">
             Verified client reviews carried straight from studionexivo.com.
           </p>
         </div>
@@ -41,7 +41,9 @@ export function Testimonials() {
                 <figure
                   className={`flex h-full flex-col justify-between rounded-[22px] border-2 border-bg p-6 md:p-7 ${idx === 1
                     ? "bg-bg text-fg shadow-[8px_8px_0_#5FDBAE]"
-                    : "bg-fg text-bg shadow-[8px_8px_0_#121210]"
+                    : idx === 2
+                      ? "bg-fg text-bg shadow-[8px_8px_0_#FF6B4A]"
+                      : "bg-fg text-bg shadow-[8px_8px_0_#070709]"
                     }`}
                 >
                   <div>
