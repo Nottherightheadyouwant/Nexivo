@@ -3104,3 +3104,168 @@ textarea:focus-visible,
 .rich-link:hover {
   color: #ffffff;
 }
+
+
+/* ===== MOBILE OPTIMISATION (phones and small tablets) ===== */
+.service-wa {
+  background: none;
+  border: none;
+  padding: 0.5rem 0;
+  font-family: inherit;
+  text-align: left;
+}
+
+.plan-price.plan-price-text {
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+@media (max-width: 768px) {
+  /* Stop iOS zooming into form fields when they are tapped (needs 16px text). */
+  input,
+  select,
+  textarea,
+  .form-control {
+    font-size: 16px !important;
+  }
+
+  /* Bigger tap targets */
+  .mobile-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-col a {
+    display: block;
+    width: fit-content;
+    padding: 0.45rem 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .footer-bottom a {
+    display: inline-block;
+    padding: 0.6rem 0.2rem;
+  }
+
+  .chip {
+    min-height: 40px;
+  }
+
+  .switch {
+    position: relative;
+  }
+
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: -10px -6px;
+  }
+
+  .service-wa {
+    min-height: 44px;
+  }
+
+  /* Small labels: keep text at least 12px */
+  .eyebrow,
+  .metric-badge {
+    font-size: 0.78rem !important;
+  }
+
+  /* Service tabs on the home page fill the width instead of being cut off */
+  .matrix-tabs {
+    display: grid;
+    width: 100%;
+  }
+
+  .matrix-tab {
+    padding: 0.75rem 0.4rem;
+    font-size: 0.84rem;
+  }
+
+  /* Blog: featured post stacks (image on top, text below) */
+  .blog-featured {
+    grid-template-columns: 1fr !important;
+  }
+
+  .blog-featured-img {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1200 / 630;
+  }
+
+  .blog-featured-body {
+    padding: 1.5rem !important;
+  }
+
+  /* Service pages: icon above the title so long names have room */
+  .service-hero-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.9rem !important;
+  }
+
+  .service-hero-icon {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 14px !important;
+  }
+
+  .service-budget {
+    font-size: 1.35rem !important;
+  }
+
+  .plan-price {
+    font-size: 2.2rem;
+  }
+
+  .plan-price.plan-price-text {
+    font-size: 1.6rem;
+  }
+
+  /* Keep the floating WhatsApp button from covering the last footer links */
+  footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-card,
+  .glass-card {
+    padding: 1.35rem !important;
+  }
+
+  .floating-wa-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .contact-details a {
+    display: inline-block;
+    padding: 0.5rem 0;
+  }
+
+  .blog-cat-btn {
+    min-height: 42px;
+  }
+}

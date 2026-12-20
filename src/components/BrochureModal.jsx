@@ -85,7 +85,7 @@ export default function BrochureModal({ isOpen, onClose, triggerToast }) {
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 9999,
+        zIndex: 1000001,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -104,9 +104,9 @@ export default function BrochureModal({ isOpen, onClose, triggerToast }) {
         style={{
           maxWidth: '520px',
           width: '100%',
-          maxHeight: '90vh',
+          maxHeight: '90dvh',
           overflowY: 'auto',
-          padding: '2.2rem 2rem',
+          padding: 'clamp(1.4rem, 5vw, 2.2rem) clamp(1.2rem, 5vw, 2rem)',
           border: '1.5px solid var(--teal-light)',
           background: 'linear-gradient(145deg, rgba(26,26,24,0.98), rgba(12,15,13,0.98))',
           position: 'relative',

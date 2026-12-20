@@ -69,12 +69,12 @@ export default function ServiceMatrix() {
               <h4>{item.title}</h4>
               <p>{item.desc}</p>
             </div>
-            <div className="service-wa" onClick={() => handleEnquire(item.title)}>
+            <button type="button" className="service-wa" onClick={() => handleEnquire(item.title)}>
               <MessageSquare size={16} /> Enquire on WhatsApp
-            </div>
+            </button>
           </div>
         ))}
       </div>
     </div>
   );
-}
+}

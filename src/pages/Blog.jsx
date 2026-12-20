@@ -69,6 +69,7 @@ export default function Blog() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center' }}>
           {categories.map((cat) => (
             <button
+              className="blog-cat-btn"
               key={cat}
               type="button"
               aria-pressed={selectedCategory === cat}
@@ -96,7 +97,7 @@ export default function Blog() {
       {!searchQuery && selectedCategory === 'All' && featuredPost && (
         <section style={{ paddingTop: '0', paddingBottom: '4rem' }}>
           <div
-            className="glass-card"
+            className="glass-card blog-featured"
             style={{
               padding: '0',
               overflow: 'hidden',
@@ -107,19 +108,19 @@ export default function Blog() {
               background: 'linear-gradient(135deg, rgba(29,158,117,0.06), rgba(55,138,221,0.04))'
             }}
           >
-            <div style={{ height: '100%', minHeight: '280px', overflow: 'hidden' }}>
+            <div className="blog-featured-img" style={{ height: '100%', minHeight: '280px', overflow: 'hidden' }}>
               <img
                 src={featuredPost.featuredImage}
                 alt={featuredPost.featuredImageAlt || featuredPost.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
-            <div style={{ padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <div className="blog-featured-body" style={{ padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', padding: '0.25rem 0.75rem', borderRadius: '999px', background: 'rgba(93, 202, 165, 0.15)', color: 'var(--teal-light)' }}>
+                <span style={{ whiteSpace: 'nowrap', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', padding: '0.25rem 0.75rem', borderRadius: '999px', background: 'rgba(93, 202, 165, 0.15)', color: 'var(--teal-light)' }}>
                   <Sparkles size={12} style={{ display: 'inline', marginRight: '4px' }} /> Featured Article
                 </span>
-                <span style={{ fontSize: '0.8rem', color: 'rgba(244,242,235,0.5)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ whiteSpace: 'nowrap', fontSize: '0.8rem', color: 'rgba(244,242,235,0.5)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <Clock size={13} /> {getReadTime(featuredPost.blocks)}
                 </span>
               </div>
@@ -131,7 +132,7 @@ export default function Blog() {
               <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.7)', lineHeight: '1.6', marginBottom: '1.8rem' }}>
                 {featuredPost.excerpt}
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                   <img src={featuredPost.authorAvatar} alt={featuredPost.author} style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
                   <div>
@@ -159,19 +160,17 @@ export default function Blog() {
           <div className="grid-3" style={{ gap: '1.5rem' }}>
             {filteredPosts.map((post) => (
               <div key={post.id} className="service-card" style={{ padding: '0', overflow: 'hidden', border: '1px solid var(--line)' }}>
-                <div style={{ height: '180px', overflow: 'hidden', position: 'relative' }}>
+                <div style={{ aspectRatio: '1200 / 630', overflow: 'hidden', position: 'relative' }}>
                   <img
                     src={post.featuredImage}
                     alt={post.featuredImageAlt || post.title}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s' }}
                   />
-                  <span style={{ position: 'absolute', top: '1rem', left: '1rem', fontSize: '0.72rem', fontWeight: '700', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(26,26,24,0.85)', backdropFilter: 'blur(8px)', color: 'var(--teal-light)', border: '1px solid var(--line-strong)' }}>
-                    {post.category}
-                  </span>
+                  
                 </div>
                 <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ fontSize: '0.78rem', color: 'rgba(244,242,235,0.5)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                    <div style={{ fontSize: '0.78rem', color: 'rgba(244,242,235,0.5)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.8rem', flexWrap: 'wrap', whiteSpace: 'nowrap' }}>
                       <span>{formatDate(post.publishedAt)}</span>
                       <span>•</span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Clock size={12} /> {getReadTime(post.blocks)}</span>
@@ -187,7 +186,7 @@ export default function Blog() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1rem', borderTop: '1px solid var(--line)' }}>
                     <span style={{ fontSize: '0.8rem', color: 'var(--offwhite)', fontWeight: '600' }}>{post.author}</span>
-                    <Link to={`/blog/${post.slug}`} style={{ color: 'var(--teal-light)', fontSize: '0.82rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+                    <Link to={`/blog/${post.slug}`} style={{ color: 'var(--teal-light)', fontSize: '0.82rem', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none', minHeight: '44px' }}>
                       Read Article →
                     </Link>
                   </div>

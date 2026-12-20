@@ -20,14 +20,14 @@ export default function ServiceDetail() {
     <main>
       {/* HEADER BREADCRUMB & HERO */}
       <section className="page-header" style={{ textAlign: 'left', maxWidth: '1000px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem', fontSize: '0.88rem', color: 'rgba(244,242,235,0.5)' }}>
-          <Link to="/services" style={{ color: 'var(--teal-light)', textDecoration: 'none' }}>Our Services</Link>
+        <div className="service-crumb" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem', fontSize: '0.88rem', color: 'rgba(244,242,235,0.5)', flexWrap: 'wrap' }}>
+          <Link to="/services" style={{ color: 'var(--teal-light)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Our Services</Link>
           <span>/</span>
           <span>{service.title}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', marginBottom: '1.5rem' }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: 'rgba(29, 158, 117, 0.15)', border: '1.5px solid var(--teal-light)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="service-hero-head" style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', marginBottom: '1.5rem' }}>
+          <div className="service-hero-icon" style={{ flexShrink: 0, width: '64px', height: '64px', borderRadius: '18px', background: 'rgba(29, 158, 117, 0.15)', border: '1.5px solid var(--teal-light)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {service.icon}
           </div>
           <div>
@@ -44,7 +44,7 @@ export default function ServiceDetail() {
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           <button onClick={handleEnquire} className="btn-primary">
-            Book {service.title} Project <MessageSquare size={18} />
+            Get a quote on WhatsApp <MessageSquare size={18} />
           </button>
           <Link to="/services" className="btn-outline">
             <ArrowLeft size={16} /> All Services
@@ -67,7 +67,7 @@ export default function ServiceDetail() {
               <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--teal-light)', fontWeight: '700', marginBottom: '0.6rem' }}>
                 Service Investment & Turnaround
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--offwhite)', marginBottom: '0.3rem' }}>
+              <div className="service-budget" style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--offwhite)', marginBottom: '0.3rem' }}>
                 {service.budget}
               </div>
               <div style={{ fontSize: '0.9rem', color: 'rgba(244,242,235,0.6)', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -160,10 +160,10 @@ export default function ServiceDetail() {
             Lock in your project timeline today. Message us on WhatsApp and a founder will reply.
           </p>
           <button onClick={handleEnquire} className="btn-primary">
-            Start {service.title} Project on WhatsApp <MessageSquare size={18} />
+            Start your project on WhatsApp <MessageSquare size={18} />
           </button>
         </div>
       </section>
     </main>
   );
-}
+}

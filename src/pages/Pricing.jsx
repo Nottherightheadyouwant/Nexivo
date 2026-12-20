@@ -22,7 +22,7 @@ export default function Pricing({ triggerToast }) {
         name: 'Starter',
         desc: 'For a single business or shop that just needs a clean, professional presence online.',
         price: '₹7,000',
-        note: '~30 day delivery',
+        note: '10–14 day delivery',
         popular: false,
         features: [
           '4 static pages only',
@@ -36,7 +36,7 @@ export default function Pricing({ triggerToast }) {
         name: 'Standard',
         desc: 'Built for clinics, pharmacies, and growing businesses who want to look established.',
         price: '₹12,000',
-        note: '~30 day delivery',
+        note: '14–21 day delivery',
         popular: true,
         ribbon: 'MOST POPULAR',
         features: [
@@ -329,7 +329,7 @@ export default function Pricing({ triggerToast }) {
               <div>
                 <div className="plan-name">{tier.name}</div>
                 <div className="plan-desc">{tier.desc}</div>
-                <div className="plan-price">{tier.price}</div>
+                <div className={`plan-price${/^[₹\d]/.test(tier.price) ? '' : ' plan-price-text'}`}>{tier.price}</div>
                 <div style={{ fontSize: '0.78rem', color: 'rgba(244,242,235,0.4)', marginBottom: '1.6rem' }}>
                   {tier.note}
                 </div>
@@ -379,4 +379,4 @@ export default function Pricing({ triggerToast }) {
       </section>
     </main>
   );
-}
+}
