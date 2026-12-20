@@ -1,116 +1,101 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Lock, ArrowLeft } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import LegalPage from '../components/LegalPage';
+import { listStyle } from '../components/legalStyles';
+import { SITE } from '../config/site';
 
 export default function Privacy() {
-  return (
-    <main>
-      <section className="page-header">
-        <div className="eyebrow">
-          <Lock size={16} /> Data Privacy & Protection
-        </div>
-        <h1 className="page-title">
-          Privacy <span className="accent">Policy</span>
-        </h1>
-        <p className="page-desc">
-          Last Updated: September 16, 2026 • Transparency guidelines on how Nexivo collects, uses, and safeguards your data.
+  const sections = [
+    {
+      heading: 'Who we are',
+      body: (
+        <p>
+          {SITE.name} is a web design and digital marketing studio based in {SITE.city}, {SITE.region}, India. We decide how the
+          personal data described here is used, and we follow India's Digital Personal Data Protection Act, 2023. You can reach us
+          about anything in this policy at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
-      </section>
+      ),
+    },
+    {
+      heading: 'What we collect',
+      body: (
+        <ul style={listStyle}>
+          <li><strong>Contact form:</strong> your name, phone or WhatsApp number, email address (optional), the service you need and your message.</li>
+          <li><strong>Brochure form:</strong> your name and email address.</li>
+          <li><strong>WhatsApp:</strong> when you message us, we receive your number and the messages you send.</li>
+          <li><strong>Website Health Check:</strong> the website address you enter, which is sent to Google PageSpeed Insights to run the test. We do not store it.</li>
+          <li><strong>Analytics:</strong> pages visited, rough location, device and browser details and how you arrived, collected by Google Analytics using cookies. See our <a href="/cookies">Cookie Policy</a>.</li>
+        </ul>
+      ),
+    },
+    {
+      heading: 'How we use it',
+      body: (
+        <ul style={listStyle}>
+          <li>To reply to your enquiry, send the brochure you asked for, and prepare quotes and proposals.</li>
+          <li>To deliver and support projects we agree with you.</li>
+          <li>To understand which pages are useful and improve the website.</li>
+          <li>To keep the website and forms safe from spam and misuse.</li>
+        </ul>
+      ),
+    },
+    {
+      heading: 'Where it is stored and who sees it',
+      body: (
+        <p>
+          Form enquiries are saved to a private Google Sheet that only the founders can open, and brochure emails are sent through our
+          email provider. We use Google (Analytics, PageSpeed Insights, Sheets), WhatsApp and our website host to run these services,
+          and they process data for us under their own terms, sometimes on servers outside India. We never sell or rent your personal
+          data.
+        </p>
+      ),
+    },
+    {
+      heading: 'How long we keep it',
+      body: (
+        <p>
+          We keep enquiry details for as long as we need them to talk to you about your project, and for up to 2 years after our last
+          contact, unless the law requires us to keep them longer. Client project records are kept for as long as tax and accounting
+          rules require.
+        </p>
+      ),
+    },
+    {
+      heading: 'Your rights',
+      body: (
+        <p>
+          You can ask us for a summary of the personal data we hold about you, ask us to correct or delete it, withdraw your consent at
+          any time, and raise a complaint. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will reply within 30 days. If
+          you are not happy with our answer, you can contact the Data Protection Board of India.
+        </p>
+      ),
+    },
+    {
+      heading: 'Changes to this policy',
+      body: (
+        <p>
+          If we change how we use personal data, we will update this page and the date at the top.
+        </p>
+      ),
+    },
+  ];
 
-      <section style={{ paddingBottom: '6rem' }}>
-        <div className="legal-container">
-          <div className="legal-card">
-            
-            <p className="legal-intro-text">
-              At <strong>Nexivo</strong> (accessible from <strong>www.studionexivo.com</strong>), protecting the privacy and personal data of our website visitors and clients is a fundamental priority. This Privacy Policy details the types of information we collect and how we utilize it.
-            </p>
-
-            <div className="legal-section-list">
-              
-              {/* SECTION 1 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">01</span>
-                  <h3 className="legal-section-heading">Information We Collect</h3>
-                </div>
-                <div className="legal-section-body">
-                  <p style={{ marginBottom: '0.6rem' }}>
-                    When you submit lead forms, request a project quote, or contact us, we may collect:
-                  </p>
-                  <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                    <li>Name, business email address, and contact phone number</li>
-                    <li>Company name, domain URL, and project requirements</li>
-                    <li>Technical analytics data (IP address, browser type, device details)</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* SECTION 2 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">02</span>
-                  <h3 className="legal-section-heading">How We Use Your Information</h3>
-                </div>
-                <div className="legal-section-body">
-                  <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <li>To operate, maintain, and deliver our custom web and agency services</li>
-                    <li>To communicate regarding service inquiries, milestone estimates, and client support</li>
-                    <li>To analyze site traffic via Google Analytics 4 to optimize site usability</li>
-                    <li>To enforce website security protocols and prevent fraudulent activities</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* SECTION 3 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">03</span>
-                  <h3 className="legal-section-heading">Data Security & GDPR Compliance</h3>
-                </div>
-                <div className="legal-section-body">
-                  We do not sell, trade, or rent your personal information to third parties. We enforce strict data encryption standards to shield your personal details against unauthorized access.
-                </div>
-              </div>
-
-              {/* SECTION 4 */}
-              <div className="legal-section-item">
-                <div className="legal-section-header">
-                  <span className="legal-num-badge">04</span>
-                  <h3 className="legal-section-heading">Third-Party Analytics Services</h3>
-                </div>
-                <div className="legal-section-body">
-                  We utilize privacy-respecting analytics tools (such as Google Analytics 4) to monitor aggregate usage patterns and improve overall website speed and experience.
-                </div>
-              </div>
-
-            </div>
-
-            {/* CONTACT FOOTER IN CARD */}
-            <div style={{ marginTop: '2.5rem', paddingTop: '1.75rem', borderTop: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div className="legal-banner-box">
-                <div>
-                  <h5 style={{ fontFamily: 'var(--font-heading)', color: '#ffffff', fontSize: '1rem', fontWeight: 700 }}>Want to exercise your privacy rights?</h5>
-                  <p style={{ fontSize: '0.85rem', color: 'rgba(244,242,235,0.6)' }}>Request data correction or removal at any time.</p>
-                </div>
-                <a href="mailto:contact@studionexivo.com" className="btn btn-primary" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
-                  Email Privacy Officer
-                </a>
-              </div>
-
-              <div className="legal-footer-nav">
-                <Link to="/" style={{ color: 'var(--teal-light)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600 }}>
-                  <ArrowLeft size={16} /> Back to Home
-                </Link>
-                <div style={{ display: 'flex', gap: '1.5rem' }}>
-                  <Link to="/terms" style={{ color: 'rgba(244,242,235,0.6)', textDecoration: 'none' }}>Terms & Conditions</Link>
-                  <Link to="/cookies" style={{ color: 'rgba(244,242,235,0.6)', textDecoration: 'none' }}>Cookie Policy</Link>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </main>
+  return (
+    <LegalPage
+      current="/privacy"
+      icon={<Lock size={16} />}
+      eyebrow="Data Privacy & Protection"
+      titleStart="Privacy"
+      titleAccent="Policy"
+      summary="How we collect, use and protect your personal data."
+      intro={`This policy explains what personal data ${SITE.name} collects when you use ${SITE.url.replace('https://', '')} or contact us, and how we use it.`}
+      sections={sections}
+      banner={{
+        title: 'Want to see, correct or delete your data?',
+        text: 'Email us and we will handle your request within 30 days.',
+        cta: 'Email us',
+        subject: 'Privacy request',
+      }}
+    />
   );
 }

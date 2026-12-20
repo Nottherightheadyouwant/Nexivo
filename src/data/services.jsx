@@ -17,7 +17,7 @@ export const servicesMap = {
       'Direct WhatsApp Instant Enquiry Flow & Floating Button',
       'Mobile Responsive & Touch-Optimized Layouts',
       'Free SSL Security, Domain Setup & High-Speed CDN Hosting',
-      'Headless CMS Integration for effortless self-editing',
+      'Optional CMS so you can edit content yourself (+₹2,000)',
       'Google Analytics & Search Console Setup',
       'On-Page Basic SEO & Meta Tag Optimization'
     ],
@@ -31,7 +31,7 @@ export const servicesMap = {
     timeline: 'Starter 10–14 days, Standard 14–21 days',
     faqs: [
       { q: 'Will my website work well on slow mobile internet?', a: 'Yes! Our React & Vite architecture compiles into lightweight static files, so pages stay quick even on slower 4G connections.' },
-      { q: 'Can I edit photos and prices myself?', a: 'Absolutely. We include a simple CMS dashboard so you can update text, upload images, or edit pricing without writing code.' }
+      { q: 'Can I edit photos and prices myself?', a: 'Yes, with our CMS add-on (+₹2,000). It gives you a simple dashboard to update text, upload images or edit prices without writing code.' }
     ]
   },
 
@@ -62,7 +62,7 @@ export const servicesMap = {
     budget: 'Starts at ₹8,999 / mo',
     timeline: 'Ongoing Growth Campaign',
     faqs: [
-      { q: 'How do you track sales leads?', a: 'Every click on your website triggers custom conversion tracking and sends instant lead notifications to your team WhatsApp.' }
+      { q: 'How do you track sales leads?', a: 'We set up conversion tracking in Google Analytics and your ad accounts, so you can see which pages, ads and campaigns bring in calls, WhatsApp chats and form enquiries. You get a performance report every week.' }
     ]
   },
 
@@ -72,11 +72,12 @@ export const servicesMap = {
     icon: <Search size={36} color="#5DCAA5" />,
     tag: 'Visibility',
     title: 'SEO (Search Engine Optimization)',
+    shortTitle: 'SEO Services',
     subtitle: 'Grow your visibility in Google search and Google Maps "near me" results in your target area.',
     fullDesc: 'Get found by customers actively searching for your services in your city. We optimize your website code, Google Business Profile (GBP), and local citations to place your business at the top of Google search and the Google Maps local pack.',
     deliverables: [
       'Google Business Profile (GBP) Verification & Full Optimization',
-      'Local "Near Me" Keyword Domination (Global & Local Markets)',
+      'Local "Near Me" Keyword Targeting',
       'Technical On-Page & Schema Markup SEO',
       'High-Authority Local Citations & Backlink Building',
       'Google Maps Pack Top 3 Ranking Strategy',
@@ -93,7 +94,7 @@ export const servicesMap = {
     budget: 'Starts at ₹6,999 / mo',
     timeline: 'Monthly; results build over 60–90 days',
     faqs: [
-      { q: 'How long until I see SEO results?', a: 'Local Google Maps pack optimization usually shows rank improvements within 2 to 4 weeks, with full search authority building over 60-90 days.' }
+      { q: 'How long until I see SEO results?', a: 'It depends on your area and how strong your competitors are. Fixes to your Google Business Profile and website can start helping within a few weeks, but local SEO usually takes 2 to 3 months to build up, and no one can promise a fixed position.' }
     ]
   },
 

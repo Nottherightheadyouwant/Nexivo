@@ -37,7 +37,7 @@ export default function Blog() {
           Scale Faster with <span className="accent">Modern Digital Intelligence</span>
         </h1>
         <p className="page-desc">
-          Data-backed web development tutorials, technical SEO tactics, high-ROAS ad campaign strategies, and conversion rate optimization tips for growing businesses.
+          Practical guides on website speed, local SEO, Google Maps and Google and Meta Ads for growing businesses in India.
         </p>
 
         {/* SEARCH BAR */}
@@ -204,7 +204,7 @@ export default function Blog() {
             Want Customized Digital Growth Strategy for Your Business?
           </h2>
           <p style={{ fontSize: '1rem', color: 'rgba(244,242,235,0.7)', maxWidth: '580px', margin: '0 auto 1.8rem' }}>
-            Talk directly to Nexivo engineers and growth strategists. Get actionable performance audit & project estimate in 15 minutes.
+            Talk directly to the Nexivo founders on WhatsApp for a free website check and a clear project estimate.
           </p>
           <button onClick={handleWhatsAppConsult} className="btn-primary">
             Discuss Your Project on WhatsApp <MessageSquare size={18} />

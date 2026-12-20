@@ -57,7 +57,7 @@ export default function Contact({ triggerToast }) {
               <div className="contact-icon"><MapPin size={20} /></div>
               <div className="contact-details">
                 <h5>Our Office</h5>
-                <p>London, United Kingdom & Ahmedabad, India</p>
+                <p>Ahmedabad, India & the UK (we work remotely with clients)</p>
               </div>
             </div>
 
@@ -81,7 +81,7 @@ export default function Contact({ triggerToast }) {
               <h4 style={{ fontFamily: 'Plus Jakarta Sans', marginBottom: '0.5rem', color: '#5DCAA5' }}>Operating Hours</h4>
               <p style={{ fontSize: '0.88rem', color: 'rgba(244,242,235,0.65)' }}>
                 {SITE.hoursDisplay}<br />
-                Sunday: Emergency WhatsApp Support Available
+                Messages sent outside these hours are answered the next working day.
               </p>
             </div>
           </div>
@@ -184,4 +184,4 @@ export default function Contact({ triggerToast }) {
       </section>
     </main>
   );
-}
+}

@@ -10,9 +10,9 @@ import { getPostBySlug, splitFaq, blockPlainText } from '../utils/blogStorage';
 
 const STATIC_PAGES = {
   '/': {
-    title: `${SITE.name} | Web Design, SEO & Digital Marketing Agency in Ahmedabad`,
+    title: `${SITE.name} | Web Design & SEO Agency in Ahmedabad`,
     description:
-      'Studio Nexivo builds fast, mobile-first websites and runs local SEO, Google Maps, Meta and Google Ads campaigns for growing businesses across India. Websites from ₹7,000.',
+      'Studio Nexivo builds fast websites and runs local SEO, Google Maps and Google and Meta Ads campaigns for growing businesses in India. Websites from ₹7,000.',
   },
   '/about': {
     title: `About Us | ${SITE.name}`,
@@ -31,7 +31,7 @@ const STATIC_PAGES = {
   },
   '/contact': {
     title: `Contact Us | ${SITE.name}`,
-    description: `Talk to Studio Nexivo about your website or marketing project. WhatsApp ${SITE.phoneDisplay}, email ${SITE.email}. ${SITE.hoursDisplay}.`,
+    description: `Talk to Studio Nexivo about your website or marketing project on WhatsApp ${SITE.phoneDisplay} or by email. Monday to Saturday, 10 AM to 7 PM IST.`,
   },
   '/blog': {
     title: `Blog: Web Design, SEO & Ads Insights | ${SITE.name}`,
@@ -139,7 +139,7 @@ export function getPageMeta(pathname) {
     if (service.faqs && service.faqs.length) jsonLd.push(faqSchema(service.faqs));
     return {
       ...base,
-      title: `${service.title} in Ahmedabad & across India | ${SITE.name}`,
+      title: `${service.shortTitle || service.title} in Ahmedabad & India | ${SITE.name}`,
       description: service.subtitle,
       jsonLd,
     };

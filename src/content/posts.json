@@ -301,116 +301,108 @@
   },
   {
     "id": "post-1",
-    "title": "Why Fast React Websites Outperform Traditional WordPress Sites in 2026",
+    "title": "Why Fast React Websites Outperform Traditional WordPress Sites",
     "slug": "why-fast-react-websites-outperform-wordpress",
-    "excerpt": "Discover why modern businesses across India and global markets are switching from heavy WordPress themes to custom sub-second React & Vite web architectures for higher Google rankings and WhatsApp lead conversions.",
+    "excerpt": "Thinking about moving away from WordPress? Here is how custom React websites compare on speed, security and day to day editing.",
     "category": "Website Development",
     "author": "Saurav Vaghela",
     "authorRole": "Co-Founder & Technical Lead",
     "authorAvatar": "/team/saurav-vaghela.webp",
     "featuredImage": "/blog/why-fast-react-websites-outperform-wordpress.webp",
-    "featuredImageAlt": "Studio Nexivo blog cover titled Why Fast React Websites Outperform Traditional WordPress Sites in 2026",
+    "featuredImageAlt": "Studio Nexivo blog cover titled Why Fast React Websites Outperform Traditional WordPress Sites",
     "status": "published",
     "featured": true,
     "publishedAt": "2026-09-22T10:00:00.000Z",
-    "updatedAt": "2026-12-20T10:39:17.000Z",
-    "metaTitle": "Why Custom React Websites Outperform WordPress in 2026 | Nexivo Insights",
-    "metaDescription": "Compare sub-second React & Vite web performance vs traditional WordPress templates. Learn how speed boosts Google Core Web Vitals, Lighthouse scores, and mobile conversions.",
+    "updatedAt": "2026-12-20T12:59:48.000Z",
+    "metaTitle": "React vs WordPress: Which Is Faster?",
+    "metaDescription": "Compare custom React websites with WordPress on speed, Core Web Vitals, security and editing, and see which suits a small business in India.",
     "focusKeyword": "React vs WordPress website speed performance",
     "blocks": [
       {
         "id": "b-1",
         "type": "text",
-        "text": "In 2026, mobile user patience is at an all-time low. Comprehensive digital benchmark studies demonstrate that if a website takes longer than 2 seconds to load on mobile 4G/5G networks, over 53% of potential clients abandon the page immediately—before reading a single headline. Traditional monolithic CMS platforms like WordPress, weighted down by dozens of third-party plugins, continuous database queries, and bloated visual page builders like Elementor or Divi, struggle to hit sub-second loading speeds on modern mobile devices."
+        "text": "Most people now visit websites on a phone, often on a patchy mobile connection, and a slow page can lose them before they read your offer. WordPress sites can be fast, but many are weighed down by heavy themes, page builders like Elementor or Divi and dozens of plugins, and every extra script adds loading time on a mid range phone."
       },
       {
         "id": "b-2",
         "type": "heading",
         "level": 2,
-        "text": "1. Core Web Vitals 2.0: LCP, INP, and CLS Benchmarks Explained"
+        "text": "1. Core Web Vitals: LCP, INP and CLS explained"
       },
       {
         "id": "b-3",
         "type": "text",
-        "text": "Google’s search ranking algorithms prioritize user experience above almost everything else. The primary performance metrics—Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS)—form the foundation of Core Web Vitals. Sites built on custom React + Vite static architecture achieve LCP scores under 0.7 seconds and INP scores under 50ms. This phenomenal speed signal directly boosts organic search rankings, giving your business a distinct competitive advantage over competitors using standard WordPress templates."
+        "text": "Google measures real visitor experience with [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals). Largest Contentful Paint (LCP) tracks how quickly the main content appears, and Google counts 2.5 seconds or less as good. Interaction to Next Paint (INP) measures how fast the page responds when someone taps, with 200 milliseconds or less counted as good. Cumulative Layout Shift (CLS) measures how much the page jumps around while loading, with 0.1 or less counted as good. These scores are part of Google's page experience signals, so they help, although useful content still matters more."
       },
       {
         "id": "b-4",
         "type": "quote",
-        "text": "Speed is not merely a technical metric; it is your single most effective direct-response sales tool. A website that renders instantly commands immediate buyer trust."
+        "text": "A fast website doesn't sell for you on its own, but a slow one can lose the customer before your offer even loads."
       },
       {
         "id": "b-5",
         "type": "heading",
         "level": 2,
-        "text": "2. Monolithic Server Queries vs Edge-Served React Bundle"
+        "text": "2. How WordPress and React pages are delivered"
       },
       {
         "id": "b-6",
         "type": "text",
-        "text": "To understand why React dramatically outperforms WordPress, one must examine how content is delivered. Every time a visitor opens a traditional WordPress page, the origin web server executes dynamic PHP code, connects to a MySQL database, queries tables, compiles HTML, and sends it back across the network. This multi-step process introduces latency at every hop.\n\nIn contrast, a modern React application is pre-compiled into lightweight static HTML, CSS, and JavaScript bundles. These bundles are deployed to global Edge CDN networks (like Vercel or Cloudflare Edge). When a prospective client clicks your link anywhere in India, the UK, or the USA, the page is served from a server physically closest to them in milliseconds."
+        "text": "The difference starts with how each page reaches the visitor. When someone opens a typical WordPress page, the server runs PHP code, queries a MySQL database, builds the HTML and then sends it back. Caching plugins can cut down this work, but they add another moving part to maintain.\n\nA pre built React site works differently. The pages are compiled ahead of time into lightweight HTML, CSS and JavaScript files and served from a content delivery network (CDN) such as Vercel or Cloudflare, so each visitor gets the files from a server near them."
       },
       {
         "id": "b-7",
         "type": "heading",
         "level": 2,
-        "text": "3. Eliminating Security Vulnerabilities & Maintenance Crashes"
+        "text": "3. Fewer plugins, fewer security updates"
       },
       {
         "id": "b-8",
         "type": "text",
-        "text": "WordPress sites account for over 90% of all CMS security hacks globally. Because WordPress relies heavily on third-party plugins for basic features like contact forms, sliders, and SEO meta tags, every outdated plugin creates a backdoor vulnerability vector for hackers, malware, and database injection attacks."
+        "text": "WordPress itself is well maintained, but most WordPress security problems come from plugins and themes that aren't kept up to date. Many sites rely on plugins for basics like contact forms, sliders and SEO tags, and each one is another thing to update. A static React site has no plugins or database on the live server, which removes most of that risk, although the hosting, domain and any forms still need looking after."
       },
       {
         "id": "b-9",
-        "type": "list",
-        "style": "unordered",
-        "items": [
-          "Sub-second 4G mobile rendering speed across global networks",
-          "Consistently 95+ to 100 Google Lighthouse performance ratings",
-          "Zero plugin vulnerability vectors, security breaches, or database leaks",
-          "Ultra-smooth page navigation without full browser screen refreshes",
-          "Custom glassmorphism UI/UX design systems that build premium brand prestige"
-        ]
+        "type": "text",
+        "text": "In practice, that means quick loading on mobile networks, fewer updates to keep track of, smooth page changes without a full reload, and a design built around your brand rather than a template."
       },
       {
         "id": "b-10",
         "type": "heading",
         "level": 2,
-        "text": "4. Higher Lead Conversions via Direct 1-Tap WhatsApp Funnels"
+        "text": "4. More enquiries with a one tap WhatsApp button"
       },
       {
         "id": "b-11",
         "type": "text",
-        "text": "Modern buyers demand immediate responses. Traditional 6-field web forms create friction and drop-off, with over 70% of users quitting mid-way. By integrating instant 1-tap WhatsApp consultation triggers directly into custom React websites, local clinics, law firms, real estate agencies, and e-commerce stores report up to 3x higher visitor-to-inquiry conversion rates. When a customer taps your CTA, a pre-filled inquiry message opens directly in their WhatsApp app, locking in the lead in under 5 seconds."
+        "text": "Many customers in India would rather send a WhatsApp message than fill in a long form. A button that opens WhatsApp with a short message already typed makes it easy for a visitor to get in touch the moment they're interested. Keep a simple form as well for people who prefer email."
       },
       {
         "id": "b-12",
         "type": "heading",
         "level": 2,
-        "text": "5. Side-by-Side Performance Comparison Matrix"
+        "text": "5. React vs WordPress at a glance"
       },
       {
         "id": "b-13",
         "type": "list",
-        "style": "ordered",
         "items": [
-          "Mobile Load Time: React (~0.8s) vs WordPress (~3.4s - 6.2s)",
-          "Google Lighthouse Score: React (95-100) vs WordPress (45-68)",
-          "Security Maintenance: React (Zero plugin updates needed) vs WordPress (Weekly manual updates & patch checks)",
-          "User Experience: React (Instant fluid SPA transitions) vs WordPress (Slow full-page reloads)"
+          "**Speed:** a pre built React site is usually light by default, while WordPress speed depends heavily on the theme, plugins and hosting.",
+          "**Editing:** WordPress has a familiar editor built in; a React site needs a CMS added if you want to edit pages yourself.",
+          "**Maintenance:** a static React site has no plugins to update; WordPress core, themes and plugins need regular updates.",
+          "**Flexibility:** WordPress has thousands of ready made themes and plugins; a custom React site is built for your business, so new features need a developer."
         ]
       },
       {
         "id": "b-14",
         "type": "heading",
         "level": 2,
-        "text": "Conclusion: The Strategic Move for 2026 Market Leaders"
+        "text": "Conclusion: which one should you choose?"
       },
       {
         "id": "b-15",
         "type": "text",
-        "text": "If your current website feels slow, looks generic, or struggles to generate qualified phone calls and WhatsApp inquiries, upgrading to a custom React architecture is the highest-ROI digital investment you can make. At Nexivo, we engineer high-performance React websites guaranteed to hit 95+ Lighthouse scores and turn traffic into revenue."
+        "text": "If your current website feels slow, looks generic or isn't bringing in calls and WhatsApp enquiries, a custom built site is worth considering. At Nexivo we build fast React websites and aim for a Lighthouse performance score of 95 or more on every project. See our [website development](/services/website-development) service or [pricing](/pricing) to get started."
       },
       {
         "id": "b-16",
@@ -466,105 +458,104 @@
   },
   {
     "id": "post-2",
-    "title": "Top 5 Local SEO Tactics to Rank Top 3 in Google Maps in 2026",
+    "title": "Top 5 Local SEO Tactics to Rank Higher on Google Maps",
     "slug": "top-local-seo-tactics-google-maps-ranking",
-    "excerpt": "Learn the exact step-by-step local search playbook to dominate Google Business Profile rankings and capture high-intent \"near me\" buyer traffic in your city.",
+    "excerpt": "Five practical tactics to help your business show up higher on Google Maps when nearby customers search for what you offer.",
     "category": "SEO",
     "author": "Saurav Vaghela",
     "authorRole": "Co-Founder & Technical Lead",
     "authorAvatar": "/team/saurav-vaghela.webp",
     "featuredImage": "/blog/top-local-seo-tactics-google-maps-ranking.webp",
-    "featuredImageAlt": "Studio Nexivo blog cover titled Top 5 Local SEO Tactics to Rank Top 3 in Google Maps in 2026",
+    "featuredImageAlt": "Studio Nexivo blog cover titled Top 5 Local SEO Tactics to Rank Higher on Google Maps",
     "status": "published",
     "featured": false,
     "publishedAt": "2026-09-18T14:30:00.000Z",
-    "updatedAt": "2026-12-20T10:39:17.000Z",
-    "metaTitle": "Top 5 Local SEO Tactics to Rank Top 3 in Google Maps (2026 Guide)",
-    "metaDescription": "Master local SEO in 2026. Learn how to optimize Google Business Profile, local citations, customer review velocity, and geo-targeted schema markup for top 3 Google Maps rankings.",
+    "updatedAt": "2026-12-20T12:59:48.000Z",
+    "metaTitle": "5 Local SEO Tactics for Google Maps",
+    "metaDescription": "Five practical local SEO tactics for Indian businesses: Google Business Profile categories, reviews, NAP consistency and schema for Google Maps.",
     "focusKeyword": "rank top 3 google maps local seo strategy",
     "blocks": [
       {
         "id": "b-20",
         "type": "text",
-        "text": "For local dental clinics, medical centers, legal practices, retail outlets, and regional service agencies, securing a position in Google’s Local 3-Pack is equivalent to owning prime commercial real estate in the digital world. Over 70% of high-intent \"near me\" local buyer searches result in direct phone calls, WhatsApp messages, or physical store visits within 24 hours."
+        "text": "For local clinics, shops, salons and service businesses, appearing in the top three results on Google Maps (often called the local 3-pack) can bring a steady flow of calls, WhatsApp messages and visits from people nearby who are ready to buy. These five tactics give your business the best chance of getting there."
       },
       {
         "id": "b-21",
         "type": "heading",
         "level": 2,
-        "text": "1. Google Business Profile (GBP) Primary Category & Geo-Tagging"
+        "text": "1. Google Business Profile primary category and photos"
       },
       {
         "id": "b-22",
         "type": "text",
-        "text": "Selecting the precise primary business category inside your Google Business Profile (GBP) accounts for nearly 20% of your local pack ranking signals. Choosing a generic category dilutes your local search authority. Furthermore, uploading high-resolution, geo-tagged photos of your clinic or office weekly signals active business operations to Google’s localized AI indexing algorithms. No shop or office? Our guide on [how to create Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) covers the service area setup and video verification."
+        "text": "Your primary category is one of the most important settings in your Google Business Profile, because it tells Google which searches you're relevant for. Pick the most specific category for your main service, for example Dental clinic rather than Medical clinic, and add secondary categories for other services. Upload real photos of your team, premises and finished work regularly so your profile looks active and trustworthy. No shop or office? Our guide on [how to create Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) covers the service area setup and video verification."
       },
       {
         "id": "b-23",
         "type": "heading",
         "level": 2,
-        "text": "2. Review Velocity, Sentiment, and Natural Keyword Insertion"
+        "text": "2. Reviews: how many, how recent and what they say"
       },
       {
         "id": "b-24",
         "type": "text",
-        "text": "Google does not just count review stars; it analyzes review velocity (how frequently you receive new reviews) and textual sentiment. Encourage satisfied clients to mention specific service names and city locations (for example, \"best dental implant clinic in Ahmedabad\" or \"web development agency in Rajkot\") within their written reviews. Google’s Natural Language Processing (NLP) models index these keyword phrases to match local buyer queries."
+        "text": "Google's own [local ranking guide](https://support.google.com/business/answer/7091) says the number of reviews and your rating count towards prominence. Ask every happy customer for a review and reply to all of them. It helps when customers naturally mention the service they used and their area, for example \"dental implants in Satellite\", but never tell them what to write or offer rewards for reviews, because that goes against Google's policies."
       },
       {
         "id": "b-25",
         "type": "quote",
-        "text": "Customer reviews containing specific service keywords and city location anchors increase your local map pack prominence by over 300%."
+        "text": "A steady stream of genuine reviews tells customers, and Google, that your business is active and trusted."
       },
       {
         "id": "b-26",
         "type": "heading",
         "level": 2,
-        "text": "3. Strict NAP Consistency Across Local Citation Directories"
+        "text": "3. Consistent NAP details across local directories"
       },
       {
         "id": "b-27",
         "type": "text",
-        "text": "NAP stands for Name, Address, and Phone Number. Discrepancies in your address or phone number across online directories (such as Google, Justdial, Sulekha, Indiamart, Facebook, and Bing Places) confuse search engine crawlers and penalize your local ranking score. Ensure your NAP data matches letter-for-letter across every published citation."
+        "text": "NAP stands for name, address and phone number. If these details differ across Google, Justdial, Sulekha, IndiaMART, Facebook and Bing Places, customers get confused and search engines are less sure which details are right. Make sure they match letter for letter everywhere your business is listed."
       },
       {
         "id": "b-28",
         "type": "heading",
         "level": 2,
-        "text": "4. Embedded Local Business Schema Markup & Geo-Targeted Pages"
+        "text": "4. LocalBusiness schema markup and location pages"
       },
       {
         "id": "b-29",
         "type": "text",
-        "text": "Your website code must communicate directly with search engines. Embedding structured LocalBusiness JSON-LD schema markup—including geo-coordinates (latitude/longitude), opening hours, pricing range, and accepted payment methods—helps Google verify your physical presence. Additionally, building dedicated city-specific service pages targeting localized search phrases captures high-converting organic traffic."
+        "text": "Adding LocalBusiness schema markup to your website, with your name, address, phone number, opening hours and service area, helps search engines read your business details correctly. If you serve several areas, a dedicated page for each one with genuinely useful local information can help you appear in searches there."
       },
       {
         "id": "b-30",
         "type": "heading",
         "level": 2,
-        "text": "5. Actionable Local SEO Checklist for 2026"
+        "text": "5. Local SEO checklist"
       },
       {
         "id": "b-31",
         "type": "list",
-        "style": "ordered",
         "items": [
-          "Claim, verify, and complete 100% of your Google Business Profile listing",
-          "Upload 3+ geo-tagged photos weekly showing your real team, workspace, and completed projects",
-          "Set up an automated post-service WhatsApp SMS request flow to capture positive Google reviews",
-          "Audit and align NAP directory listings on Justdial, Indiamart, and local business portals",
-          "Embed JSON-LD LocalBusiness Schema markup on your website homepage and contact page"
+          "Claim, verify and complete every section of your Google Business Profile",
+          "Upload new, real photos of your team, workspace and finished projects every month",
+          "Send happy customers a WhatsApp message with a direct link to leave a Google review",
+          "Check your name, address and phone number match on Justdial, IndiaMART and other directories",
+          "Add LocalBusiness schema markup to your homepage and contact page"
         ]
       },
       {
         "id": "b-32",
         "type": "heading",
         "level": 2,
-        "text": "Summary: Dominate Local Search in Your Market"
+        "text": "Summary: make local SEO a habit"
       },
       {
         "id": "b-33",
         "type": "text",
-        "text": "Local SEO is not a one-time setup; it is an ongoing growth engine. By maintaining review velocity, category precision, and geo-targeted landing pages, your business will capture the lion’s share of ready-to-buy local customers. Contact Nexivo today for a comprehensive local SEO audit."
+        "text": "Local SEO is not a one time setup. Keep your profile complete, collect genuine reviews and keep your details consistent, and your business has the best chance of showing up when nearby customers search. Want help? Our [local SEO service](/services/seo) covers all five tactics, from ₹6,999 a month."
       },
       {
         "id": "b-34",
@@ -620,38 +611,38 @@
   },
   {
     "id": "post-3",
-    "title": "How Google & Meta Ads Drive Instant High-ROAS Client Acquisition",
+    "title": "How Google & Meta Ads Bring In Leads Without Wasting Budget",
     "slug": "how-google-meta-ads-drive-instant-high-roas-client-acquisition",
-    "excerpt": "Stop burning ad budget on unoptimized Facebook boost posts. Discover how to structure Google PPC Search campaigns and Meta Lead Ads with direct WhatsApp conversion funnels.",
+    "excerpt": "Stop wasting budget on boosted posts. Here is how to set up Google Search and Meta ads that send real leads to your WhatsApp.",
     "category": "Google & Meta Ads",
     "author": "Jay Parmar",
     "authorRole": "Founder & Creative Director",
     "authorAvatar": "/team/jay-parmar.webp",
     "featuredImage": "/blog/how-google-meta-ads-drive-instant-high-roas-client-acquisition.webp",
-    "featuredImageAlt": "Studio Nexivo blog cover titled How Google & Meta Ads Drive Instant High-ROAS Client Acquisition",
+    "featuredImageAlt": "Studio Nexivo blog cover titled How Google & Meta Ads Bring In Leads Without Wasting Budget",
     "status": "published",
     "featured": false,
     "publishedAt": "2026-09-14T09:15:00.000Z",
-    "updatedAt": "2026-12-20T10:39:17.000Z",
-    "metaTitle": "High-ROAS Meta & Google Ads Blueprint for Growth | Nexivo",
-    "metaDescription": "Learn how to generate qualified leads on WhatsApp using targeted Meta lead ads, negative keyword Google PPC strategies, and high-CTR visual reel creatives.",
+    "updatedAt": "2026-12-20T12:59:48.000Z",
+    "metaTitle": "Google & Meta Ads for Local Leads",
+    "metaDescription": "How to plan Google Search and Meta ads that bring WhatsApp leads, with negative keywords, short Reel creatives and a clear path after the click.",
     "focusKeyword": "meta ads google ppc high roas lead generation",
     "blocks": [
       {
         "id": "b-40",
         "type": "text",
-        "text": "Running paid ad campaigns without a structured conversion funnel is like pouring money into a leaking bucket. Tens of thousands of business owners waste their marketing budgets by hitting the \"Boost Post\" button on Instagram or running broad Google Search ads without negative keywords or dedicated landing pages. To achieve consistent high Return on Ad Spend (ROAS), every single ad click must lead directly to a compelling sales message."
+        "text": "Running paid ads without a plan for what happens after the click wastes money. Many business owners press the Boost Post button on Instagram, or run broad Google Search ads with no negative keywords and no proper landing page. For a good return on ad spend (ROAS), every click should lead somewhere that makes it easy to get in touch."
       },
       {
         "id": "b-41",
         "type": "heading",
         "level": 2,
-        "text": "1. High-Intent Google Search PPC vs Social Demand Generation"
+        "text": "1. Google Search ads vs Meta ads"
       },
       {
         "id": "b-42",
         "type": "text",
-        "text": "Google Search PPC captures active buyer intent—prospects actively searching for solutions right now (e.g. \"website development cost\" or \"emergency dental clinic near me\"). Meta Ads (Instagram & Facebook) excel at demand creation—using visually arresting video reels, carousels, and offer hooks to interrupt scrollers and build impulse desire."
+        "text": "Google Search ads reach people who are already looking for a solution right now, for example \"website development cost\" or \"emergency dental clinic near me\". Meta ads on Instagram and Facebook work differently: they reach people who aren't searching yet, using eye catching Reels, carousels and offers to create interest."
       },
       {
         "id": "b-43",
@@ -662,51 +653,45 @@
       {
         "id": "b-44",
         "type": "text",
-        "text": "Without negative keywords, your Google Ads budget gets drained by non-buying job seekers, students, or DIY searchers. Adding terms like \"free\", \"pdf\", \"job\", \"salary\", \"course\", and \"meaning\" to your negative keyword match list prevents unqualified clicks and instantly lowers your Cost Per Acquisition (CPA) by 30% to 40%."
+        "text": "Without negative keywords, your Google Ads budget can be eaten up by job seekers, students and people looking for free help. Adding terms like \"free\", \"pdf\", \"job\", \"salary\", \"course\" and \"meaning\" as negative keywords stops your ads showing for those searches, so more of your budget goes on people who might actually buy."
       },
       {
         "id": "b-45",
         "type": "quote",
-        "text": "Your ad creative is your primary audience filter. A strong visual hook pre-qualifies ideal prospects before you spend a single rupee on the click."
+        "text": "Your ad creative is your first filter. A clear hook attracts the right people and puts off the wrong ones before they click."
       },
       {
         "id": "b-46",
         "type": "heading",
         "level": 2,
-        "text": "3. Crafting High-CTR Visual Video Reel Creatives"
+        "text": "3. Short video Reels that hold attention"
       },
       {
         "id": "b-47",
         "type": "text",
-        "text": "On Instagram and Facebook, static image banners get glossed over. High-performing campaigns leverage short-form 15-second video Reels following the Hook-Problem-Solution-Call to Action framework:\n\n• First 3 Seconds (Hook): Visual callout that speaks directly to your ideal customer pain point.\n• Seconds 4-9 (Problem & Proof): Demonstrate how your product or service solves the exact problem with real proof.\n• Seconds 10-15 (Call to Action): Direct them to tap the button below for instant WhatsApp consultation."
+        "text": "On Instagram and Facebook, short video Reels often hold attention better than static images. A simple structure works well for a 15 second Reel: open with a hook in the first 3 seconds that speaks to your customer's problem, use the next few seconds to show how your product or service solves it, and finish with a clear call to action, such as tapping the button to chat on WhatsApp."
       },
       {
         "id": "b-48",
         "type": "heading",
         "level": 2,
-        "text": "4. Direct WhatsApp Lead Capture Flow vs Multi-Step Forms"
+        "text": "4. Send leads straight to WhatsApp"
       },
       {
         "id": "b-49",
-        "type": "list",
-        "style": "unordered",
-        "items": [
-          "Route Meta Lead Ad forms directly to automated WhatsApp notification triggers",
-          "Deploy Meta Pixel and CAPI (Conversions API) to optimize for high-value leads rather than cheap link clicks",
-          "Test 3-5 visual creative variations weekly to combat ad fatigue and maintain low Cost Per Lead (CPL)",
-          "Retarget warm custom audiences (page visitors, video viewers) with direct urgency offers"
-        ]
+        "type": "text",
+        "text": "Long forms put people off, so make the next step easy. Meta ads can open a WhatsApp chat with your business directly, and lead form ads can send an instant notification to your team. Install the Meta Pixel and Conversions API so campaigns optimise for real enquiries rather than cheap clicks. Try a few new creatives every couple of weeks to avoid ad fatigue, and retarget people who visited your website or watched your videos with a clear offer."
       },
       {
         "id": "b-50",
         "type": "heading",
         "level": 2,
-        "text": "Conclusion: Scale Your Paid Ads Profitably"
+        "text": "Conclusion: grow your paid ads step by step"
       },
       {
         "id": "b-51",
         "type": "text",
-        "text": "Paid advertising is the fastest way to generate revenue when backed by a fast website and a tight conversion funnel. Partner with Nexivo to design, launch, and manage targeted Meta & Google ad campaigns engineered for maximum ROAS."
+        "text": "Paid advertising can bring in enquiries quickly when it is backed by a fast website and a clear way to get in touch. Our [ads management](/services/ads-management) service runs Google and Meta campaigns from ₹9,999 a month, with ad spend paid to Google or Meta separately."
       },
       {
         "id": "b-52",

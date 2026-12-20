@@ -3,11 +3,17 @@
     "name": "Nexivo",
     "website": "https://www.studionexivo.com/",
     "tagline": "Everything your business needs to be found and chosen.",
-    "description": "Nexivo is a premier web design, SEO, and digital growth agency with hubs in London, UK and Ahmedabad, India. We build high-speed custom websites, rank them on Google, and drive consistent leads.",
+    "description": "Nexivo (Studio Nexivo) is a web design, SEO and digital marketing studio based in Ahmedabad, India, with a founder in the UK. We build fast custom websites, improve how businesses show up on Google, and run campaigns that bring in enquiries.",
     "email": "studio.nexivo@gmail.com",
     "whatsapp": "+91 97244 70737",
-    "founders": ["Jay Parmar", "Saurav Vaghela"],
-    "locations": ["London, United Kingdom", "Ahmedabad, India"],
+    "founders": [
+      "Jay Parmar",
+      "Saurav Vaghela"
+    ],
+    "locations": [
+      "Ahmedabad, India",
+      "United Kingdom"
+    ],
     "payment_terms": "50% advance to commence work, balance upon delivery or go-live.",
     "typical_turnaround": "Starter websites 10-14 days, Standard websites 14-21 days",
     "brochure_pdf_url": "https://www.studionexivo.com/Nexivo-Services-Brochure-2026.pdf"
@@ -134,7 +140,7 @@
     },
     {
       "question": "Where are your offices located?",
-      "answer": "We operate dual hubs in London, UK and Ahmedabad, India."
+      "answer": "We are based in Ahmedabad, India, and one of our founders works from the UK. We work with clients remotely."
     },
     {
       "question": "How do I download your 2026 pricing brochure?",

@@ -413,7 +413,7 @@ Please tell us a bit about your business name and goals, and Jay will reply shor
   }
 
   if (lower.includes('location') || lower.includes('office') || lower.includes('where')) {
-    await msg.reply('*Nexivo Hubs*: We operate dual hubs in London, UK and Ahmedabad, India.');
+    await msg.reply('*Where we are*: We are based in Ahmedabad, India, and one of our founders works from the UK. Hours: Monday to Saturday, 10 AM to 7 PM IST.');
     return;
   }
 

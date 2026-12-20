@@ -13,7 +13,7 @@ const PROJECTS = [
 
 const ADDONS = [
   { key: 'cms', label: 'CMS integration (edit content yourself)', cost: 2000 },
-  { key: 'speed', label: 'Speed optimisation pass (target 95+ score)', cost: 1500 },
+  { key: 'speed', label: 'Extra speed tuning for image heavy sites', cost: 1500 },
   { key: 'maintenance', label: '1 month extended maintenance', cost: 2500 },
   { key: 'catalog', label: 'E-commerce product catalogue setup', cost: 3000 },
 ];

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { SITE } from '../config/site';
 
-const LEGAL_LAST_UPDATED = '19 December 2026';
+const LEGAL_LAST_UPDATED = '20 December 2026';
 
 const LEGAL_LINKS = [
   { to: '/terms', label: 'Terms & Conditions' },

@@ -91,11 +91,11 @@ export default function Home({ triggerToast, openBrochure }) {
         </section>
       )}
 
-      {/* PORTFOLIO & TESTIMONIALS */}
+      {/* RECENT PROJECTS */}
       <section>
         <div className="section-head">
-          <div className="section-kicker">Client Success Stories</div>
-          <h2 className="section-title">Proof of performance for real growing brands.</h2>
+          <div className="section-kicker">Recent Projects</div>
+          <h2 className="section-title">Websites we have built for growing businesses.</h2>
         </div>
         <div className="portfolio-grid-3">
           <div className="portfolio-card">
@@ -113,7 +113,7 @@ export default function Home({ triggerToast, openBrochure }) {
               <h4>Reel Crafterr</h4>
               <span>Cinematic Videography Platform • <a href="https://www.reelcrafterr.in/" target="_blank" rel="noopener noreferrer">www.reelcrafterr.in</a></span>
               <p>
-                "Nexivo built a lightning-fast, cinematic portfolio for our video studio. Our client shoot inquiries jumped 4x in 30 days!"
+                A portfolio website for a videography studio, built to show off their work and bring in shoot enquiries.
               </p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function Home({ triggerToast, openBrochure }) {
               <h4>Shri Radhey Book Depot</h4>
               <span>E-Commerce Store & Stock Ledger</span>
               <p>
-                "Sub-second load times and smooth online catalog. Best decision for our retail store."
+                An online catalogue and stock ledger for a retail book store, so customers can browse products before they visit or order.
               </p>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function Home({ triggerToast, openBrochure }) {
               <h4>Nails By Shalvi</h4>
               <span>Studio Booking Platform • <a href="https://nailsbyshalvi.netlify.app/" target="_blank" rel="noopener noreferrer">nailsbyshalvi.netlify.app</a></span>
               <p>
-                "The direct WhatsApp booking button changed our studio business completely."
+                A booking website for a nail studio, with a one tap WhatsApp button so clients can book straight away.
               </p>
             </div>
           </div>
@@ -161,4 +161,4 @@ export default function Home({ triggerToast, openBrochure }) {
       </section>
     </main>
   );
-}
+}

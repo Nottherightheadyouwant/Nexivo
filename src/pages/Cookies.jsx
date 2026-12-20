@@ -19,7 +19,7 @@ export default function Cookies() {
       body: (
         <ul style={listStyle}>
           <li>
-            <strong>Analytics cookies (Google Analytics, loaded through Google Tag Manager):</strong> count visits and show which pages
+            <strong>Analytics cookies (Google Analytics):</strong> count visits and show which pages
             are popular, using cookies such as <code>_ga</code>. This helps us improve the site.
           </li>
           <li>

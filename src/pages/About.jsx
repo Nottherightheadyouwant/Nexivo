@@ -12,12 +12,12 @@ export default function About() {
     <main>
       {/* PAGE HEADER */}
       <section className="page-header">
-        <div className="eyebrow"><Globe size={16} /> Global Agency — London, UK & Ahmedabad, India</div>
+        <div className="eyebrow"><Globe size={16} /> Ahmedabad, India & the UK</div>
         <h1 className="page-title">
-          We don't build digital brochures. <br /><span className="accent">We build client engines worldwide.</span>
+          We don't build digital brochures. <br /><span className="accent">We build websites that bring in enquiries.</span>
         </h1>
         <p className="page-desc">
-          Nexivo was created with a clear mission: eliminate generic, slow templates and give ambitious global brands websites that generate real phone calls, qualified leads, and sales daily.
+          Nexivo was created with a clear mission: replace generic, slow templates with fast websites and honest marketing that bring growing businesses real phone calls and enquiries.
         </p>
       </section>
 
@@ -25,8 +25,8 @@ export default function About() {
       <section style={{ paddingTop: '1rem' }}>
         <div className="section-head center" style={{ marginBottom: '2.5rem' }}>
           <div className="section-kicker">Leadership & Founders</div>
-          <h2 className="section-title">Driven by passion, engineered for global performance.</h2>
-          <p className="section-desc">Meet the visionaries behind Nexivo turning ambitious brands into market leaders across India, the UK, USA, UAE, and worldwide.</p>
+          <h2 className="section-title">Two founders, one small team.</h2>
+          <p className="section-desc">Meet the people behind Nexivo. You work with us directly, from the first call to launch and beyond.</p>
         </div>
 
         <div className="grid-2 founder-grid" style={{ gap: '2rem' }}>
@@ -53,11 +53,11 @@ export default function About() {
                 Jay Parmar
               </h3>
               <div style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--teal-light)', marginBottom: '1rem' }}>
-                Founder & Creative Director / Lead Developer @ Nexivo
+                Founder & Creative Director @ Nexivo
               </div>
 
               <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.78)', lineHeight: '1.65', marginBottom: '1.5rem' }}>
-                "I co-founded Nexivo to bridge the gap between slow, traditional web agencies and ambitious global brands needing real digital growth. Every site we build is made to load fast and turn visitors into real enquiries."
+                "I co-founded Nexivo to give growing businesses a faster, more honest alternative to slow, traditional web agencies. Every site we build is made to load fast and turn visitors into real enquiries."
               </p>
 
               <div className="founder-actions">
@@ -84,7 +84,7 @@ export default function About() {
                 />
               </div>
               <div className="location-badge founder-badge" style={{ border: '1px solid rgba(55, 138, 221, 0.4)', color: '#378ADD' }}>
-                <MapPin size={13} /> London, UK
+                <MapPin size={13} /> United Kingdom
               </div>
             </div>
 
@@ -98,7 +98,7 @@ export default function About() {
               </div>
 
               <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.78)', lineHeight: '1.65', marginBottom: '1.5rem' }}>
-                "Operating from London, I lead digital strategy, SEO, and performance marketing to ensure our international clients dominate search engines and scale their revenue across global markets."
+                "Working from the UK, I lead digital strategy, SEO and performance marketing, helping our clients get found on Google and turn that visibility into enquiries."
               </p>
 
               <div className="founder-actions">
@@ -126,7 +126,7 @@ export default function About() {
           </div>
           <div className="glass-card">
             <Zap size={32} color="#378ADD" style={{ marginBottom: '1rem' }} />
-            <h3 style={{ fontFamily: 'Plus Jakarta Sans', marginBottom: '0.6rem' }}>Sub-Second Speed</h3>
+            <h3 style={{ fontFamily: 'Plus Jakarta Sans', marginBottom: '0.6rem' }}>Fast Loading</h3>
             <p style={{ color: 'rgba(244,242,235,0.6)', fontSize: '0.9rem' }}>
               We build with a modern JavaScript stack (Vite + React) so pages load fast, even on mobile networks.
             </p>
@@ -145,19 +145,19 @@ export default function About() {
       <section>
         <div className="section-head center">
           <div className="section-kicker">Why Choose Nexivo</div>
-          <h2 className="section-title">Built for global market dominance.</h2>
+          <h2 className="section-title">Why businesses work with us.</h2>
         </div>
         <div className="grid-2">
           <div className="glass-card">
-            <h4 style={{ fontFamily: 'Plus Jakarta Sans', color: '#5DCAA5', marginBottom: '0.5rem' }}>Global Standards & Dual-Hub Presence</h4>
+            <h4 style={{ fontFamily: 'Plus Jakarta Sans', color: '#5DCAA5', marginBottom: '0.5rem' }}>Founder-Led, Ahmedabad & UK</h4>
             <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.65)' }}>
-              With dual hubs in London, UK and Ahmedabad, India, we combine world-class design standards with round-the-clock development agility. You work directly with founders Jay Parmar and Saurav Vaghela.
+              With Jay in Ahmedabad and Saurav in the UK, we bring careful design standards to every project. You work directly with founders Jay Parmar and Saurav Vaghela, Monday to Saturday.
             </p>
           </div>
           <div className="glass-card">
             <h4 style={{ fontFamily: 'Plus Jakarta Sans', color: '#378ADD', marginBottom: '0.5rem' }}>Direct Instant WhatsApp & Lead Triggers</h4>
             <p style={{ fontSize: '0.92rem', color: 'rgba(244,242,235,0.65)' }}>
-              Global buyers value speed and instant communication. We build WhatsApp and direct contact buttons into every project so visitors can reach you in one tap.
+              Customers value quick replies. We build WhatsApp and direct contact buttons into every project so visitors can reach you in one tap.
             </p>
           </div>
         </div>

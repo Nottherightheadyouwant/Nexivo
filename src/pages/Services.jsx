@@ -14,7 +14,7 @@ export default function Services() {
       title: 'Website Development',
       shortDesc: 'Custom fast React & Vite websites, clinic portals, e-commerce stores, and high-converting redesigns built for speed.',
       budget: 'Starts at ₹7,000',
-      timeline: '~10 Days Delivery',
+      timeline: '10–21 Days Delivery',
       highlights: ['Fast React + Vite Builds', '95+ Lighthouse Score Target', 'WhatsApp Direct Inquiry Flow']
     },
     {
@@ -35,7 +35,7 @@ export default function Services() {
       shortDesc: 'Grow your visibility in Google search and Google Maps results in your target area.',
       budget: 'Starts at ₹6,999 / mo',
       timeline: '~14 Days Setup',
-      highlights: ['Google Business Profile Ranking', 'Local "Near Me" Domination', 'Maps Pack Top Position']
+      highlights: ['Google Business Profile Optimisation', 'Local "Near Me" Searches', 'Google Maps Visibility']
     },
     {
       slug: 'social-media',
@@ -132,4 +132,4 @@ export default function Services() {
       </section>
     </main>
   );
-}
+}
