@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Precision + bold agency palette — synced to uploaded Nexivo. logo */
+  --color-bg: #121210;
+  --color-surface: #181815;
+  --color-surface-elevated: #22221c;
+  --color-line: #2b2b25;
+  --color-line-strong: #43433a;
+
+  /* Typography colors */
+  --color-fg: #f6f3eb;
+  --color-fg-muted: #b0ada3;
+  --color-fg-subtle: #8b887f;
+
+  /* Exact mint sampled from uploaded Nexivo. logo + brand highlights */
+  --color-accent: #5fdbae;
+  --color-accent-sky: #7cc4f5;
+  --color-accent-navy: #1b365d;
+
+  /* Fonts */
+  --font-display: var(--font-syne), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-padding-top: 84px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  overflow-x: clip;
+  min-height: 100svh;
+  text-rendering: optimizeLegibility;
+}
+
+/* Bold outlined poster typography */
+.text-stroke-fg {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(246, 243, 235, 0.85);
+}
+
+@media (min-width: 768px) {
+  .text-stroke-fg {
+    -webkit-text-stroke: 2px rgba(246, 243, 235, 0.9);
+  }
+}
+
+.text-stroke-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(18, 18, 16, 0.85);
+}
+
+/* Fine architectural grid */
+.precision-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 243, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 243, 235, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (min-width: 768px) {
+  .precision-grid {
+    background-size: 64px 64px;
+  }
+}
+
+/* Bold studio glow horizon */
+.hero-spotlight {
+  background:
+    radial-gradient(60% 48% at 72% 38%, rgba(95, 219, 174, 0.22) 0%, rgba(27, 54, 93, 0.16) 45%, transparent 78%),
+    radial-gradient(45% 40% at 12% 18%, rgba(124, 196, 245, 0.12) 0%, transparent 72%);
+}
+
+/* Subtle static film grain */
+.grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-accent-sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-precision);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Animations — GPU transform/opacity only */
+@keyframes nexivo-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes nexivo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nexivo-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nexivo-float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes nexivo-ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes nexivo-wave {
+
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.dot-pulse {
+  animation: nexivo-pulse 2.2s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: nexivo-spin 18s linear infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nexivo-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Journey visual live animations (paused when inactive or offscreen) */
+.j-stage [data-live] {
+  animation-play-state: paused;
+}
+
+.j-stage[data-active="true"] [data-live="float"] {
+  animation: nexivo-float 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="float-delay"] {
+  animation: nexivo-float 3.8s ease-in-out 0.6s infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="ping"] {
+  animation: nexivo-ping 2.2s ease-out infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="ping-delay"] {
+  animation: nexivo-ping 2.2s ease-out 0.85s infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="wave"] {
+  animation: nexivo-wave 1.15s ease-in-out infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+
+.j-stage[data-active="true"] [data-live="pulse"] {
+  animation: nexivo-pulse 1.8s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+/* Desktop custom cursor */
+@media (hover: hover) and (pointer: fine) {
+
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="tab"] {
+    cursor: none;
+  }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dot-pulse,
+  .spin-slow,
+  .marquee-track,
+  .j-stage [data-live] {
+    animation: none !important;
+  }
+
+  .journey-rail {
+    transform: scaleY(1) !important;
+  }
+
+  .journey-bar {
+    transform: scaleX(1) !important;
+  }
+}

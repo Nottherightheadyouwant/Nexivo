@@ -1,0 +1,311 @@
+"use client";
+
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Instagram,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { SITE } from "@/content";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { submitWeb3Form } from "@/lib/web3forms";
+import { trackEvent } from "@/lib/analytics";
+import { Reveal } from "@/components/motion/Reveal";
+
+export function Contact() {
+  const [name, setName] = useState("");
+  const [contact, setContact] = useState("");
+  const [projectType, setProjectType] = useState("Business website");
+  const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "idle" | "success" | "error";
+    text: string;
+  }>({ type: "idle", text: "" });
+
+  const waUrl = buildWhatsAppUrl(
+    `Hi Studio Nexivo${name ? `, I'm ${name}` : ""}. I'd like to talk about: ${projectType}. ${message}`.trim()
+  );
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !contact.trim() || !message.trim()) {
+      setStatus({
+        type: "error",
+        text: "Please fill in your name, phone or email, and a quick line about your project.",
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus({ type: "idle", text: "" });
+
+    const res = await submitWeb3Form({
+      name: name.trim(),
+      contact: contact.trim(),
+      projectType,
+      message: message.trim(),
+      subject: `New enquiry from ${name.trim()} — ${projectType}`,
+      botcheck,
+    });
+
+    setSubmitting(false);
+
+    if (res.ok) {
+      setStatus({
+        type: "success",
+        text: "Message sent! Jay or Saurav will get back to you shortly.",
+      });
+      setName("");
+      setContact("");
+      setMessage("");
+    } else {
+      setStatus({ type: "error", text: res.error });
+    }
+  };
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="hero-spotlight pointer-events-none absolute inset-0 opacity-60"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
+                10 / Contact
+              </span>
+              <h2
+                id="contact-heading"
+                className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
+              >
+                Let&apos;s build{" "}
+                <span className="text-accent-sky">something sharp.</span>
+              </h2>
+              <p className="mt-4 max-w-[42ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
+                Message the founders directly — quick WhatsApp chat or drop a
+                short brief here.
+              </p>
+            </Reveal>
+
+            <div className="mt-8 space-y-3">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { source: "contact" })}
+                className="group flex items-center justify-between rounded-[18px] border border-accent/50 bg-accent/12 p-4 transition-colors hover:bg-accent hover:text-bg"
+              >
+                <div className="flex items-center gap-3.5">
+                  <MessageCircle className="h-5 w-5 text-accent group-hover:text-bg" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-fg-muted uppercase group-hover:text-bg/75">
+                      WhatsApp
+                    </p>
+                    <p className="font-display text-lg font-bold tabular-nums">
+                      {SITE.contact.whatsappDisplay}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent-sky"
+              >
+                <div className="flex items-center gap-3.5">
+                  <Mail className="h-5 w-5 text-accent-sky" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                      Email
+                    </p>
+                    <p className="text-[15px] font-semibold text-fg">
+                      {SITE.contact.email}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+              </a>
+
+              <a
+                href={SITE.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent-sky"
+              >
+                <div className="flex items-center gap-3.5">
+                  <Instagram className="h-5 w-5 text-accent" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                      Instagram
+                    </p>
+                    <p className="text-[15px] font-semibold text-fg">
+                      {SITE.contact.instagramHandle}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+              </a>
+
+              <div className="flex items-center gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4">
+                <MapPin className="h-5 w-5 text-fg-subtle" aria-hidden="true" />
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                    Location
+                  </p>
+                  <p className="text-[15px] font-medium text-fg">
+                    {SITE.location.city}, {SITE.location.country}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={onSubmit}
+              noValidate
+              className="rounded-[26px] border border-line-strong bg-surface p-6 shadow-2xl md:p-8"
+            >
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={Boolean(botcheck)}
+                onChange={(e) => setBotcheck(e.target.checked ? "1" : "")}
+                className="hidden"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+                  >
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg placeholder:text-fg-subtle focus:border-accent-sky focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-reach"
+                    className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+                  >
+                    WhatsApp or email
+                  </label>
+                  <input
+                    id="contact-reach"
+                    type="text"
+                    required
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    placeholder="+91 ... or email"
+                    className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg placeholder:text-fg-subtle focus:border-accent-sky focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <label
+                  htmlFor="contact-type"
+                  className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+                >
+                  What do you need?
+                </label>
+                <select
+                  id="contact-type"
+                  value={projectType}
+                  onChange={(e) => setProjectType(e.target.value)}
+                  className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg focus:border-accent-sky focus:outline-none"
+                >
+                  <option>Business website</option>
+                  <option>E-commerce store</option>
+                  <option>Website redesign</option>
+                  <option>SEO &amp; Google Maps ranking</option>
+                  <option>Google &amp; Meta Ads</option>
+                  <option>Social media &amp; content</option>
+                </select>
+              </div>
+
+              <div className="mt-4">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+                >
+                  Quick brief
+                </label>
+                <textarea
+                  id="contact-message"
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell us about your business and timeline..."
+                  className="w-full rounded-[12px] border border-line-strong bg-bg p-4 text-[15px] text-fg placeholder:text-fg-subtle focus:border-accent-sky focus:outline-none"
+                />
+              </div>
+
+              {status.type !== "idle" ? (
+                <div
+                  role={status.type === "error" ? "alert" : "status"}
+                  className={`mt-4 flex items-start gap-2.5 rounded-[12px] border p-3.5 text-[14px] ${status.type === "success"
+                    ? "border-accent/50 bg-accent/12 text-fg"
+                    : "border-[#F28B82]/40 bg-[#F28B82]/10 text-fg"
+                    }`}
+                >
+                  {status.type === "success" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  ) : null}
+                  <span>{status.text}</span>
+                </div>
+              ) : null}
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-accent-sky disabled:opacity-70"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Sending
+                    </>
+                  ) : (
+                    <>
+                      Send message
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

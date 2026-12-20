@@ -1,0 +1,168 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight, Instagram, Mail, MessageCircle } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { NAV_LINKS, SITE, HERO } from "@/content";
+import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
+
+export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    const wrap = logoWrapRef.current;
+    if (!el || !wrap || prefersReducedMotion()) return;
+
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        wrap,
+        { clipPath: "inset(0 100% 0 0)", y: 24, opacity: 0.4 },
+        {
+          clipPath: "inset(0 0% 0 0)",
+          y: 0,
+          opacity: 1,
+          duration: 1.05,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            once: true,
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
+  const waUrl = buildWhatsAppUrl(HERO.whatsappMessage);
+
+  return (
+    <footer
+      ref={footerRef}
+      className="relative overflow-x-clip border-t border-line bg-[#090908] pb-10 pt-16 text-fg md:pt-20"
+    >
+      <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12 md:pb-16">
+          <div className="md:col-span-5">
+            <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
+              {SITE.name}
+            </p>
+            <p className="mt-3 max-w-[26ch] font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.03em] text-fg md:text-3xl">
+              {SITE.tagline}
+            </p>
+            <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-fg-subtle uppercase">
+              {SITE.location.city}, {SITE.location.country} · 1:1 with the founders
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-3">
+            <div>
+              <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
+                Navigate
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-fg-muted">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/book"
+                    className="inline-flex items-center gap-1 text-accent-sky transition-colors hover:text-accent"
+                  >
+                    Book call
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
+                Connect
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-fg-muted">
+                <li>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${SITE.contact.email}`}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent-sky"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-accent-sky" aria-hidden="true" />
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE.contact.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <Instagram className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {SITE.contact.instagramHandle}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 flex items-start justify-between md:col-span-1 md:flex-col md:items-end">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 font-mono text-[11px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
+              >
+                Top
+                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Real oversized Nexivo. logo wipe-in reveal */}
+        <div className="overflow-hidden border-t border-line pt-8 pb-4 md:pt-10">
+          <div ref={logoWrapRef} className="mx-auto w-full will-change-transform">
+            <Image
+              src="/images/logo.png"
+              alt={SITE.name}
+              width={545}
+              height={93}
+              className="h-auto w-full select-none object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col items-start justify-between gap-2 font-mono text-[11px] tracking-[0.06em] text-fg-subtle uppercase sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          </p>
+          <p>{SITE.contact.whatsappDisplay}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
