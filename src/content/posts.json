@@ -1,5 +1,321 @@
 [
   {
+    "id": "post-1797762208888",
+    "title": "How to Create Google Business Profile Without an Office",
+    "slug": "how-to-create-google-business-profile-without-office",
+    "excerpt": "Working from home or visiting customers? Here is how to create a Google Business Profile as a service area business in India, keep your address private and pass video verification.",
+    "category": "SEO",
+    "author": "Jay Parmar",
+    "authorRole": "Founder & Creative Director",
+    "authorAvatar": "/team/jay-parmar.webp",
+    "featuredImage": "/blog/how-to-create-google-business-profile-without-office.webp",
+    "featuredImageAlt": "Studio Nexivo blog cover titled How to Create Google Business Profile Without an Office",
+    "status": "published",
+    "featured": false,
+    "publishedAt": "2026-12-20T10:23:39.000Z",
+    "updatedAt": "2026-12-20T10:23:39.000Z",
+    "metaTitle": "How to Create Google Business Profile (No Office)",
+    "metaDescription": "How to create Google Business Profile without an office in India: set up a service area business, hide your home address and pass video verification.",
+    "focusKeyword": "how to create google business profile",
+    "blocks": [
+      {
+        "id": "b-1",
+        "type": "text",
+        "text": "Plenty of Indian businesses never show up on Google Maps for one simple reason: there is no shop or office to show. Home tutors, home bakers, electricians, freelance designers, event decorators and small agencies usually work from home or go to the customer. If that sounds like your business, this guide explains **how to create Google Business Profile** listings without an office, how to keep your home address private, and how to get through video verification the first time."
+      },
+      {
+        "id": "b-2",
+        "type": "text",
+        "text": "The good news is that Google has a proper setup for this, called a service area business. The profile is free, and it can appear when people nearby search for what you do, even though customers never visit your address."
+      },
+      {
+        "id": "b-3",
+        "type": "heading",
+        "level": 2,
+        "text": "First, check which business type you are"
+      },
+      {
+        "id": "b-4",
+        "type": "text",
+        "text": "Google sorts businesses into three types in its [service area guidelines](https://support.google.com/business/answer/9157481):"
+      },
+      {
+        "id": "b-5",
+        "type": "list",
+        "items": [
+          "**Storefront:** customers come to your shop, clinic or office, and it has permanent signage.",
+          "**Service area business:** you visit or deliver to customers, and they never come to your address. Plumbers, home tutors, cleaning services and caterers fit here.",
+          "**Hybrid:** customers visit you and you also go to them, like a salon that also does bridal makeup at the client's home."
+        ]
+      },
+      {
+        "id": "b-6",
+        "type": "text",
+        "text": "Google is clear that a business without permanent signage at its address is not eligible as a storefront and should be listed as a service area business. So if you work from your flat, do not present it as an office. Listing an address where customers cannot actually visit you goes against Google's guidelines and can get the profile suspended."
+      },
+      {
+        "id": "b-7",
+        "type": "heading",
+        "level": 2,
+        "text": "What you need before you start"
+      },
+      {
+        "id": "b-8",
+        "type": "list",
+        "items": [
+          "A Google account for the business. Google suggests an email on your own business domain if you have one, but a Gmail ID works.",
+          "Your business name exactly as you use it on invoices, your visiting card and WhatsApp Business, with no extra keywords added.",
+          "A phone number customers can reach, ideally the same number you use for WhatsApp.",
+          "Your home or base address. Google needs it for verification, but it is not shown to customers.",
+          "The areas you serve: city names, localities or PIN codes.",
+          "One document with your business name on it, such as an invoice, a Shop and Establishment certificate or a utility bill in the business name."
+        ]
+      },
+      {
+        "id": "b-9",
+        "type": "heading",
+        "level": 2,
+        "text": "How to create Google Business Profile step by step (no office)"
+      },
+      {
+        "id": "b-10",
+        "type": "text",
+        "text": "Google's own [sign up instructions](https://support.google.com/business/answer/10514137) cover the basics. Here is the same flow, with the choice a home based business should make at each step."
+      },
+      {
+        "id": "b-11",
+        "type": "list",
+        "items": [
+          "Go to google.com/business, sign in with your business Google account and choose to add your business.",
+          "Type your business name. If it already appears in the suggestions, Google may have a listing for you: claim that one instead of creating a second profile.",
+          "Pick the main category that best describes what you do, such as Website designer, Caterer or Tutoring service. You can add more categories later.",
+          "When Google asks whether you want to add a location customers can visit, choose **No**. This is the step that makes you a service area business.",
+          "Add your service areas. You can list up to 20 cities, localities or PIN codes.",
+          "Enter your phone number and website. No website yet? Skip it for now and add one later.",
+          "When Google asks for your business address for verification, enter your home or base address. It stays hidden from customers.",
+          "Finish the setup and move on to verification."
+        ],
+        "style": "ordered"
+      },
+      {
+        "id": "b-12",
+        "type": "text",
+        "text": "Google also says a service area business should have only one profile for the area it serves, and that multiple profiles for the same business in the same metropolitan area can get the Google account suspended. One business, one profile."
+      },
+      {
+        "id": "b-13",
+        "type": "heading",
+        "level": 3,
+        "text": "Choosing your service areas"
+      },
+      {
+        "id": "b-14",
+        "type": "text",
+        "text": "A few rules from Google's help pages are worth knowing before you fill this in:"
+      },
+      {
+        "id": "b-15",
+        "type": "list",
+        "items": [
+          "Keep your overall area within about two hours of driving time from where you are based.",
+          "Do not add a whole state or country as a service area.",
+          "List the localities or PIN codes you genuinely cover. An Ahmedabad based home tutor might add Bopal, Satellite and Prahlad Nagar rather than all of Gujarat."
+        ]
+      },
+      {
+        "id": "b-16",
+        "type": "text",
+        "text": "Service areas tell customers where you work. Adding a locality does not guarantee you will appear for searches there, so choose real areas instead of making the list as long as possible."
+      },
+      {
+        "id": "b-17",
+        "type": "heading",
+        "level": 2,
+        "text": "How to hide your address if it is already showing"
+      },
+      {
+        "id": "b-18",
+        "type": "text",
+        "text": "If your profile already shows your home address, open your Business Profile, go to **Edit profile**, then **Location**, remove the business address and keep only your service area. Google's [address help page](https://support.google.com/business/answer/2853879) says you should only hide the address if you do not serve customers there. Once it is hidden, the profile shows your service area instead."
+      },
+      {
+        "id": "b-19",
+        "type": "heading",
+        "level": 2,
+        "text": "Passing Google Business Profile video verification"
+      },
+      {
+        "id": "b-20",
+        "type": "text",
+        "text": "Many new profiles are now asked to verify with a short video. Google decides which verification methods you are offered, and you cannot switch to a different one, so it pays to get the video right. The [video verification rules](https://support.google.com/business/answer/14271705) are strict, so plan the recording before you press the button."
+      },
+      {
+        "id": "b-21",
+        "type": "heading",
+        "level": 3,
+        "text": "The basic rules"
+      },
+      {
+        "id": "b-22",
+        "type": "list",
+        "items": [
+          "One continuous, unedited recording of at least 30 seconds.",
+          "Recorded live through your Business Profile on your phone. A video you filmed earlier cannot be uploaded.",
+          "No bank account, tax or ID numbers on screen, no private information about you or others, and no other people's faces."
+        ]
+      },
+      {
+        "id": "b-23",
+        "type": "heading",
+        "level": 3,
+        "text": "What to show if you work from home or a flat"
+      },
+      {
+        "id": "b-24",
+        "type": "text",
+        "text": "For a service area business, Google wants to see three things: where you operate, proof that the business exists, and proof that you manage it. For a business run from a second floor flat in an Ahmedabad housing society, the video could run like this:"
+      },
+      {
+        "id": "b-25",
+        "type": "list",
+        "items": [
+          "Start outside with the road name board, a nearby landmark, and your society's name board and gate. For home based businesses, Google itself suggests recording landmarks and signs in your immediate neighbourhood.",
+          "Walk in, showing the building name and your flat number as you go up.",
+          "Show your workspace and the tools of your trade: a laptop with your work open, camera gear, an oven, a tool box, visiting cards or branded T shirts.",
+          "Finish with proof of management, such as an invoice or business document that carries the same name as your profile. Cover any GST, PAN or bank numbers with a sticky note before you start."
+        ],
+        "style": "ordered"
+      },
+      {
+        "id": "b-26",
+        "type": "text",
+        "text": "Do a practice walk once without recording. Good daylight, slow movement and a steady hand make the video much easier for Google to review."
+      },
+      {
+        "id": "b-27",
+        "type": "heading",
+        "level": 3,
+        "text": "After you submit"
+      },
+      {
+        "id": "b-28",
+        "type": "text",
+        "text": "Google says [verification reviews](https://support.google.com/business/answer/7107242) can take up to 5 business days. If the video is not accepted, Google tells you what was missing; record a new video that includes everything from the first one plus the missing part. Once you are verified, you can delete the video from your profile's advanced settings."
+      },
+      {
+        "id": "b-29",
+        "type": "heading",
+        "level": 2,
+        "text": "After verification: set the profile up to bring enquiries"
+      },
+      {
+        "id": "b-30",
+        "type": "text",
+        "text": "A verified profile with empty fields will not do much on its own. Spend half an hour on these:"
+      },
+      {
+        "id": "b-31",
+        "type": "list",
+        "items": [
+          "Opening hours that match when you actually answer calls and messages.",
+          "A clear description of your services and the areas you cover, written for customers rather than for Google.",
+          "Your services, with prices where you are comfortable sharing them.",
+          "Real photos of finished work, your tools and your team. With no storefront to show, photos of completed jobs carry most of the weight.",
+          "Your WhatsApp number or messaging turned on, so customers can reach you the way they prefer.",
+          "A review request sent on WhatsApp to every happy customer, with a direct link to your profile."
+        ]
+      },
+      {
+        "id": "b-32",
+        "type": "text",
+        "text": "For the ranking side, our guide on [local SEO tactics for Google Maps](/blog/top-local-seo-tactics-google-maps-ranking) goes deeper into reviews, photos and citations."
+      },
+      {
+        "id": "b-33",
+        "type": "heading",
+        "level": 2,
+        "text": "Link your profile to a proper website"
+      },
+      {
+        "id": "b-34",
+        "type": "text",
+        "text": "Your profile gets people interested; your website is where many of them decide. Customers who find a home based business often want to see past work, prices and details before they send a message, and a profile alone has limited space for that. A simple, fast site linked from the profile fills the gap. If you do not have one yet, our [website development](/services/website-development) packages start from ₹7,000 for a starter site, delivered in 10 to 14 days."
+      },
+      {
+        "id": "b-35",
+        "type": "heading",
+        "level": 2,
+        "text": "Want it done for you?"
+      },
+      {
+        "id": "b-36",
+        "type": "text",
+        "text": "If you would rather not deal with categories, service areas and verification videos yourself, Studio Nexivo can set up and manage the profile as part of our [local SEO service](/services/seo), from ₹6,999 a month. You can compare all plans on our [pricing page](/pricing) or [send us a message](/contact) with your business details."
+      },
+      {
+        "id": "b-37",
+        "type": "heading",
+        "level": 2,
+        "text": "Frequently asked questions"
+      },
+      {
+        "id": "b-38",
+        "type": "heading",
+        "level": 3,
+        "text": "Can I create a Google Business Profile without an office address?"
+      },
+      {
+        "id": "b-39",
+        "type": "text",
+        "text": "Yes. Choose that you do not have a location customers can visit, list your service areas, and give your home or base address only for verification. It will not be shown on your public profile."
+      },
+      {
+        "id": "b-40",
+        "type": "heading",
+        "level": 3,
+        "text": "Is a Google Business Profile free?"
+      },
+      {
+        "id": "b-41",
+        "type": "text",
+        "text": "Yes. Creating and managing a Business Profile costs nothing. Be careful with anyone who calls asking for money to put you on Google."
+      },
+      {
+        "id": "b-42",
+        "type": "heading",
+        "level": 3,
+        "text": "How many days does it take to verify a Google Business Profile?"
+      },
+      {
+        "id": "b-43",
+        "type": "text",
+        "text": "Google says verification reviews take up to 5 business days, and occasionally longer."
+      },
+      {
+        "id": "b-44",
+        "type": "heading",
+        "level": 3,
+        "text": "How do I make a verification video for Google Business Profile from home?"
+      },
+      {
+        "id": "b-45",
+        "type": "text",
+        "text": "Record one continuous clip of at least 30 seconds, live in the app. Start with street signs and landmarks near your home, show your tools or workspace, then show a business document with the same name as your profile. Hide any ID, tax or bank numbers."
+      },
+      {
+        "id": "b-46",
+        "type": "heading",
+        "level": 3,
+        "text": "Can I change my address in Google Business Profile later?"
+      },
+      {
+        "id": "b-47",
+        "type": "text",
+        "text": "Yes, from Edit profile and then Location. Changes to your address or service area can be reviewed by Google again before they go live, so avoid changing them often."
+      }
+    ]
+  },
+  {
     "id": "post-1",
     "title": "Why Fast React Websites Outperform Traditional WordPress Sites in 2026",
     "slug": "why-fast-react-websites-outperform-wordpress",
@@ -126,7 +442,7 @@
     "status": "published",
     "featured": false,
     "publishedAt": "2026-09-18T14:30:00.000Z",
-    "updatedAt": "2026-09-18T14:30:00.000Z",
+    "updatedAt": "2026-12-20T10:23:39.000Z",
     "metaTitle": "Top 5 Local SEO Tactics to Rank Top 3 in Google Maps (2026 Guide)",
     "metaDescription": "Master local SEO in 2026. Learn how to optimize Google Business Profile, local citations, customer review velocity, and geo-targeted schema markup for top 3 Google Maps rankings.",
     "focusKeyword": "rank top 3 google maps local seo strategy",
@@ -145,7 +461,7 @@
       {
         "id": "b-22",
         "type": "text",
-        "text": "Selecting the precise primary business category inside your Google Business Profile (GBP) accounts for nearly 20% of your local pack ranking signals. Choosing a generic category dilutes your local search authority. Furthermore, uploading high-resolution, geo-tagged photos of your clinic or office weekly signals active business operations to Google’s localized AI indexing algorithms."
+        "text": "Selecting the precise primary business category inside your Google Business Profile (GBP) accounts for nearly 20% of your local pack ranking signals. Choosing a generic category dilutes your local search authority. Furthermore, uploading high-resolution, geo-tagged photos of your clinic or office weekly signals active business operations to Google’s localized AI indexing algorithms. No shop or office? Our guide on [how to create Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) covers the service area setup and video verification."
       },
       {
         "id": "b-23",
