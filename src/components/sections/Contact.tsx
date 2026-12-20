@@ -82,14 +82,14 @@ export function Contact() {
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
                 10 / Contact
               </span>
               <h2
                 id="contact-heading"
-                className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
+                className="mt-4 font-display text-[clamp(1.95rem,6.5vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-fg uppercase lg:text-[clamp(2.1rem,3.1vw,2.95rem)]"
               >
                 Let&apos;s build{" "}
                 <span className="text-cobalt-text">something sharp.</span>

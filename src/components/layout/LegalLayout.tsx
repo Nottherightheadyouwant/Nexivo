@@ -48,7 +48,7 @@ export function LegalLayout({
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
             {eyebrow}
           </span>
-          <h1 className="mt-4 font-display text-[clamp(2.1rem,5vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg uppercase">
+          <h1 className="mt-4 break-words font-display text-[clamp(1.65rem,4.6vw,3.15rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-fg uppercase">
             {title}
           </h1>
           <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.65] text-fg-muted md:text-[16px]">

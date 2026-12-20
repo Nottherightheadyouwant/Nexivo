@@ -256,32 +256,39 @@ function GrowStage() {
         ))}
       </div>
 
-      {/* Rising kinetic bars */}
-      <div className="flex h-36 items-end gap-3 pt-4">
-        <div className="flex flex-1 flex-col items-center gap-1.5">
-          <div className="h-12 w-full rounded-t-[10px] bg-surface-elevated border border-line-strong" />
-          <span className="font-mono text-[9px] text-fg-subtle uppercase">Base</span>
+      {/* Sequential rising bars anchored on a shared baseline */}
+      <div className="pt-4">
+        <div className="grid h-40 grid-cols-4 items-end gap-3 border-b border-line-strong pb-0">
+          <div className="flex h-full items-end">
+            <div
+              data-live="grow-1"
+              className="h-12 w-full rounded-t-[10px] border border-b-0 border-line-strong bg-surface-elevated will-change-transform"
+            />
+          </div>
+          <div className="flex h-full items-end">
+            <div
+              data-live="grow-2"
+              className="h-20 w-full rounded-t-[10px] border border-b-0 border-accent-sky/40 bg-accent-navy will-change-transform"
+            />
+          </div>
+          <div className="flex h-full items-end">
+            <div
+              data-live="grow-3"
+              className="h-28 w-full rounded-t-[10px] bg-accent/80 will-change-transform"
+            />
+          </div>
+          <div className="flex h-full items-end">
+            <div
+              data-live="grow-4"
+              className="h-40 w-full rounded-t-[10px] bg-gradient-to-t from-accent to-accent-sky shadow-[0_0_28px_rgba(95,219,174,0.35)] will-change-transform"
+            />
+          </div>
         </div>
-        <div className="flex flex-1 flex-col items-center gap-1.5">
-          <div
-            data-live="pulse"
-            className="h-20 w-full rounded-t-[10px] bg-accent-navy border border-accent-sky/35"
-          />
-          <span className="font-mono text-[9px] text-fg-subtle uppercase">SEO</span>
-        </div>
-        <div className="flex flex-1 flex-col items-center gap-1.5">
-          <div
-            data-live="float"
-            className="h-28 w-full rounded-t-[10px] bg-accent/70"
-          />
-          <span className="font-mono text-[9px] text-fg-subtle uppercase">Ads</span>
-        </div>
-        <div className="flex flex-1 flex-col items-center gap-1.5">
-          <div
-            data-live="float-delay"
-            className="h-36 w-full rounded-t-[10px] bg-gradient-to-t from-accent to-accent-sky shadow-[0_0_28px_rgba(95,219,174,0.4)]"
-          />
-          <span className="font-mono text-[9px] font-bold text-cobalt-text uppercase">Scale</span>
+        <div className="mt-2 grid grid-cols-4 gap-3 text-center font-mono text-[9px] uppercase">
+          <span className="text-fg-subtle">Base</span>
+          <span className="text-fg-subtle">SEO</span>
+          <span className="text-fg-subtle">Ads</span>
+          <span className="font-bold text-cobalt-text">Scale</span>
         </div>
       </div>
     </div>

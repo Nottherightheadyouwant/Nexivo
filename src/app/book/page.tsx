@@ -31,11 +31,11 @@ export default function BookPage() {
         </Link>
 
         <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-accent/12 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
               Book Consultation
             </span>
-            <h1 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.65rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase">
+            <h1 className="mt-4 font-display text-[clamp(1.95rem,6vw,2.7rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-fg uppercase lg:text-[clamp(2rem,2.9vw,2.8rem)]">
               Talk 1:1 with{" "}
               <span className="text-cobalt-text">the founders.</span>
             </h1>

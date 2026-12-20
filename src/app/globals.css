@@ -196,6 +196,31 @@ body {
   }
 }
 
+/* Sequential growth bars for Journey Step 06 (anchored flat on baseline) */
+@keyframes nexivo-grow-1 {
+  0%, 2% { transform: scaleY(0.06); }
+  16%, 86% { transform: scaleY(1); }
+  97%, 100% { transform: scaleY(0.06); }
+}
+
+@keyframes nexivo-grow-2 {
+  0%, 16% { transform: scaleY(0.06); }
+  32%, 86% { transform: scaleY(1); }
+  97%, 100% { transform: scaleY(0.06); }
+}
+
+@keyframes nexivo-grow-3 {
+  0%, 32% { transform: scaleY(0.06); }
+  50%, 86% { transform: scaleY(1); }
+  97%, 100% { transform: scaleY(0.06); }
+}
+
+@keyframes nexivo-grow-4 {
+  0%, 48% { transform: scaleY(0.06); }
+  66%, 86% { transform: scaleY(1); }
+  97%, 100% { transform: scaleY(0.06); }
+}
+
 .dot-pulse {
   animation: nexivo-pulse 2.2s ease-in-out infinite;
 }
@@ -249,6 +274,31 @@ body {
 
 .j-stage[data-active="true"] [data-live="pulse"] {
   animation: nexivo-pulse 1.8s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.j-stage [data-live^="grow-"] {
+  transform-origin: bottom center;
+  transform: scaleY(1);
+}
+
+.j-stage[data-active="true"] [data-live="grow-1"] {
+  animation: nexivo-grow-1 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="grow-2"] {
+  animation: nexivo-grow-2 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="grow-3"] {
+  animation: nexivo-grow-3 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-play-state: running;
+}
+
+.j-stage[data-active="true"] [data-live="grow-4"] {
+  animation: nexivo-grow-4 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   animation-play-state: running;
 }
 
