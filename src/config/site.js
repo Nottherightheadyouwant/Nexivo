@@ -13,9 +13,9 @@ export const SITE = {
   city: 'Ahmedabad',
   region: 'Gujarat',
   country: 'IN',
-  hoursDisplay: 'Monday to Saturday, 9:30 AM to 7:30 PM IST',
-  hoursOpens: '09:30',
-  hoursCloses: '19:30',
+  hoursDisplay: 'Monday to Saturday, 10:00 AM to 7:00 PM IST',
+  hoursOpens: '10:00',
+  hoursCloses: '19:00',
   delivery: {
     starter: '10–14 days',
     standard: '14–21 days',
