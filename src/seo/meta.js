@@ -6,7 +6,7 @@
 import { SITE, absoluteUrl } from '../config/site';
 import { servicesMap } from '../data/services';
 import { GENERAL_FAQS } from '../data/faqs';
-import { getPostBySlug } from '../utils/blogStorage';
+import { getPostBySlug, splitFaq, blockPlainText } from '../utils/blogStorage';
 
 const STATIC_PAGES = {
   '/': {
@@ -81,6 +81,14 @@ function faqSchema(faqs) {
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   };
+}
+
+function blogFaqSchema(post) {
+  const { faqs } = splitFaq(post.blocks || []);
+  const items = faqs
+    .map((f) => ({ q: f.q, a: f.blocks.map(blockPlainText).join(' ').trim() }))
+    .filter((f) => f.q && f.a);
+  return items.length ? [faqSchema(items)] : [];
 }
 
 function normalise(pathname) {
@@ -166,6 +174,7 @@ export function getPageMeta(pathname) {
           { name: 'Blog', path: '/blog' },
           { name: post.title, path },
         ]),
+        ...blogFaqSchema(post),
       ],
     };
   }

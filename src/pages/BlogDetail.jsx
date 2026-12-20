@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft, Clock, Calendar, MessageSquare, Copy, Check, ChevronRight
 } from 'lucide-react';
-import { getPostBySlug, getPublishedPosts, formatDate, getReadTime } from '../utils/blogStorage';
+import { getPostBySlug, getPublishedPosts, formatDate, getReadTime, splitFaq } from '../utils/blogStorage';
+import FaqAccordion from '../components/FaqAccordion';
 import { openWhatsApp, absoluteUrl } from '../config/site';
 import NotFound from './NotFound';
 import RichText from '../components/RichText';
@@ -15,6 +16,7 @@ export default function BlogDetail() {
   const post = getPostBySlug(slug, { includeDrafts: import.meta.env.DEV });
   if (!post) return <NotFound />;
 
+  const { body, faqTitle, faqs } = splitFaq(post.blocks || []);
   const relatedPosts = getPublishedPosts().filter((p) => p.slug !== slug).slice(0, 3);
   const pageUrl = absoluteUrl(`/blog/${post.slug}`);
 
@@ -107,7 +109,23 @@ export default function BlogDetail() {
       {/* ARTICLE CONTENT BLOCKS */}
       <section style={{ paddingTop: '0', paddingBottom: '4rem' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
-          {post.blocks && post.blocks.map((block, idx) => {
+          {body.map((block, idx) => {
+            if (block.type === 'faq-placeholder') {
+              return (
+                <div key={idx} className="blog-faq">
+                  <h2 style={{ fontSize: '1.75rem', fontWeight: '800', marginTop: '2.5rem', marginBottom: '1.2rem', color: 'var(--offwhite)', lineHeight: '1.28' }}>{faqTitle}</h2>
+                  <FaqAccordion
+                    headingLevel={3}
+                    faqs={faqs.map((f) => ({
+                      q: f.q,
+                      content: f.blocks.map((b, i) => (
+                        <p key={i}><RichText text={b.type === 'list' ? (b.items || []).join(' ') : b.text} /></p>
+                      )),
+                    }))}
+                  />
+                </div>
+              );
+            }
             if (block.type === 'heading') {
               const HeadingTag = block.level === 3 ? 'h3' : 'h2';
               return (
@@ -124,12 +142,13 @@ export default function BlogDetail() {
               );
             }
             if (block.type === 'list') {
+              const ListTag = block.style === 'ordered' ? 'ol' : 'ul';
               return (
-                <ul key={idx} style={{ margin: '1.2rem 0 1.8rem 1.5rem', color: 'rgba(244,242,235,0.8)', fontSize: '1.02rem', lineHeight: '1.8' }}>
+                <ListTag key={idx} style={{ margin: '1.2rem 0 1.8rem 1.5rem', color: 'rgba(244,242,235,0.8)', fontSize: '1.02rem', lineHeight: '1.8' }}>
                   {block.items && block.items.map((item, i) => (
                     <li key={i} style={{ marginBottom: '0.5rem' }}><RichText text={item} /></li>
                   ))}
-                </ul>
+                </ListTag>
               );
             }
             if (block.type === 'image') {

@@ -175,3 +175,34 @@ export const AUTHORS = {
   'Jay Parmar': { role: 'Founder & Creative Director', avatar: '/team/jay-parmar.webp' },
   'Saurav Vaghela': { role: 'Co-Founder & Technical Lead', avatar: '/team/saurav-vaghela.webp' },
 };
+
+const FAQ_HEADING = /^(frequently asked questions|faqs?)$/i;
+
+/**
+ * Splits a post's blocks at its "Frequently asked questions" H2.
+ * Each H3 after it becomes a question; the blocks under it are the answer.
+ * Returns { body, faqTitle, faqs: [{ q, blocks }] }; faqs is empty when the post has none.
+ */
+export function splitFaq(blocks = []) {
+  const start = blocks.findIndex((b) => b.type === 'heading' && b.level !== 3 && FAQ_HEADING.test((b.text || '').trim()));
+  if (start === -1) return { body: blocks, faqTitle: null, faqs: [] };
+  let end = blocks.findIndex((b, i) => i > start && b.type === 'heading' && b.level !== 3);
+  if (end === -1) end = blocks.length;
+  const faqs = [];
+  for (const b of blocks.slice(start + 1, end)) {
+    if (b.type === 'heading') faqs.push({ q: b.text, blocks: [] });
+    else if (faqs.length) faqs[faqs.length - 1].blocks.push(b);
+  }
+  if (!faqs.length) return { body: blocks, faqTitle: null, faqs: [] };
+  return {
+    body: [...blocks.slice(0, start), { type: 'faq-placeholder' }, ...blocks.slice(end)],
+    faqTitle: blocks[start].text,
+    faqs,
+  };
+}
+
+/** Plain text of a block (link and bold markup removed), for structured data. */
+export function blockPlainText(b) {
+  const raw = b.type === 'list' ? (b.items || []).join(' ') : b.text || '';
+  return raw.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+}

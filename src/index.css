@@ -1003,8 +1003,22 @@ input[type=range] {
   line-height: 1.65;
 }
 
+.faq-heading {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.faq-answer p {
+  margin: 0 0 0.8rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
 .faq-item.open .faq-answer {
-  max-height: 250px;
+  max-height: 800px;
   padding: 0 1.6rem 1.4rem;
 }
 
