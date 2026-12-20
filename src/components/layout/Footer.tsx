@@ -130,7 +130,39 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 flex items-start justify-between md:col-span-1 md:flex-col md:items-end">
+            <div className="col-span-2 flex items-start justify-between gap-6 md:col-span-1 md:flex-col">
+              <div>
+                <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
+                  Legal
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[14px] text-fg-muted">
+                  <li>
+                    <Link
+                      href="/terms"
+                      className="transition-colors hover:text-accent"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy"
+                      className="transition-colors hover:text-accent"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/cookies"
+                      className="transition-colors hover:text-accent"
+                    >
+                      Cookie Policy
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

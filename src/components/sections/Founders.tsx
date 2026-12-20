@@ -6,7 +6,7 @@ import Link from "next/link";
 import { FOUNDERS } from "@/content";
 import { Reveal } from "@/components/motion/Reveal";
 
-const MONOGRAMS = ["J", "SV"] as const;
+const MONOGRAMS = ["J", "S"] as const;
 
 export function Founders() {
   return (
@@ -78,8 +78,11 @@ export function Founders() {
                   <h3 className="mt-7 font-display text-3xl font-extrabold tracking-[-0.03em] text-fg uppercase md:text-4xl">
                     {founder.name}
                   </h3>
+                  <p className="mt-1.5 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase">
+                    {founder.locationHead}
+                  </p>
                   <p
-                    className={`mt-2 font-mono text-[12px] font-semibold tracking-[0.05em] uppercase ${isPrimary ? "text-accent" : "text-spark"
+                    className={`mt-1.5 font-mono text-[12px] font-semibold tracking-[0.05em] uppercase ${isPrimary ? "text-accent" : "text-spark"
                       }`}
                   >
                     {founder.role}

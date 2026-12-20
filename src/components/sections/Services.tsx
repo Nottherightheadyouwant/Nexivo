@@ -1,23 +1,46 @@
 "use client";
 
-import { ArrowUpRight, Globe, TrendingUp } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
-import { SERVICES } from "@/content";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Code2,
+  PenTool,
+  Search,
+  Share2,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+import { SERVICE_GROUPS } from "@/content";
 import { Reveal } from "@/components/motion/Reveal";
 
-type TabKey = "web" | "marketing";
+const ICON_MAP = {
+  code: Code2,
+  trending: TrendingUp,
+  target: Target,
+  search: Search,
+  share: Share2,
+  pen: PenTool,
+} as const;
+
+const GROUP_STYLES = {
+  development: {
+    labelClass: "text-accent",
+    iconWrap: "border-accent/40 bg-accent/12 text-accent",
+    cardHover: "hover:border-accent/70",
+  },
+  marketing: {
+    labelClass: "text-cobalt-text",
+    iconWrap: "border-accent-sky/50 bg-accent-sky/18 text-cobalt-text",
+    cardHover: "hover:border-accent-sky",
+  },
+  seo: {
+    labelClass: "text-spark",
+    iconWrap: "border-spark/40 bg-spark/12 text-spark",
+    cardHover: "hover:border-spark/70",
+  },
+} as const;
 
 export function Services() {
-  const [activeTab, setActiveTab] = useState<TabKey>("web");
-  const current = SERVICES[activeTab];
-
-  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      setActiveTab((prev) => (prev === "web" ? "marketing" : "web"));
-    }
-  };
-
   return (
     <section
       id="services"
@@ -30,7 +53,7 @@ export function Services() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
               03 / Services
@@ -45,99 +68,83 @@ export function Services() {
             </h2>
           </Reveal>
 
-          <div
-            role="tablist"
-            aria-label="Service categories"
-            className="inline-flex w-full rounded-full border border-line-strong bg-surface p-1.5 sm:w-auto"
+          <Link
+            href="/#contact"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
           >
-            {(
-              [
-                { key: "web", label: SERVICES.web.label, Icon: Globe },
-                {
-                  key: "marketing",
-                  label: SERVICES.marketing.label,
-                  Icon: TrendingUp,
-                },
-              ] as const
-            ).map(({ key, label, Icon }) => {
-              const selected = activeTab === key;
-              return (
-                <button
-                  key={key}
-                  id={`tab-${key}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={selected}
-                  aria-controls={`panel-${key}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(key)}
-                  onKeyDown={onKeyDown}
-                  className={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.06em] uppercase transition-all duration-300 sm:flex-none sm:text-[12px] ${selected
-                    ? "bg-accent text-bg shadow-[0_6px_22px_-8px_rgba(95,219,174,0.85)]"
-                    : "text-fg-muted hover:text-fg"
-                    }`}
-                >
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
+            Ask about a service
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div
-          id={`panel-${activeTab}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${activeTab}`}
-          key={activeTab}
-          className={`mt-10 grid gap-4 md:mt-12 md:gap-5 ${activeTab === "web"
-            ? "grid-cols-1 md:grid-cols-3"
-            : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-            }`}
-        >
-          {current.items.map((service, idx) => {
-            const isHeroCard = activeTab === "marketing" && idx === 0;
+        {/* 3-column grouped layout matching Nexivo's exact offerings */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:mt-14 lg:grid-cols-3 lg:gap-7">
+          {SERVICE_GROUPS.map((group, gIdx) => {
+            const theme = GROUP_STYLES[group.key];
+            const isDev = group.key === "development";
+
             return (
-              <article
-                key={service.id}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[22px] border p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1.5 md:p-7 ${isHeroCard
-                  ? "border-accent/60 bg-fg text-bg shadow-[8px_8px_0_#5FDBAE] lg:col-span-2"
-                  : "border-line-strong bg-surface text-fg hover:border-accent"
-                  }`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <span
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-[0.08em] uppercase tabular-nums ${isHeroCard
-                      ? "bg-bg text-accent"
-                      : "border border-line-strong bg-bg text-cobalt-text"
-                      }`}
-                  >
-                    {service.tag}
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${isHeroCard
-                      ? "border-bg/20 bg-bg text-fg"
-                      : "border-line-strong bg-bg text-fg-muted group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
-                      }`}
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-
-                <div className="mt-8 md:mt-12">
-                  <h3 className="font-display text-[22px] font-extrabold leading-[1.08] tracking-[-0.03em] uppercase md:text-[26px]">
-                    {service.title}
-                  </h3>
+              <Reveal key={group.key} delay={gIdx * 0.08} className="flex flex-col">
+                <div className="mb-4 border-b border-line pb-3">
                   <p
-                    className={`mt-3 max-w-[44ch] text-[15px] leading-[1.58] ${isHeroCard ? "text-bg/80" : "text-fg-muted"
-                      }`}
+                    className={`font-mono text-[12px] font-bold tracking-[0.12em] uppercase ${theme.labelClass}`}
                   >
-                    {service.summary}
+                    {group.label}
                   </p>
                 </div>
-              </article>
+
+                <div className="flex flex-1 flex-col gap-3.5">
+                  {group.items.map((service) => {
+                    const Icon = ICON_MAP[service.icon];
+                    return (
+                      <Link
+                        key={service.id}
+                        href="/#contact"
+                        className={`group flex flex-col justify-between rounded-[20px] border border-line-strong bg-surface p-5 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 md:p-6 ${
+                          theme.cardHover
+                        } ${isDev ? "h-full min-h-[240px]" : ""}`}
+                      >
+                        <div className="flex items-start gap-4">
+                          <span
+                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border transition-transform duration-300 group-hover:scale-105 ${theme.iconWrap}`}
+                            aria-hidden="true"
+                          >
+                            <Icon className="h-5 w-5" />
+                          </span>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="font-display text-[19px] font-extrabold leading-[1.12] tracking-[-0.025em] text-fg md:text-[21px]">
+                                {service.title}
+                              </h3>
+                              <ArrowUpRight
+                                className="mt-0.5 h-4 w-4 shrink-0 text-fg-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">
+                              {service.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        {service.highlights ? (
+                          <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-4">
+                            {service.highlights.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.06em] text-fg-muted uppercase"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </Reveal>
             );
           })}
         </div>

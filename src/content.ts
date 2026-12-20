@@ -72,70 +72,120 @@ export type ServiceItem = {
   tag: string;
 };
 
-export const SERVICES = {
-  web: {
-    label: "Web Development",
+export type ServiceGroupKey = "development" | "marketing" | "seo";
+
+export const SERVICE_GROUPS: {
+  key: ServiceGroupKey;
+  label: string;
+  items: {
+    id: string;
+    title: string;
+    subtitle: string;
+    icon: "code" | "trending" | "target" | "search" | "share" | "pen";
+    highlights?: string[];
+  }[];
+}[] = [
+  {
+    key: "development",
+    label: "Development",
     items: [
       {
-        id: "business-sites",
-        title: "Business Websites",
-        summary:
-          "Clear, mobile-first websites shaped around your brand and built to turn visitors into enquiries.",
-        tag: "01",
+        id: "website-development",
+        title: "Website Development",
+        subtitle: "Fast React & Vite builds",
+        icon: "code",
+        highlights: ["Business sites", "E-commerce stores", "Redesigns"],
       },
-      {
-        id: "ecommerce-stores",
-        title: "E-commerce Stores",
-        summary:
-          "Online catalogues and storefronts with clean product flows, ready for orders and inventory tracking.",
-        tag: "02",
-      },
-      {
-        id: "redesigns",
-        title: "Website Redesigns",
-        summary:
-          "Replace slow, dated pages with a sharp, fast build that earns trust on the first scroll.",
-        tag: "03",
-      },
-    ] satisfies ServiceItem[],
+    ],
   },
-  marketing: {
-    label: "Digital Marketing",
+  {
+    key: "marketing",
+    label: "Marketing & Ads",
     items: [
       {
-        id: "conversion-strategy",
-        title: "Marketing & Conversion Strategy",
-        summary:
-          "Messaging, funnels, and landing-page structure built around actions your business actually needs.",
-        tag: "01",
+        id: "digital-marketing",
+        title: "Digital Marketing",
+        subtitle: "Funnel strategy & revenue CRO",
+        icon: "trending",
       },
       {
-        id: "paid-ads",
+        id: "google-meta-ads",
         title: "Google & Meta Ads",
-        summary:
-          "Targeted campaigns across Search, Instagram, and Facebook focused on qualified enquiries.",
-        tag: "02",
+        subtitle: "High-ROAS paid lead campaigns",
+        icon: "target",
       },
+    ],
+  },
+  {
+    key: "seo",
+    label: "SEO & Branding",
+    items: [
       {
         id: "seo-maps",
-        title: "SEO & Google Maps Ranking",
-        summary:
-          "Search fundamentals and local Google Maps visibility so nearby buyers find you first.",
-        tag: "03",
+        title: "SEO & Maps Ranking",
+        subtitle: "Local & national search visibility",
+        icon: "search",
       },
       {
-        id: "social-media",
-        title: "Social Media Management",
-        summary:
-          "Consistent, on-brand social presence managed alongside your website and campaigns.",
-        tag: "04",
+        id: "social-media-marketing",
+        title: "Social Media Marketing",
+        subtitle: "Instagram reels & grid management",
+        icon: "share",
       },
       {
         id: "content-creation",
         title: "Content Creation",
-        summary:
-          "Sharp copy and visual content crafted for websites, reels, posts, and ad creatives.",
+        subtitle: "High-converting copywriting & banners",
+        icon: "pen",
+      },
+    ],
+  },
+];
+
+export const SERVICES = {
+  web: {
+    label: "Development",
+    items: [
+      {
+        id: "website-development",
+        title: "Website Development",
+        summary: "Fast React & Vite builds — business sites, e-commerce stores, and redesigns.",
+        tag: "01",
+      },
+    ] satisfies ServiceItem[],
+  },
+  marketing: {
+    label: "Marketing & Growth",
+    items: [
+      {
+        id: "digital-marketing",
+        title: "Digital Marketing",
+        summary: "Funnel strategy & revenue CRO.",
+        tag: "02",
+      },
+      {
+        id: "google-meta-ads",
+        title: "Google & Meta Ads",
+        summary: "High-ROAS paid lead campaigns.",
+        tag: "03",
+      },
+      {
+        id: "seo-maps",
+        title: "SEO & Maps Ranking",
+        summary: "Local & national search visibility.",
+        tag: "04",
+      },
+      {
+        id: "social-media-marketing",
+        title: "Social Media Marketing",
+        summary: "Instagram reels & grid management.",
         tag: "05",
+      },
+      {
+        id: "content-creation",
+        title: "Content Creation",
+        summary: "High-converting copywriting & banners.",
+        tag: "06",
       },
     ] satisfies ServiceItem[],
   },
@@ -305,14 +355,15 @@ export const ESTIMATOR = {
 export const FOUNDERS = [
   {
     name: "Jay",
-    // TODO: Jay to add full surname if desired
+    locationHead: "India Head",
     role: "Founder · Creative Director & Lead Developer",
     note: "Leads design direction, frontend architecture, and build quality — directly with you, 1:1.",
     // TODO: Jay to add optional portrait at /public/images/founders/jay.webp
     image: "" as string,
   },
   {
-    name: "Saurav Vaghela",
+    name: "Saurav",
+    locationHead: "London Head",
     role: "Co-Founder · Digital Growth & SEO Lead",
     note: "Leads search visibility, Google Maps ranking, paid ads, and conversion strategy — directly with you, 1:1.",
     // TODO: Jay to add optional portrait at /public/images/founders/saurav.webp

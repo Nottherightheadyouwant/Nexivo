@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { HERO, PROOF_STRIP, SITE } from "@/content";
+import { HERO, SITE } from "@/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
@@ -46,9 +46,116 @@ function RotatingStamp() {
   );
 }
 
-function ShowcaseDeck() {
-  const deckRef = useRef<HTMLDivElement>(null);
+type DeckCardItem = {
+  id: string;
+  index: string;
+  tag: string;
+  titleTop: string;
+  titleBottom: string;
+  subtitle: string;
+  meta: string;
+  surfaceClass: string;
+  badgeClass: string;
+  titleAccentClass: string;
+  metaClass: string;
+  dividerClass: string;
+  ctaClass: string;
+  dotClass: string;
+  glowClass?: string;
+};
 
+const DECK_CARDS: DeckCardItem[] = [
+  {
+    id: "reel-crafterr",
+    index: "01",
+    tag: "Featured work",
+    titleTop: "Reel",
+    titleBottom: "Crafterr",
+    subtitle: "Videography platform — 1:1 custom build",
+    meta: "10–21 days build",
+    surfaceClass:
+      "border-accent/60 bg-surface text-fg shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)]",
+    badgeClass: "bg-accent text-bg",
+    titleAccentClass: "text-cobalt-text",
+    metaClass: "text-fg-muted",
+    dividerClass: "border-line",
+    ctaClass: "bg-fg text-bg",
+    dotClass: "bg-accent",
+    glowClass: "bg-accent/25",
+  },
+  {
+    id: "shri-radhey",
+    index: "02",
+    tag: "Online store",
+    titleTop: "Shri Radhey",
+    titleBottom: "Book Depot",
+    subtitle: "Online bookstore with stock ledger",
+    meta: "Store + inventory",
+    surfaceClass:
+      "border-fg/25 bg-accent-sky text-fg shadow-[0_28px_70px_-20px_rgba(20,28,74,0.85)]",
+    badgeClass: "bg-fg text-bg",
+    titleAccentClass: "text-accent",
+    metaClass: "text-fg/85",
+    dividerClass: "border-fg/20",
+    ctaClass: "bg-bg text-fg",
+    dotClass: "bg-spark",
+  },
+  {
+    id: "nails-by-shalvi",
+    index: "03",
+    tag: "Booking site",
+    titleTop: "Nails By",
+    titleBottom: "Shalvi",
+    subtitle: "Mobile-first studio booking experience",
+    meta: "Live booking flow",
+    surfaceClass:
+      "border-bg/15 bg-fg text-bg shadow-[0_28px_70px_-20px_rgba(0,0,0,0.75)]",
+    badgeClass: "bg-spark text-bg",
+    titleAccentClass: "text-accent-sky",
+    metaClass: "text-bg/70",
+    dividerClass: "border-bg/15",
+    ctaClass: "bg-bg text-fg",
+    dotClass: "bg-spark",
+  },
+];
+
+// Slot transforms (0 = front, 1 = back right, 2 = back left)
+const SLOT_STYLES: Record<
+  number,
+  { transform: string; zIndex: number; opacity: number }
+> = {
+  0: {
+    transform: "translate(-50%, -32%) scale(1) rotate(0deg)",
+    zIndex: 30,
+    opacity: 1,
+  },
+  1: {
+    transform: "translate(-30%, -68%) scale(0.82) rotate(7deg)",
+    zIndex: 20,
+    opacity: 0.92,
+  },
+  2: {
+    transform: "translate(-70%, -72%) scale(0.8) rotate(-7deg)",
+    zIndex: 10,
+    opacity: 0.86,
+  },
+};
+
+function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
+  const deckRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  // Smooth cyclic rotation every 2.8s (pauses on hover, off-screen, or reduced motion)
+  useEffect(() => {
+    if (hovered || pausedByScroll || prefersReducedMotion()) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % DECK_CARDS.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [hovered, pausedByScroll]);
+
+  // Subtle pointer 3D tilt on desktop
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck || prefersReducedMotion()) return;
@@ -62,8 +169,8 @@ function ShowcaseDeck() {
       const rect = deck.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      rotY(nx * 14);
-      rotX(-ny * 10);
+      rotY(nx * 12);
+      rotX(-ny * 9);
     };
     const onLeave = () => {
       rotX(0);
@@ -81,112 +188,137 @@ function ShowcaseDeck() {
   return (
     <div
       style={{ perspective: "1100px" }}
-      className="relative mx-auto w-full max-w-[410px] lg:max-w-none"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative mx-auto w-full max-w-[420px] lg:max-w-none"
     >
       <div
         ref={deckRef}
-        className="hero-deck relative h-[285px] w-full will-change-transform sm:h-[320px] lg:h-[365px]"
+        className="hero-deck relative h-[305px] w-full will-change-transform sm:h-[335px] lg:h-[365px]"
         style={{ transformStyle: "preserve-3d" }}
       >
-        <div
-          data-deck-card="left"
-          className="absolute left-0 top-0 w-[64%] -rotate-[7deg] overflow-hidden rounded-[18px] border border-fg/15 bg-fg p-4 text-bg shadow-2xl will-change-transform sm:p-5"
-        >
-          <div className="flex items-center justify-between font-mono text-[10px] font-semibold tracking-[0.08em] text-bg/65 uppercase">
-            <span>03 / Booking</span>
-            <span className="rounded-full bg-bg/10 px-2 py-0.5">Live site</span>
-          </div>
-          <p className="mt-3 font-display text-[15px] font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-[17px]">
-            Nails By Shalvi
-          </p>
-          <p className="mt-1 text-[11px] text-bg/70">Studio booking site</p>
-          <div className="mt-3 flex items-center gap-2">
-            <span className="rounded-full bg-bg px-2.5 py-1 font-mono text-[9px] font-semibold text-fg uppercase">
-              Book slot ↗
-            </span>
-          </div>
-        </div>
+        {DECK_CARDS.map((card, idx) => {
+          const slot = (idx - activeIdx + DECK_CARDS.length) % DECK_CARDS.length;
+          const style = SLOT_STYLES[slot];
+          const isFront = slot === 0;
 
-        <div
-          data-deck-card="right"
-          className="absolute right-0 top-6 w-[64%] rotate-[7deg] overflow-hidden rounded-[18px] border border-fg/20 bg-accent-sky p-4 text-fg shadow-2xl will-change-transform sm:p-5"
-        >
-          <div className="flex items-center justify-between font-mono text-[10px] font-semibold tracking-[0.08em] text-fg/85 uppercase">
-            <span>02 / Store</span>
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-          </div>
-          <p className="mt-3 font-display text-[15px] font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-[17px]">
-            Shri Radhey
-            <br />
-            Book Depot
-          </p>
-          <p className="mt-1 text-[11px] text-fg/80">Online store + ledger</p>
-          <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden="true">
-            <div className="h-5 rounded-[5px] bg-fg/20" />
-            <div className="h-5 rounded-[5px] bg-accent/80" />
-            <div className="h-5 rounded-[5px] bg-spark/90" />
-          </div>
-        </div>
-
-        <div
-          data-deck-card="front"
-          className="absolute bottom-3 left-1/2 z-10 w-[78%] -translate-x-1/2 overflow-hidden rounded-[22px] border border-accent/60 bg-surface p-4 text-fg shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)] will-change-transform sm:p-5"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-accent/25 blur-2xl"
-          />
-          <div className="relative flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.08em] text-bg uppercase">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Featured work
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.08em] text-fg-muted uppercase tabular-nums">
-              01 / 03
-            </span>
-          </div>
-
-          <p className="relative mt-4 font-display text-[22px] font-extrabold leading-[1.0] tracking-[-0.035em] sm:text-[26px]">
-            Reel
-            <br />
-            <span className="text-cobalt-text">Crafterr</span>
-          </p>
-          <p className="relative mt-1.5 text-[12px] text-fg-muted">
-            Videography platform — 1:1 custom build
-          </p>
-
-          <div className="relative mt-4 flex items-center justify-between border-t border-line pt-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] text-fg-muted uppercase">
-              <span className="dot-pulse h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              10–21 days build
-            </div>
-            <Link
-              href="/#journey"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fg text-bg transition-transform hover:scale-110"
-              aria-label="Explore our process"
+          return (
+            <div
+              key={card.id}
+              onClick={() => {
+                if (!isFront) setActiveIdx(idx);
+              }}
+              role={isFront ? undefined : "button"}
+              tabIndex={isFront ? undefined : 0}
+              aria-label={isFront ? undefined : `Show ${card.titleTop} ${card.titleBottom}`}
+              onKeyDown={(e) => {
+                if (!isFront && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  setActiveIdx(idx);
+                }
+              }}
+              style={{
+                transform: style.transform,
+                zIndex: style.zIndex,
+                opacity: style.opacity,
+              }}
+              className={`absolute left-1/2 top-1/2 w-[82%] max-w-[360px] overflow-hidden rounded-[22px] border p-5 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:p-6 ${
+                card.surfaceClass
+              } ${isFront ? "cursor-default" : "cursor-pointer hover:opacity-100"}`}
             >
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+              {card.glowClass ? (
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-2xl ${card.glowClass}`}
+                />
+              ) : null}
 
-        <div
-          data-deck-card="badge"
-          className="absolute -bottom-1 right-2 z-20 -rotate-3 rounded-full border-2 border-bg bg-spark px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.06em] text-bg uppercase shadow-xl sm:right-4"
-        >
-          From ₹7,000
-        </div>
+              <div className="relative flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.08em] uppercase ${card.badgeClass}`}
+                >
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  {card.tag}
+                </span>
+                <span
+                  className={`font-mono text-[10px] tracking-[0.08em] uppercase tabular-nums ${card.metaClass}`}
+                >
+                  {card.index} / 0{DECK_CARDS.length}
+                </span>
+              </div>
+
+              <p className="relative mt-4 font-display text-[22px] font-extrabold leading-[1.0] tracking-[-0.035em] sm:text-[26px]">
+                {card.titleTop}
+                <br />
+                <span className={card.titleAccentClass}>{card.titleBottom}</span>
+              </p>
+              <p className={`relative mt-1.5 text-[12px] ${card.metaClass}`}>
+                {card.subtitle}
+              </p>
+
+              <div
+                className={`relative mt-4 flex items-center justify-between border-t pt-3 ${card.dividerClass}`}
+              >
+                <div
+                  className={`flex items-center gap-2 font-mono text-[10px] uppercase ${card.metaClass}`}
+                >
+                  <span
+                    className={`dot-pulse h-2 w-2 rounded-full ${card.dotClass}`}
+                    aria-hidden="true"
+                  />
+                  {card.meta}
+                </div>
+                <Link
+                  href="/#work"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110 ${card.ctaClass}`}
+                  aria-label={`View ${card.titleTop} ${card.titleBottom}`}
+                >
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Subtle cyclic sequence indicator */}
+      <div
+        className="mt-1 flex items-center justify-center gap-2"
+        role="tablist"
+        aria-label="Featured work cards"
+      >
+        {DECK_CARDS.map((card, idx) => {
+          const active = idx === activeIdx;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={`Show ${card.titleTop} ${card.titleBottom}`}
+              onClick={() => setActiveIdx(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                active ? "w-7 bg-accent" : "w-2 bg-line-strong hover:bg-fg-muted"
+              }`}
+            />
+          );
+        })}
       </div>
     </div>
   );
 }
 
 const RIBBON_ITEMS = [
-  ...PROOF_STRIP.map((p) => p.name),
-  "From ₹7,000",
-  "10–21 Days",
+  "Website Development",
+  "Digital Marketing",
+  "Google & Meta Ads",
+  "SEO & Maps Ranking",
+  "Social Media Marketing",
+  "Content Creation",
   "1:1 Founders",
-  "Ahmedabad · India",
+  "India",
+  "London",
 ];
 
 export function Hero() {
@@ -260,32 +392,8 @@ export function Hero() {
         },
       });
 
-      gsap.to('[data-deck-card="left"]', {
-        x: -34,
-        y: -18,
-        rotation: -15,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.45,
-        },
-      });
-      gsap.to('[data-deck-card="right"]', {
-        x: 34,
+      gsap.to(".hero-deck", {
         y: -26,
-        rotation: 14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.45,
-        },
-      });
-      gsap.to('[data-deck-card="front"]', {
-        y: -22,
         ease: "none",
         scrollTrigger: {
           trigger: el,
@@ -402,7 +510,7 @@ export function Hero() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <ShowcaseDeck />
+            <ShowcaseDeck pausedByScroll={ribbonPaused} />
           </div>
         </div>
       </div>
