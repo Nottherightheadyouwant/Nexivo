@@ -33,6 +33,13 @@ npm run lint     # check the code
 3. The save is committed to GitHub under your name, and Vercel republishes the site in about a
    minute. The post gets its own page, meta tags and a sitemap entry.
 
+Formatting inside text blocks: `[link text](/services/seo)` makes an internal link,
+`[source](https://...)` an external link (opens in a new tab), and `**text**` bold.
+Every cover image needs alt text (the editor has a field for it).
+
+Branded cover images: `python3 scripts/make_blog_cover.py --slug my-post --title "Post title" --category "SEO"`
+writes `public/blog/my-post.webp` (1200×630, also used as the share image). Set the post's cover to `/blog/my-post.webp`.
+
 If both founders edit at the same time, the second save is stopped with a message to reload,
 so nobody overwrites the other's work.
 

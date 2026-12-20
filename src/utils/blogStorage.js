@@ -150,6 +150,8 @@ export function getReadTime(blocksOrText) {
   } else if (typeof blocksOrText === 'string') {
     text = blocksOrText;
   }
+  // Drop link addresses and bold markers so they don't count as words.
+  text = text.replace(/\]\([^)\s]*\)/g, ' ').replace(/[[\]*]/g, '');
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(words / 200));
   return `${minutes} min read`;

@@ -6,6 +6,7 @@ import {
 import { getPostBySlug, getPublishedPosts, formatDate, getReadTime } from '../utils/blogStorage';
 import { openWhatsApp, absoluteUrl } from '../config/site';
 import NotFound from './NotFound';
+import RichText from '../components/RichText';
 
 export default function BlogDetail() {
   const { slug } = useParams();
@@ -98,7 +99,7 @@ export default function BlogDetail() {
       {post.featuredImage && (
         <section style={{ paddingTop: '0', paddingBottom: '3rem' }}>
           <div style={{ maxWidth: '900px', margin: '0 auto', borderRadius: '20px', overflow: 'hidden', border: '1px solid var(--line)' }}>
-            <img src={post.featuredImage} alt={post.title} width="1200" height="480" fetchPriority="high" style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', display: 'block' }} />
+            <img src={post.featuredImage} alt={post.featuredImageAlt || post.title} width="1200" height="630" fetchPriority="high" style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', display: 'block' }} />
           </div>
         </section>
       )}
@@ -108,16 +109,17 @@ export default function BlogDetail() {
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
           {post.blocks && post.blocks.map((block, idx) => {
             if (block.type === 'heading') {
+              const HeadingTag = block.level === 3 ? 'h3' : 'h2';
               return (
-                <h2 key={idx} style={{ fontSize: block.level === 3 ? '1.35rem' : '1.75rem', fontWeight: '800', marginTop: '2.5rem', marginBottom: '1.2rem', color: 'var(--offwhite)', lineHeight: '1.28' }}>
+                <HeadingTag key={idx} style={{ fontSize: block.level === 3 ? '1.35rem' : '1.75rem', fontWeight: '800', marginTop: '2.5rem', marginBottom: '1.2rem', color: 'var(--offwhite)', lineHeight: '1.28' }}>
                   {block.text}
-                </h2>
+                </HeadingTag>
               );
             }
             if (block.type === 'quote') {
               return (
                 <blockquote key={idx} style={{ margin: '2rem 0', padding: '1.5rem 2rem', borderRadius: '16px', background: 'rgba(29, 158, 117, 0.08)', borderLeft: '4px solid var(--teal-light)', color: 'var(--offwhite)', fontSize: '1.05rem', fontStyle: 'italic', lineHeight: '1.6' }}>
-                  "{block.text}"
+                  "<RichText text={block.text} />"
                 </blockquote>
               );
             }
@@ -125,7 +127,7 @@ export default function BlogDetail() {
               return (
                 <ul key={idx} style={{ margin: '1.2rem 0 1.8rem 1.5rem', color: 'rgba(244,242,235,0.8)', fontSize: '1.02rem', lineHeight: '1.8' }}>
                   {block.items && block.items.map((item, i) => (
-                    <li key={i} style={{ marginBottom: '0.5rem' }}>{item}</li>
+                    <li key={i} style={{ marginBottom: '0.5rem' }}><RichText text={item} /></li>
                   ))}
                 </ul>
               );
@@ -133,7 +135,7 @@ export default function BlogDetail() {
             if (block.type === 'image') {
               return (
                 <div key={idx} style={{ margin: '2rem 0', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--line)' }}>
-                  <img src={block.src} alt={block.alt || ''} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                  <img src={block.src} alt={block.alt || ''} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', display: 'block' }} />
                   {block.alt && <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'rgba(244,242,235,0.5)', padding: '0.5rem' }}>{block.alt}</p>}
                 </div>
               );
@@ -148,7 +150,7 @@ export default function BlogDetail() {
             // Default text paragraph
             return (
               <p key={idx} style={{ fontSize: '1.05rem', color: 'rgba(244,242,235,0.8)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                {block.text}
+                <RichText text={block.text} />
               </p>
             );
           })}

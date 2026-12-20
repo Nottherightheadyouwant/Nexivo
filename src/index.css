@@ -3078,3 +3078,15 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Links inside blog articles */
+.rich-link {
+  color: var(--teal-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.rich-link:hover {
+  color: #ffffff;
+}

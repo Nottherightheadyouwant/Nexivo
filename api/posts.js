@@ -44,7 +44,7 @@ function validate(posts) {
     if (slugs.has(p.slug)) return `Two posts use /blog/${p.slug}.`;
     slugs.add(p.slug);
     if (!['published', 'draft'].includes(p.status)) return `Invalid status for "${p.title}".`;
-    for (const f of ['excerpt', 'metaTitle', 'metaDescription', 'focusKeyword', 'category', 'author', 'authorRole']) {
+    for (const f of ['excerpt', 'metaTitle', 'metaDescription', 'focusKeyword', 'category', 'author', 'authorRole', 'featuredImageAlt']) {
       if (p[f] !== undefined && !isStr(p[f], 2000)) return `Field ${f} is too long in "${p.title}".`;
     }
     if (!isUrl(p.featuredImage) || !isUrl(p.authorAvatar)) return `Images must be https:// links or site paths in "${p.title}".`;
@@ -53,6 +53,7 @@ function validate(posts) {
       if (!b || !BLOCK_TYPES.has(b.type)) return `Unknown content block in "${p.title}".`;
       if (b.text !== undefined && !isStr(b.text, 20000)) return `A block is too long in "${p.title}".`;
       if (b.items !== undefined && (!Array.isArray(b.items) || b.items.some((i) => !isStr(i, 2000)))) return `Invalid list in "${p.title}".`;
+      if (b.alt !== undefined && !isStr(b.alt, 300)) return `Image alt text is too long in "${p.title}".`;
       if (b.type === 'image' && !isUrl(b.src)) return `Images must be https:// links or site paths in "${p.title}".`;
     }
   }
@@ -119,7 +120,7 @@ export default async function handler(req, res) {
 
     res.setHeader('Allow', 'GET, PUT');
     return sendJson(res, 405, { error: 'Method not allowed' });
-  } catch (err) {
+  } catch {
     return sendJson(res, 502, { error: 'Could not reach GitHub. Please try again.' });
   }
 }

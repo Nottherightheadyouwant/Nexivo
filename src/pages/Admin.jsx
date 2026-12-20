@@ -54,6 +54,7 @@ export default function Admin() {
   const [author, setAuthor] = useState('Saurav Vaghela');
   const [authorRole, setAuthorRole] = useState(AUTHORS['Saurav Vaghela'].role);
   const [featuredImage, setFeaturedImage] = useState('');
+  const [featuredImageAlt, setFeaturedImageAlt] = useState('');
   const [status, setStatus] = useState('published');
   const [featured, setFeatured] = useState(false);
   const [metaTitle, setMetaTitle] = useState('');
@@ -104,6 +105,7 @@ export default function Admin() {
     setAuthor('Saurav Vaghela');
     setAuthorRole(AUTHORS['Saurav Vaghela'].role);
     setFeaturedImage(PRESET_IMAGES[0]);
+    setFeaturedImageAlt('');
     setStatus('draft');
     setFeatured(false);
     setMetaTitle('');
@@ -122,6 +124,7 @@ export default function Admin() {
     setAuthor(post.author || 'Saurav Vaghela');
     setAuthorRole(post.authorRole || (AUTHORS[post.author] || AUTHORS['Saurav Vaghela']).role);
     setFeaturedImage(post.featuredImage || PRESET_IMAGES[0]);
+    setFeaturedImageAlt(post.featuredImageAlt || '');
     setStatus(post.status || 'published');
     setFeatured(Boolean(post.featured));
     setMetaTitle(post.metaTitle || '');
@@ -206,6 +209,7 @@ export default function Admin() {
       authorRole,
       authorAvatar: authorInfo.avatar,
       featuredImage: featuredImage || PRESET_IMAGES[0],
+      featuredImageAlt: featuredImageAlt.trim() || title,
       status,
       featured,
       metaTitle: metaTitle || title,
@@ -519,6 +523,9 @@ export default function Admin() {
                     <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--offwhite)' }}>Content Blocks</h3>
                     <span style={{ fontSize: '0.8rem', color: 'rgba(244,242,235,0.5)' }}>{blocks.length} block(s)</span>
                   </div>
+                  <p style={{ fontSize: '0.8rem', color: 'rgba(244,242,235,0.6)', margin: '-0.8rem 0 1.2rem', lineHeight: 1.6 }}>
+                    Links: <code>[our SEO packages](/services/seo)</code> for a page on this site, or <code>[source name](https://...)</code> for another website (opens in a new tab). Bold: <code>**important words**</code>.
+                  </p>
 
                   {/* BLOCKS LIST */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -738,6 +745,15 @@ export default function Admin() {
                     value={featuredImage}
                     onChange={(e) => setFeaturedImage(e.target.value)}
                     style={{ width: '100%', padding: '0.6rem 0.9rem', borderRadius: '8px', background: 'rgba(244,242,235,0.05)', border: '1px solid var(--line)', color: 'var(--offwhite)', fontSize: '0.82rem', marginBottom: '0.8rem' }}
+                  />
+                  <label htmlFor="featuredImageAltInput" style={{ display: 'block', fontSize: '0.78rem', color: 'rgba(244,242,235,0.7)', fontWeight: '600', margin: '0.6rem 0 0.3rem' }}>Image alt text (describe the image for Google and screen readers)</label>
+                  <input
+                    id="featuredImageAltInput"
+                    type="text"
+                    placeholder="e.g. Laptop showing a website speed report"
+                    value={featuredImageAlt}
+                    onChange={(e) => setFeaturedImageAlt(e.target.value)}
+                    style={{ width: '100%', padding: '0.6rem 0.9rem', borderRadius: '8px', background: 'rgba(244,242,235,0.05)', border: '1px solid var(--line)', color: 'var(--offwhite)', fontSize: '0.84rem', marginBottom: '0.8rem' }}
                   />
 
                   {featuredImage && (

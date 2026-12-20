@@ -110,7 +110,7 @@ export default function Blog() {
             <div style={{ height: '100%', minHeight: '280px', overflow: 'hidden' }}>
               <img
                 src={featuredPost.featuredImage}
-                alt={featuredPost.title}
+                alt={featuredPost.featuredImageAlt || featuredPost.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
@@ -162,7 +162,7 @@ export default function Blog() {
                 <div style={{ height: '180px', overflow: 'hidden', position: 'relative' }}>
                   <img
                     src={post.featuredImage}
-                    alt={post.title}
+                    alt={post.featuredImageAlt || post.title}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s' }}
                   />
                   <span style={{ position: 'absolute', top: '1rem', left: '1rem', fontSize: '0.72rem', fontWeight: '700', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(26,26,24,0.85)', backdropFilter: 'blur(8px)', color: 'var(--teal-light)', border: '1px solid var(--line-strong)' }}>
