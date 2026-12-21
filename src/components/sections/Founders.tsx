@@ -52,9 +52,9 @@ export function Founders() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div
-                      className={`relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-2 font-display text-4xl font-extrabold tracking-[-0.06em] md:h-28 md:w-28 md:text-5xl ${isPrimary
-                        ? "border-bg bg-accent text-bg shadow-[6px_6px_0_#3D5AFF]"
-                        : "border-bg bg-spark text-bg shadow-[6px_6px_0_#F5F2EB]"
+                      className={`relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[18px] border-2 font-display text-3xl font-extrabold tracking-[-0.06em] sm:h-24 sm:w-24 sm:rounded-[20px] sm:text-4xl md:h-28 md:w-28 md:text-5xl ${isPrimary
+                        ? "border-bg bg-accent text-bg shadow-[4px_4px_0_#3D5AFF] sm:shadow-[6px_6px_0_#3D5AFF]"
+                        : "border-bg bg-spark text-bg shadow-[4px_4px_0_#F5F2EB] sm:shadow-[6px_6px_0_#F5F2EB]"
                         }`}
                     >
                       {founder.image ? (

@@ -119,26 +119,11 @@ const DECK_CARDS: DeckCardItem[] = [
   },
 ];
 
-// Slot transforms (0 = front, 1 = back right, 2 = back left)
-const SLOT_STYLES: Record<
-  number,
-  { transform: string; zIndex: number; opacity: number }
-> = {
-  0: {
-    transform: "translate(-50%, -32%) scale(1) rotate(0deg)",
-    zIndex: 30,
-    opacity: 1,
-  },
-  1: {
-    transform: "translate(-30%, -68%) scale(0.82) rotate(7deg)",
-    zIndex: 20,
-    opacity: 0.92,
-  },
-  2: {
-    transform: "translate(-70%, -72%) scale(0.8) rotate(-7deg)",
-    zIndex: 10,
-    opacity: 0.86,
-  },
+// Slot layer metadata (transforms handled responsively via .deck-card-pos-* in globals.css)
+const SLOT_STYLES: Record<number, { zIndex: number; opacity: number }> = {
+  0: { zIndex: 30, opacity: 1 },
+  1: { zIndex: 20, opacity: 0.92 },
+  2: { zIndex: 10, opacity: 0.86 },
 };
 
 function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
@@ -218,18 +203,17 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
                 }
               }}
               style={{
-                transform: style.transform,
                 zIndex: style.zIndex,
                 opacity: style.opacity,
               }}
-              className={`absolute left-1/2 top-1/2 w-[82%] max-w-[360px] overflow-hidden rounded-[22px] border p-5 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:p-6 ${
+              className={`deck-card-pos-${slot} absolute left-1/2 top-1/2 w-[88%] max-w-[360px] overflow-hidden rounded-[22px] border p-4 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:w-[82%] sm:p-6 ${
                 card.surfaceClass
               } ${isFront ? "cursor-default" : "cursor-pointer hover:opacity-100"}`}
             >
               {card.glowClass ? (
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-2xl ${card.glowClass}`}
+                  className={`pointer-events-none absolute -right-12 -top-12 hidden h-36 w-36 rounded-full blur-2xl sm:block ${card.glowClass}`}
                 />
               ) : null}
 
@@ -437,7 +421,7 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="font-display text-[clamp(1.95rem,7.6vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-fg uppercase lg:text-[clamp(2.55rem,4.15vw,4rem)]">
+            <h1 className="font-display text-[clamp(1.62rem,7.2vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-fg uppercase lg:text-[clamp(2.55rem,4.15vw,4rem)]">
               <span className="hero-drift-left block will-change-transform">
                 <span className="block overflow-hidden pb-[0.04em]">
                   <span className="hero-headline-inner block whitespace-nowrap">

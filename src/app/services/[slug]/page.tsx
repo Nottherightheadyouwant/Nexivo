@@ -135,7 +135,7 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-24 rounded-[24px] border-2 border-bg bg-fg p-6 text-bg shadow-[10px_10px_0_#3D5AFF] md:p-8">
+            <div className="sticky top-24 rounded-[22px] border-2 border-bg bg-fg p-5 text-bg shadow-[5px_5px_0_#3D5AFF] sm:rounded-[24px] sm:p-6 sm:shadow-[10px_10px_0_#3D5AFF] md:p-8">
               <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-bg/65 uppercase">
                 Starting investment
               </p>

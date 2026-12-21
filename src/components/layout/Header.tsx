@@ -87,7 +87,7 @@ export function Header() {
               width={545}
               height={93}
               priority
-              className="h-[21px] w-auto select-none md:h-[23px]"
+              className="h-[18px] w-auto select-none sm:h-[21px] md:h-[23px]"
             />
           </Link>
           <LiveClock />
@@ -145,22 +145,31 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="mx-auto mt-2.5 max-w-[1280px] rounded-[24px] border border-line-strong bg-bg/98 p-6 backdrop-blur-xl lg:hidden"
+          className="mx-auto mt-2.5 max-h-[calc(100svh-5.5rem)] max-w-[1280px] overflow-y-auto overscroll-contain rounded-[24px] border border-line-strong bg-bg/98 p-5 backdrop-blur-xl sm:p-6 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link, idx) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-between rounded-[14px] px-3 py-3.5 font-display text-2xl font-bold tracking-[-0.03em] text-fg transition-colors hover:bg-surface hover:text-accent"
-              >
-                <span>{link.label}</span>
-                <span className="font-mono text-[12px] text-cobalt-text tabular-nums">
-                  0{idx + 1}
-                </span>
-              </Link>
-            ))}
+            {NAV_LINKS.map((link, idx) => {
+              const active =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between rounded-[14px] px-3 py-3 font-display text-xl font-bold tracking-[-0.03em] transition-colors sm:py-3.5 sm:text-2xl ${
+                    active
+                      ? "bg-surface text-accent"
+                      : "text-fg hover:bg-surface hover:text-accent"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <span className="font-mono text-[12px] text-cobalt-text tabular-nums">
+                    0{idx + 1}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-6 grid grid-cols-1 gap-2.5">

@@ -39,11 +39,11 @@ export function Testimonials() {
             return (
               <Reveal key={item.id} delay={idx * 0.08} className="h-full">
                 <figure
-                  className={`flex h-full flex-col justify-between rounded-[22px] border-2 border-bg p-6 md:p-7 ${idx === 1
-                    ? "bg-bg text-fg shadow-[8px_8px_0_#5FDBAE]"
+                  className={`flex h-full flex-col justify-between rounded-[22px] border-2 border-bg p-5 sm:p-6 md:p-7 ${idx === 1
+                    ? "bg-bg text-fg shadow-[5px_5px_0_#5FDBAE] sm:shadow-[8px_8px_0_#5FDBAE]"
                     : idx === 2
-                      ? "bg-fg text-bg shadow-[8px_8px_0_#FF6B4A]"
-                      : "bg-fg text-bg shadow-[8px_8px_0_#070709]"
+                      ? "bg-fg text-bg shadow-[5px_5px_0_#FF6B4A] sm:shadow-[8px_8px_0_#FF6B4A]"
+                      : "bg-fg text-bg shadow-[5px_5px_0_#070709] sm:shadow-[8px_8px_0_#070709]"
                     }`}
                 >
                   <div>

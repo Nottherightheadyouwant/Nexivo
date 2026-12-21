@@ -88,7 +88,7 @@ export function Estimator() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/4 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+        className="pointer-events-none absolute right-0 top-1/4 hidden h-72 w-72 rounded-full bg-accent/15 blur-3xl sm:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
@@ -278,7 +278,7 @@ export function Estimator() {
 
           {/* Right: Sticky perforated ticket summary */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="overflow-hidden rounded-[26px] border-2 border-bg bg-fg p-6 text-bg shadow-[10px_10px_0_#3D5AFF] md:p-8">
+            <div className="overflow-hidden rounded-[22px] border-2 border-bg bg-fg p-5 text-bg shadow-[5px_5px_0_#3D5AFF] sm:rounded-[26px] sm:p-6 sm:shadow-[10px_10px_0_#3D5AFF] md:p-8">
               <div className="flex items-center justify-between border-b-2 border-dashed border-bg/20 pb-4 font-mono text-[11px] font-bold tracking-[0.08em] uppercase">
                 <span>Live Estimate</span>
                 <span className="rounded-full bg-spark px-3 py-1 text-bg tabular-nums">

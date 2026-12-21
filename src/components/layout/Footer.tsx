@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-x-clip border-t border-line bg-[#050507] pb-10 pt-16 text-fg md:pt-20"
+      className="relative overflow-x-clip border-t border-line bg-[#050507] pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] pt-16 text-fg md:pb-10 md:pt-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12 md:pb-16">

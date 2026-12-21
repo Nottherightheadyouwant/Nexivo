@@ -25,7 +25,7 @@ export function MobileDock() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+      className={`fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
         shown
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-16 opacity-0"

@@ -132,7 +132,7 @@ export function Contact() {
                     <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
                       Email
                     </p>
-                    <p className="text-[15px] font-semibold text-fg">
+                    <p className="break-all text-[14px] font-semibold text-fg sm:text-[15px]">
                       {SITE.contact.email}
                     </p>
                   </div>

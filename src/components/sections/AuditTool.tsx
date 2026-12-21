@@ -160,14 +160,14 @@ export function AuditTool() {
               />
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 sm:flex-nowrap">
               <select
                 aria-label="Audit device strategy"
                 value={strategy}
                 onChange={(e) =>
                   setStrategy(e.target.value === "desktop" ? "desktop" : "mobile")
                 }
-                className="h-13 rounded-full border border-line-strong bg-surface px-4 font-mono text-[11px] font-bold tracking-[0.06em] text-fg uppercase focus:border-accent-sky focus:outline-none"
+                className="h-12 flex-1 rounded-full border border-line-strong bg-surface px-4 font-mono text-[11px] font-bold tracking-[0.06em] text-fg uppercase focus:border-accent-sky focus:outline-none sm:h-13 sm:flex-none"
               >
                 <option value="mobile">Mobile</option>
                 <option value="desktop">Desktop</option>
@@ -176,7 +176,7 @@ export function AuditTool() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-13 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:flex-none"
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:h-13 sm:flex-none"
               >
                 {loading ? (
                   <>

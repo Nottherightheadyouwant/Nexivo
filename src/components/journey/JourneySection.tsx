@@ -186,7 +186,7 @@ export function JourneySection() {
           {activeStep.index}
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-12 items-center gap-10 px-12 pb-12 pt-24">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-12 items-center gap-8 px-8 pb-8 pt-20 xl:gap-10 xl:px-12 xl:pb-12 xl:pt-24">
           {/* Left column: Glowing path + punchy interactive stops */}
           <div className="relative col-span-6 pl-10">
             <div
@@ -222,7 +222,7 @@ export function JourneySection() {
                       type="button"
                       onClick={() => handleSelectStep(idx)}
                       aria-current={isActive ? "step" : undefined}
-                      className={`w-full rounded-[16px] px-4 py-3 text-left transition-[opacity,transform,background-color,border-color] duration-300 ${isActive
+                      className={`w-full rounded-[16px] px-4 py-2.5 text-left transition-[opacity,transform,background-color,border-color] duration-300 xl:py-3 ${isActive
                         ? "translate-x-1 border border-accent/50 bg-surface/95 opacity-100 shadow-xl"
                         : "border border-transparent opacity-45 hover:opacity-85"
                         }`}
@@ -275,7 +275,7 @@ export function JourneySection() {
               </div>
 
               {/* Swapping kinetic art stages */}
-              <div className="relative z-10 h-[310px] w-full">
+              <div className="relative z-10 h-[270px] w-full xl:h-[310px]">
                 {steps.map((step, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -337,7 +337,7 @@ export function JourneySection() {
           </div>
         </div>
 
-        <div ref={mobileTimelineRef} className="relative pl-9">
+        <div ref={mobileTimelineRef} className="relative pl-8 sm:pl-9">
           <div
             aria-hidden="true"
             className="absolute bottom-3 left-[11px] top-3 w-[2px] rounded-full bg-line"

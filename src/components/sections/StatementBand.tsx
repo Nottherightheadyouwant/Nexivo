@@ -256,7 +256,7 @@ export function StatementBand() {
           <div
             role="tabpanel"
             key={active.id}
-            className="mt-6 flex flex-col justify-between gap-6 rounded-[22px] border-2 border-bg bg-bg p-6 text-fg shadow-[8px_8px_0_#3D5AFF] md:flex-row md:items-center md:p-8"
+            className="mt-6 flex flex-col justify-between gap-6 rounded-[20px] border-2 border-bg bg-bg p-5 text-fg shadow-[5px_5px_0_#3D5AFF] sm:rounded-[22px] sm:p-6 sm:shadow-[8px_8px_0_#3D5AFF] md:flex-row md:items-center md:p-8"
           >
             <div className="max-w-[60ch]">
               <div className="flex items-center gap-2.5 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">

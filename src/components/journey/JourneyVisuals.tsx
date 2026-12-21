@@ -58,7 +58,7 @@ function PlanStage() {
     <div className="relative flex h-full w-full items-center justify-center p-5 sm:p-7">
       <div
         data-live="float"
-        className="w-full max-w-[330px] -rotate-2 rounded-[20px] border-2 border-bg bg-fg p-5 text-bg shadow-[10px_10px_0_#5FDBAE]"
+        className="w-full max-w-[330px] -rotate-1 rounded-[18px] border-2 border-bg bg-fg p-4 text-bg shadow-[6px_6px_0_#5FDBAE] sm:-rotate-2 sm:rounded-[20px] sm:p-5 sm:shadow-[10px_10px_0_#5FDBAE]"
       >
         <div className="flex items-center justify-between border-b border-dashed border-bg/25 pb-3">
           <span className="font-mono text-[10px] font-bold tracking-[0.08em] uppercase">

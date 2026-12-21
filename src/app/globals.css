@@ -43,9 +43,28 @@ html {
   color: var(--color-fg);
   font-family: var(--font-sans);
   overflow-x: clip;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 78px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
+/* Remove mobile tap flash and 300ms feel on interactive controls */
+a,
+button,
+[role="button"],
+[role="tab"],
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
@@ -300,6 +319,39 @@ body {
 .j-stage[data-active="true"] [data-live="grow-4"] {
   animation: nexivo-grow-4 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   animation-play-state: running;
+}
+
+/* Responsive cyclic ShowcaseDeck slot offsets (safe on 320px phones → ultrawide) */
+.deck-card-pos-0 {
+  transform: translate(-50%, -28%) scale(1) rotate(0deg);
+  z-index: 30;
+  opacity: 1;
+}
+
+.deck-card-pos-1 {
+  transform: translate(-42%, -68%) scale(0.84) rotate(5deg);
+  z-index: 20;
+  opacity: 0.92;
+}
+
+.deck-card-pos-2 {
+  transform: translate(-58%, -72%) scale(0.8) rotate(-5deg);
+  z-index: 10;
+  opacity: 0.86;
+}
+
+@media (min-width: 640px) {
+  .deck-card-pos-0 {
+    transform: translate(-50%, -32%) scale(1) rotate(0deg);
+  }
+
+  .deck-card-pos-1 {
+    transform: translate(-30%, -68%) scale(0.82) rotate(7deg);
+  }
+
+  .deck-card-pos-2 {
+    transform: translate(-70%, -72%) scale(0.8) rotate(-7deg);
+  }
 }
 
 /* Desktop custom cursor */
