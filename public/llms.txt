@@ -1,0 +1,57 @@
+# Studio Nexivo
+
+> Web design, SEO, Google & Meta Ads, and digital marketing agency headquartered in Ahmedabad, Gujarat, India, with a digital growth hub in London. Clients work directly 1:1 with the founders.
+
+Tagline: Crafting digital presence that connects.
+Website: https://studionexivo.com
+Email: studio.nexivo@gmail.com
+WhatsApp: +91 97244 70737
+Instagram: https://instagram.com/studio.nexivo
+
+## Founders
+- **Jay** — India Head · Founder, Creative Director & Lead Developer
+- **Saurav** — London Head · Co-Founder, Digital Growth & SEO Lead
+
+## Pages
+- Home: https://studionexivo.com/
+- Services: https://studionexivo.com/services
+- Pricing & Estimator: https://studionexivo.com/pricing
+- Free Website Audit: https://studionexivo.com/audit
+- About: https://studionexivo.com/about
+- Blog: https://studionexivo.com/blog
+- Contact: https://studionexivo.com/contact
+- Book Consultation: https://studionexivo.com/book
+- Terms & Conditions: https://studionexivo.com/terms
+- Privacy Policy: https://studionexivo.com/privacy
+- Cookie Policy: https://studionexivo.com/cookies
+
+## Service Pages
+- Website Development (from ₹7,000): https://studionexivo.com/services/website-development
+- Digital Marketing (from ₹8,999/mo): https://studionexivo.com/services/digital-marketing
+- SEO & Maps Ranking (from ₹6,999/mo): https://studionexivo.com/services/seo
+- Social Media Marketing (from ₹7,499/mo): https://studionexivo.com/services/social-media
+- Content Creation (from ₹4,999): https://studionexivo.com/services/content-creation
+- Google & Meta Ads (from ₹9,999/mo): https://studionexivo.com/services/ads-management
+
+## Web Development Packages
+- **Starter Website — ₹7,000**: 4 static pages, mobile-responsive layout, WhatsApp click-to-chat button, Google Maps + contact info, 1 round of revisions.
+- **Standard Website — ₹12,000** *(Most Popular)*: Everything in Starter + 1–2 dynamic pages, services & pricing showcase, SEO-friendly structure, 2 rounds of revisions, 1 month free post-launch support.
+- **Website Redesign — from ₹8,000**: Modern mobile-first React rebuild with speed & SEO improvements.
+- **Complete / E-Commerce — Custom scope**: Full dynamic website, shopping cart + payment gateway, product catalogue setup, priority technical support, 3 months free maintenance.
+
+## Optional Add-Ons
+- CMS integration: +₹2,000
+- Speed optimisation pass (95+ Lighthouse): +₹1,500
+- Extended maintenance: +₹2,500/month
+- E-commerce product catalogue setup: +₹3,000
+
+## Selected Portfolio
+- **Reel Crafterr** (https://www.reelcrafterr.in) — Cinematic videography platform
+- **Shri Radhey Book Depot** — Online bookstore with stock ledger
+- **Nails By Shalvi** (https://nailsbyshalvi.netlify.app) — Mobile-first studio booking website
+
+## Blog Guides
+- https://studionexivo.com/blog/how-to-create-google-business-profile-without-office
+- https://studionexivo.com/blog/why-fast-react-websites-outperform-wordpress
+- https://studionexivo.com/blog/top-local-seo-tactics-google-maps-ranking
+- https://studionexivo.com/blog/how-google-meta-ads-drive-instant-high-roas-client-acquisition

@@ -80,6 +80,14 @@ export function Footer() {
                 ))}
                 <li>
                   <Link
+                    href="/audit"
+                    className="transition-colors hover:text-accent"
+                  >
+                    Free Audit
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/book"
                     className="inline-flex items-center gap-1 text-cobalt-text transition-colors hover:text-accent"
                   >

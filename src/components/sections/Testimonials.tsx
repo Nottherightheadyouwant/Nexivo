@@ -74,11 +74,7 @@ export function Testimonials() {
                       : "border-bg/15 text-bg/60"
                       }`}
                   >
-                    {item.author
-                      ? item.context
-                        ? `${item.author} — ${item.context}`
-                        : item.author
-                      : "Verified client"}
+                    {item.author ? `${item.author} — ${item.context}` : "Verified client"}
                   </figcaption>
                 </figure>
               </Reveal>

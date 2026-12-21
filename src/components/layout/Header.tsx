@@ -94,15 +94,24 @@ export function Header() {
         </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-[0.07em] text-fg-muted uppercase transition-colors hover:bg-surface-elevated hover:text-fg"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-[0.07em] uppercase transition-colors ${
+                  active
+                    ? "bg-surface-elevated text-accent"
+                    : "text-fg-muted hover:bg-surface-elevated hover:text-fg"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">

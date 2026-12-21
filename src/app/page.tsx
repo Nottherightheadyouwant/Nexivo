@@ -7,6 +7,7 @@ import { Estimator } from "@/components/sections/Estimator";
 import { AuditTool } from "@/components/sections/AuditTool";
 import { Founders } from "@/components/sections/Founders";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
@@ -21,6 +22,7 @@ export default function HomePage() {
       <AuditTool />
       <Founders />
       <Testimonials />
+      <Faq />
       <Contact />
     </>
   );
