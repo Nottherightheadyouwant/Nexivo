@@ -1,5 +1,19 @@
 # Studio Nexivo website
 
+**Next.js 15** site for [www.studionexivo.com](https://www.studionexivo.com), deployed on Vercel from this repo.
+
+- `npm install`, then `npm run dev` (local) or `npm run build` (production build)
+- Blog posts: `src/content/posts.json` (written by the blog automation and the founders' editor at `/admin`); covers in `public/blog/`
+- Business facts, prices, work and founders: `src/content.ts`; service pages: `src/data/services.json`
+- Analytics: Google Tag Manager `GTM-N64DNR9D` (GA4 `G-0CZB6VMWHG` fires inside it), loaded only on studionexivo.com after cookie consent
+- Search Console: verification meta tag in `src/content.ts` plus `public/google0b6d939ae2b8eb8f.html`
+- Enquiries: saved to the Google Sheet (Apps Script) and, if `NEXT_PUBLIC_WEB3FORMS_KEY` is set, emailed through Web3Forms
+- WhatsApp bot: `bot/` (deployed separately on Render, see `render.yaml`)
+
+---
+
+# Studio Nexivo website
+
 The website for [studionexivo.com](https://www.studionexivo.com), built with React and Vite and
 pre-rendered to static HTML so every page loads fast and is fully readable by Google.
 
