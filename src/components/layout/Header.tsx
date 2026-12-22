@@ -116,7 +116,6 @@ function ServicesMenu({ pathname }: { pathname: string }) {
                       {svc.label}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-[1.4] text-fg-muted">{svc.blurb}</span>
-                    <span className="mt-1.5 block font-mono text-[12px] text-accent">{svc.price}</span>
                   </Link>
                 </li>
               );
@@ -286,7 +285,6 @@ export function Header() {
                               }`}
                             >
                               <span>{svc.label}</span>
-                              <span className="shrink-0 font-mono text-[12px] font-normal text-fg-subtle">{svc.price}</span>
                             </Link>
                           </li>
                         ))}
