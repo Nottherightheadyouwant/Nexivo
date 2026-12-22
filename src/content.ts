@@ -41,8 +41,10 @@ export const SITE = {
     instagramUrl: "https://instagram.com/studio.nexivo",
   },
   logoPath: "/images/logo.png",
-  // TODO: Jay to add Web3Forms access key in .env.local and Vercel as NEXT_PUBLIC_WEB3FORMS_KEY
-  web3FormsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
+  // Web3Forms access key: emails every enquiry to studio.nexivo@gmail.com.
+  // Public by design (it ships in the page code and can only deliver to that inbox).
+  web3FormsKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "f69b756f-58c0-4a18-99ee-67135cd61299",
   // TODO: Jay to choose privacy-friendly analytics provider (vercel | plausible | umami | none)
   analyticsProvider: "none" as "vercel" | "plausible" | "umami" | "none",
 } as const;

@@ -7,7 +7,7 @@
 - Business facts, prices, work and founders: `src/content.ts`; service pages: `src/data/services.json`
 - Analytics: Google Tag Manager `GTM-N64DNR9D` (GA4 `G-0CZB6VMWHG` fires inside it), loaded only on studionexivo.com after cookie consent
 - Search Console: verification meta tag in `src/content.ts` plus `public/google0b6d939ae2b8eb8f.html`
-- Enquiries: saved to the Google Sheet (Apps Script) and, if `NEXT_PUBLIC_WEB3FORMS_KEY` is set, emailed through Web3Forms
+- Enquiries: saved to the Google Sheet (Apps Script) and emailed to studio.nexivo@gmail.com through Web3Forms (key in `src/content.ts`)
 - WhatsApp bot: `bot/` (deployed separately on Render, see `render.yaml`)
 
 ---

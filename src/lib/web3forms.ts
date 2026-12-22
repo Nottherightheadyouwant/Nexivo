@@ -21,7 +21,7 @@ export type FormResult =
  *
  * 1. Always saved to the same Google Sheet the old site used (Google Apps Script web app),
  *    so leads keep landing in one place after the redesign.
- * 2. Also emailed to studio.nexivo@gmail.com through Web3Forms when NEXT_PUBLIC_WEB3FORMS_KEY is set.
+ * 2. Also emailed to studio.nexivo@gmail.com through Web3Forms (key in src/content.ts, or NEXT_PUBLIC_WEB3FORMS_KEY to override).
  */
 export async function submitWeb3Form(payload: FormPayload): Promise<FormResult> {
   if (payload.botcheck) {
@@ -81,6 +81,8 @@ export async function submitWeb3Form(payload: FormPayload): Promise<FormResult> 
           from_name: `${SITE.name} Website`,
           name: payload.name,
           contact: payload.contact,
+          // Lets "Reply" in Gmail go straight to the customer
+          ...(looksLikeEmail ? { email: payload.contact, replyto: payload.contact } : {}),
           project_type: payload.projectType,
           ...(payload.budget ? { budget: payload.budget } : {}),
           ...(payload.timeline ? { timeline: payload.timeline } : {}),
