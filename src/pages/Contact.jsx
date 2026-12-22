@@ -111,7 +111,7 @@ export default function Contact({ triggerToast }) {
                   required
                   autoComplete="tel"
                   className="form-control"
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder="e.g. +91 97244 70737"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 />
