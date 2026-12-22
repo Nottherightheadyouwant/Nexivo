@@ -95,7 +95,7 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
-            06 / Packages &amp; Estimate Planner
+            Packages &amp; Estimate Planner
           </span>
           <Title
             id="estimator-heading"
@@ -105,7 +105,7 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
             <span className="text-cobalt-text">See the estimate.</span>
           </Title>
           <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
-            Transparent starting pricing from studionexivo.com — choose any web
+            Clear starting prices. Choose any web
             or growth package, toggle optional add-ons, and send it straight to
             us on WhatsApp.
           </p>
@@ -339,7 +339,7 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                   <span className="tabular-nums">{pkg.priceLabel}</span>
                 </li>
                 {calculation.selectedAddOns.length === 0 ? (
-                  <li className="font-mono text-[12px] text-bg/55 uppercase">
+                  <li className="font-mono text-[12px] text-bg/70 uppercase">
                     No add-ons selected yet
                   </li>
                 ) : (

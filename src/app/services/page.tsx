@@ -5,7 +5,7 @@ import { SERVICE_PAGES } from "@/data/pages";
 import { SITE } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Services — Web Development, SEO & Digital Marketing",
+  title: "Web Design, SEO & Marketing Services",
   description:
     "Explore Studio Nexivo services: React website development from ₹7,000, SEO & Google Maps ranking, Google & Meta Ads, social media marketing, and content creation.",
   alternates: { canonical: `${SITE.url}/services` },

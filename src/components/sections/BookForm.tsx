@@ -239,7 +239,7 @@ export function BookForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
+          className="inline-flex min-h-[52px] h-13 sm:flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
         >
           {submitting ? (
             <>

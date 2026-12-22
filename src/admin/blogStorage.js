@@ -168,7 +168,7 @@ export function formatDate(dateStr) {
       year: 'numeric',
       timeZone: 'Asia/Kolkata',
     });
-  } catch (e) {
+  } catch {
     return dateStr;
   }
 }

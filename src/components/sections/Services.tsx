@@ -68,7 +68,7 @@ export function Services() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
-              03 / Services &amp; Rates
+              Services &amp; Rates
             </span>
             <h2
               id="services-heading"

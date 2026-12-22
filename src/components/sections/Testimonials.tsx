@@ -18,7 +18,7 @@ export function Testimonials() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-bg bg-accent px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase">
-              09 / Client Words
+              Client Words
             </span>
             <h2
               id="words-heading"

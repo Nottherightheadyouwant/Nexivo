@@ -125,7 +125,7 @@ export function AuditTool({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
         <Reveal className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
             <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
-            07 / Free PageSpeed Audit
+            Free PageSpeed Audit
           </span>
           <Title
             id="audit-heading"
@@ -177,7 +177,7 @@ export function AuditTool({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:h-13 sm:flex-none"
+                className="inline-flex min-h-[52px] h-12 sm:flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:h-13 sm:flex-none"
               >
                 {loading ? (
                   <>

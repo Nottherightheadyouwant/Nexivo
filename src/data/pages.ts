@@ -80,7 +80,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     priceLabel: "From ₹6,999/mo",
     setupLabel: "~14 days initial setup",
     description:
-      "Show up when ready-to-buy customers search your service on Google and Google Maps. We optimise your Google Business Profile, technical site health, on-page structure, and local relevance signals for Ahmedabad, Gujarat, India, and London.",
+      "Show up when ready-to-buy customers search your service on Google and Google Maps. We optimise your Google Business Profile, technical site health, on-page structure, and local relevance signals for Ahmedabad, Gujarat, India and the UK.",
     deliverables: [
       "Google Business Profile & local Maps optimisation",
       "Technical SEO & Core Web Vitals checks",

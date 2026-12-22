@@ -10,7 +10,7 @@ export const SITE = {
   seoTitle: "Studio Nexivo | Web Design & SEO Agency in Ahmedabad",
   tagline: "Crafting digital presence that connects.",
   description:
-    "Studio Nexivo is a web design, SEO, Google & Meta Ads, and digital marketing agency in Ahmedabad, India — serving growing businesses across India and the UK. Fast React websites from ₹7,000, direct 1:1 with the founders.",
+    "Web design, SEO and Google & Meta Ads studio in Ahmedabad, India and the UK. Fast websites from ₹7,000, built 1:1 with the founders.",
   location: {
     city: "Ahmedabad",
     region: "Gujarat",

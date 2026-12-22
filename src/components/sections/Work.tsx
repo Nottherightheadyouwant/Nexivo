@@ -131,7 +131,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
             {project.name}
           </h3>
           <p
-            className={`mt-2 text-[14px] leading-[1.55] md:text-[15px] ${isLight ? "text-bg/75" : index === 1 ? "text-fg/85" : "text-fg-muted"
+            className={`mt-2 text-[14px] leading-[1.55] md:text-[15px] ${isLight ? "text-bg/75" : index === 1 ? "text-fg" : "text-fg-muted"
               }`}
           >
             {project.summary}
@@ -142,7 +142,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
           className={`border-t pt-3 font-mono text-[12px] tracking-[0.06em] uppercase ${isLight
             ? "border-bg/15 text-bg/60"
             : index === 1
-              ? "border-fg/20 text-fg/75"
+              ? "border-fg/30 text-fg"
               : "border-fg/12 text-fg-subtle"
             }`}
         >
@@ -179,7 +179,7 @@ export function Work() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
-              05 / Selected Work
+              Selected Work
             </span>
             <h2
               id="work-heading"

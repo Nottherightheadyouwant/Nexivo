@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/Analytics";
 import { ArrowUp, ArrowUpRight, Instagram, Mail, MessageCircle } from "lucide-react";
@@ -190,13 +189,25 @@ export function Footer() {
         {/* Real oversized Nexivo. logo wipe-in reveal */}
         <div className="overflow-hidden border-t border-line pt-8 pb-4 md:pt-10">
           <div ref={logoWrapRef} className="mx-auto w-full will-change-transform">
-            <Image
-              src="/images/logo.png"
-              alt={SITE.name}
-              width={545}
-              height={93}
-              className="h-auto w-full select-none object-contain"
-            />
+            {/* Drawn as SVG text in the logo's font: always fills the width exactly and stays
+                sharp at any size (the 545px logo image went blurry when stretched). */}
+            <svg
+              role="img"
+              aria-label={SITE.name}
+              viewBox="0 0 1000 190"
+              className="block h-auto w-full select-none"
+            >
+              <text
+                x="0"
+                y="160"
+                textLength="1000"
+                lengthAdjust="spacingAndGlyphs"
+                style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 210, letterSpacing: "-0.04em" }}
+              >
+                <tspan className="fill-fg">Nex</tspan>
+                <tspan className="fill-accent">ivo.</tspan>
+              </text>
+            </svg>
           </div>
         </div>
 

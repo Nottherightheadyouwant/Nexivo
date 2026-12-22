@@ -3,7 +3,7 @@ import { Contact } from "@/components/sections/Contact";
 import { SITE } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Contact Studio Nexivo",
+  title: "Contact Us",
   description:
     "Contact Studio Nexivo in Ahmedabad, India & the UK via WhatsApp (+91 97244 70737), email (studio.nexivo@gmail.com), or our quick enquiry form.",
   alternates: { canonical: `${SITE.url}/contact` },

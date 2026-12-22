@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${serviceName(service)} in Ahmedabad`,
     description: service.subtitle,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: `${serviceName(service)} | ${SITE.name}`, description: service.subtitle },
+    openGraph: { title: `${serviceName(service)} | ${SITE.name}`, description: service.subtitle, images: ["/opengraph-image"] },
   };
 }
 

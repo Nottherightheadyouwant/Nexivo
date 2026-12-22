@@ -95,7 +95,7 @@ const DECK_CARDS: DeckCardItem[] = [
       "border-fg/25 bg-accent-sky text-fg shadow-[0_28px_70px_-20px_rgba(20,28,74,0.85)]",
     badgeClass: "bg-fg text-bg",
     titleAccentClass: "text-accent",
-    metaClass: "text-fg/85",
+    metaClass: "text-fg",
     dividerClass: "border-fg/20",
     ctaClass: "bg-bg text-fg",
     dotClass: "bg-spark",
@@ -193,15 +193,9 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
               onClick={() => {
                 if (!isFront) setActiveIdx(idx);
               }}
-              role={isFront ? undefined : "button"}
-              tabIndex={isFront ? undefined : 0}
-              aria-label={isFront ? undefined : `Show ${card.titleTop} ${card.titleBottom}`}
-              onKeyDown={(e) => {
-                if (!isFront && (e.key === "Enter" || e.key === " ")) {
-                  e.preventDefault();
-                  setActiveIdx(idx);
-                }
-              }}
+              // Cards behind the front one are decorative for keyboards and screen readers;
+              // the dots below switch cards accessibly.
+              aria-hidden={isFront ? undefined : true}
               style={{
                 zIndex: style.zIndex,
                 opacity: style.opacity,
@@ -254,6 +248,7 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
                 </div>
                 <Link
                   href="/#work"
+                  tabIndex={isFront ? undefined : -1}
                   onClick={(e) => e.stopPropagation()}
                   className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110 ${card.ctaClass}`}
                   aria-label={`View ${card.titleTop} ${card.titleBottom}`}
@@ -282,7 +277,7 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
               aria-selected={active}
               aria-label={`Show ${card.titleTop} ${card.titleBottom}`}
               onClick={() => setActiveIdx(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-x-1.5 after:-inset-y-4 after:content-[''] ${
                 active ? "w-7 bg-accent" : "w-2 bg-line-strong hover:bg-fg-muted"
               }`}
             />
@@ -326,9 +321,9 @@ export function Hero() {
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      // Slide only (no fade) so the intro text is painted straight away: faster LCP for Google.
       tl.from(".hero-pop", {
         y: 26,
-        opacity: 0,
         duration: 0.65,
         stagger: 0.06,
         clearProps: "transform",

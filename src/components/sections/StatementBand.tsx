@@ -266,9 +266,9 @@ export function StatementBand() {
                   0{activeIdx + 1} / 0{PILLARS.length}
                 </span>
               </div>
-              <h3 className="mt-3 font-display text-[clamp(1.35rem,2.7vw,2rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg">
+              <p className="mt-3 font-display text-[clamp(1.35rem,2.7vw,2rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg">
                 {active.headline}
-              </h3>
+              </p>
               <p className="mt-2.5 text-[14px] leading-[1.58] text-fg-muted md:text-[15px]">
                 {active.payoff}
               </p>

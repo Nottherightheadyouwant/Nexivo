@@ -88,7 +88,7 @@ export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
           <div className="min-w-0 lg:col-span-5">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
-                10 / Contact
+                Contact
               </span>
               <Title
                 id="contact-heading"
@@ -290,7 +290,7 @@ export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
+                  className="inline-flex min-h-[52px] h-13 sm:flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:opacity-70"
                 >
                   {submitting ? (
                     <>
