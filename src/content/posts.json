@@ -1,5 +1,269 @@
 [
   {
+    "id": "post-1797934827061",
+    "title": "WhatsApp Business AI: A Setup Guide for Small Businesses",
+    "slug": "whatsapp-business-ai-setup-guide",
+    "excerpt": "WhatsApp Business AI can answer common customer questions for you, even after hours. Here is how Indian small businesses can set it up, train it well and know when to step in.",
+    "category": "Digital Marketing",
+    "author": "Saurav Vaghela",
+    "authorRole": "Co-Founder & Technical Lead",
+    "authorAvatar": "/team/saurav-vaghela.webp",
+    "featuredImage": "/blog/whatsapp-business-ai-setup-guide.webp",
+    "featuredImageAlt": "Studio Nexivo blog cover titled WhatsApp Business AI: A Setup Guide for Small Businesses, showing how to set up WhatsApp Business AI",
+    "status": "published",
+    "featured": false,
+    "publishedAt": "2026-12-22T21:06:00.000Z",
+    "updatedAt": "2026-12-22T21:06:00.000Z",
+    "metaTitle": "WhatsApp Business AI Setup Guide",
+    "metaDescription": "Set up WhatsApp Business AI for your small business in India: what it does, how to train it with your catalogue and FAQs, and when to take over chats.",
+    "focusKeyword": "whatsapp business ai",
+    "blocks": [
+      {
+        "id": "b-1",
+        "type": "text",
+        "text": "If your customers message you on WhatsApp at 11 at night asking for prices, timings or whether an item is in stock, you already know the problem. By the time you reply the next morning, some of them have bought elsewhere. **WhatsApp Business AI** is Meta's answer to this: an AI agent inside the free WhatsApp Business app that can reply to common questions for you, using information about your business that you give it. This guide explains what it does, how to set it up, what to feed it, and where you still need a human."
+      },
+      {
+        "id": "b-2",
+        "type": "text",
+        "text": "Meta launched the feature for small businesses in India in May 2026 and said it works in all native Indian languages and needs no coding or third party tools, according to [Meta's India announcement](https://about.fb.com/news/2026/05/introducing-business-ai-on-whatsapp-for-small-businesses-in-india/). The same post cites a 2025 Kantar study finding that 91% of online adults in India chat with a business every week. For a clinic, salon, boutique or tuition centre, that is a lot of conversations to keep up with by hand."
+      },
+      {
+        "id": "b-3",
+        "type": "heading",
+        "level": 2,
+        "text": "What WhatsApp Business AI actually does"
+      },
+      {
+        "id": "b-4",
+        "type": "text",
+        "text": "Think of it as a trained assistant that sits in your WhatsApp Business app. When a customer sends a message, the AI can answer using your catalogue, your business details, your website and any FAQs or documents you upload. Meta's own [guide to the Meta Business Agent](https://whatsappbusiness.com/resources/resource-library/meta-business-agent-whatsapp/) says it can learn from your past chats too, and it can hand complex cases over to a person."
+      },
+      {
+        "id": "b-5",
+        "type": "text",
+        "text": "In practice, the useful jobs for a small business are simple ones. A salon's AI can tell someone what a keratin treatment costs and which days have slots. A bakery's AI can explain the minimum notice for a custom cake and the delivery areas. A coaching centre's AI can share batch timings and fees for Class 10 maths. These are the questions you answer twenty times a day, and they are exactly where an AI saves you time."
+      },
+      {
+        "id": "b-6",
+        "type": "text",
+        "text": "Meta's India announcement also says that Business AI will soon be able to take payments inside the chat using UPI. At the time of that announcement this was described as coming soon, so check your app before you plan around it."
+      },
+      {
+        "id": "b-7",
+        "type": "heading",
+        "level": 3,
+        "text": "Business AI or Meta Business Agent: which name will you see?"
+      },
+      {
+        "id": "b-8",
+        "type": "text",
+        "text": "The naming has changed during the year. The May 2026 India launch told businesses to open the Tools tab and select \"Your Business AI\". Meta's more recent [Meta Business Agent page](https://whatsappbusiness.com/resources/resource-library/meta-business-agent-whatsapp/) describes the same idea under the name Meta Business Agent, found under Tools. Depending on your app version you may see either name, so do not worry if your screen does not match a screenshot you saw online."
+      },
+      {
+        "id": "b-9",
+        "type": "heading",
+        "level": 2,
+        "text": "Who can use it, and what it costs"
+      },
+      {
+        "id": "b-10",
+        "type": "text",
+        "text": "Eligibility is the first thing to check. Meta has said Indian small and medium businesses must meet certain criteria to get the feature, and that it would reach all eligible businesses gradually. Meta's public pages we read did not list those criteria, so the quickest test is to update the WhatsApp Business app and look under Tools. If the option is not there yet, keep your app updated and check again in a few weeks."
+      },
+      {
+        "id": "b-11",
+        "type": "text",
+        "text": "Cost is the second question owners ask. The official pages we reviewed while writing this did not publish a price for the AI agent inside the WhatsApp Business app, and the app itself is free. Prices and rules can change, so read what the setup screens say before you turn it on, and be wary of anyone selling you \"WhatsApp AI\" access as a separate product when the feature may already be in your app."
+      },
+      {
+        "id": "b-12",
+        "type": "heading",
+        "level": 2,
+        "text": "How to set up WhatsApp Business AI step by step"
+      },
+      {
+        "id": "b-13",
+        "type": "text",
+        "text": "Setup takes about as long as filling in a detailed business profile. Here is the flow Meta describes on its [Meta Business Agent page](https://whatsappbusiness.com/resources/resource-library/meta-business-agent-whatsapp/), in the order you will follow it:"
+      },
+      {
+        "id": "b-14",
+        "type": "list",
+        "style": "ordered",
+        "items": [
+          "Update the WhatsApp Business app and make sure your business number is registered in it.",
+          "Open the Tools tab and tap Meta Business Agent (or Your Business AI on some versions). Authenticate and link your account if asked, then confirm.",
+          "Let the AI learn from your past chats, and add your website or catalogue if you have one.",
+          "Upload any FAQs or documents, such as a price list, service menu or delivery policy.",
+          "Try it in test mode. Ask it the questions your customers usually ask and correct any reply that is wrong or vague.",
+          "Choose when it should reply on its own and when you want to step in yourself, then launch it."
+        ]
+      },
+      {
+        "id": "b-15",
+        "type": "text",
+        "text": "You can change these settings later from the same Tools section, so start with your most common questions and add more over time."
+      },
+      {
+        "id": "b-16",
+        "type": "heading",
+        "level": 2,
+        "text": "What to feed your AI so it gives good answers"
+      },
+      {
+        "id": "b-17",
+        "type": "text",
+        "text": "The AI can only be as good as the information you give it. If your catalogue says \"Haircut\" with no price, the AI has nothing useful to say when someone asks how much a haircut costs. Before you switch it on, spend an hour cleaning up your business information."
+      },
+      {
+        "id": "b-18",
+        "type": "text",
+        "text": "Start with your catalogue. Every product or service should have a clear name, a price or price range in rupees, and a one line description of what is included. A dental clinic, for example, might list \"Scaling and polishing, ₹1,200 to ₹1,800, about 45 minutes\" rather than just \"Cleaning\". Then write a short FAQ document that covers timings, location and parking, delivery areas and charges, payment methods, cancellation or refund rules, and how far in advance people should book."
+      },
+      {
+        "id": "b-19",
+        "type": "text",
+        "text": "Keep your answers consistent with your website and your Google listing too. If your WhatsApp AI says you open at 10 AM but your Google Business Profile says 9 AM, customers lose trust quickly. If you do not have a listing yet, our guide on [how to create a Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) walks through it. A simple, up to date website also gives the AI one more reliable source to learn from, which is where [website development for small businesses](/services/website-development) pays off beyond Google."
+      },
+      {
+        "id": "b-20",
+        "type": "text",
+        "text": "Finally, write things the way your customers talk. If people in your city ask for \"rate\" rather than \"price\", or mix Hindi or Gujarati with English, include those phrases in your FAQs. Meta says the feature supports Indian languages, but clear source information still makes a big difference."
+      },
+      {
+        "id": "b-21",
+        "type": "heading",
+        "level": 2,
+        "text": "Where WhatsApp Business AI helps most, and where it does not"
+      },
+      {
+        "id": "b-22",
+        "type": "text",
+        "text": "The best use is first response. When someone messages after hours or while you are with another customer, the AI can answer the basic question straight away and keep the conversation warm. For many small businesses, that alone means fewer leads going cold overnight."
+      },
+      {
+        "id": "b-23",
+        "type": "text",
+        "text": "It is also useful for qualifying enquiries. A photographer's AI can ask the event date, city and budget before the owner steps in, so the owner spends time only on serious enquiries."
+      },
+      {
+        "id": "b-24",
+        "type": "text",
+        "text": "Where it does not help is anything that needs judgement or a promise. Medical advice, custom quotes for large orders, complaints, refunds and negotiations should stay with a person. Meta's own [WhatsApp help page on AI from Meta](https://faq.whatsapp.com/6485307734928964) says messages generated by AI may not be accurate or appropriate, so treat the AI as a front desk assistant, not as the person who makes decisions."
+      },
+      {
+        "id": "b-25",
+        "type": "heading",
+        "level": 3,
+        "text": "How customers know they are talking to AI"
+      },
+      {
+        "id": "b-26",
+        "type": "text",
+        "text": "Customers are told. According to [WhatsApp's help page](https://faq.whatsapp.com/6485307734928964), chats where a business uses AI from Meta show a notice in the chat, AI generated messages are marked, and customers can ask to stop receiving AI messages. If the AI cannot help, it tries to connect the customer with the business."
+      },
+      {
+        "id": "b-27",
+        "type": "heading",
+        "level": 2,
+        "text": "Taking over a chat and keeping quality high"
+      },
+      {
+        "id": "b-28",
+        "type": "text",
+        "text": "You can step in at any time. Meta describes conversations moving between the AI agent and a person, and you can decide which chats the AI handles automatically. A simple rule that works for most small businesses is to let the AI handle first replies and common questions, then have a person check every new lead at least twice a day."
+      },
+      {
+        "id": "b-29",
+        "type": "text",
+        "text": "Use the first two weeks as training time. Read the AI's replies every evening, edit any that are wrong, and add the missing details to your FAQs. Meta's guide says you can edit and rewrite responses directly from the chat, in test mode or live, to help the agent learn. After a fortnight you will have covered most of the questions that come up regularly."
+      },
+      {
+        "id": "b-30",
+        "type": "text",
+        "text": "If the AI quotes old prices or customers keep repeating a question, that usually means a gap in your information, not a reason to switch the feature off."
+      },
+      {
+        "id": "b-31",
+        "type": "heading",
+        "level": 2,
+        "text": "Bringing more customers into your WhatsApp"
+      },
+      {
+        "id": "b-32",
+        "type": "text",
+        "text": "An AI agent helps you answer faster, but it does not bring people to your chat in the first place. That still comes from being easy to find. A WhatsApp button on your website and Google listing, regular posts and Reels that end with a clear call to message you, and well targeted click to WhatsApp ads all feed the same inbox."
+      },
+      {
+        "id": "b-33",
+        "type": "text",
+        "text": "If you run ads, our guide on [how Google and Meta ads bring in leads without wasting budget](/blog/how-google-meta-ads-drive-instant-high-roas-client-acquisition) explains how to send clicks straight to WhatsApp. For ongoing posting, our [social media management](/services/social-media) plans start from ₹7,499 a month, and you can message us on WhatsApp at +91 97244 70737, Monday to Saturday from 10 AM to 7 PM IST, if you would like help setting up your catalogue and FAQs."
+      },
+      {
+        "id": "b-34",
+        "type": "heading",
+        "level": 2,
+        "text": "Frequently asked questions"
+      },
+      {
+        "id": "b-35",
+        "type": "heading",
+        "level": 3,
+        "text": "Is WhatsApp Business AI free?"
+      },
+      {
+        "id": "b-36",
+        "type": "text",
+        "text": "The WhatsApp Business app is free, and the official Meta pages we read did not publish a price for its AI agent. Check the setup screens in your own app for current terms, because Meta can change pricing and rules."
+      },
+      {
+        "id": "b-37",
+        "type": "heading",
+        "level": 3,
+        "text": "Why can't I see WhatsApp Business AI in my app?"
+      },
+      {
+        "id": "b-38",
+        "type": "text",
+        "text": "Meta has said the feature reaches eligible businesses gradually and that Indian businesses must meet certain criteria. Update the app, check the Tools tab for Meta Business Agent or Your Business AI, and check again later if it is not there yet."
+      },
+      {
+        "id": "b-39",
+        "type": "heading",
+        "level": 3,
+        "text": "Can I turn off the AI or reply myself?"
+      },
+      {
+        "id": "b-40",
+        "type": "text",
+        "text": "Yes. You can step in on any chat, and you can choose when the AI replies automatically and when you want to handle conversations personally. Customers can also ask to stop AI messages from their side."
+      },
+      {
+        "id": "b-41",
+        "type": "heading",
+        "level": 3,
+        "text": "Does WhatsApp Business AI work in Hindi, Gujarati and other Indian languages?"
+      },
+      {
+        "id": "b-42",
+        "type": "text",
+        "text": "Meta's India announcement says the feature is available in all native Indian languages. Answers will still be better if your catalogue and FAQs are clear and complete."
+      },
+      {
+        "id": "b-43",
+        "type": "heading",
+        "level": 3,
+        "text": "Can the AI take UPI payments inside WhatsApp?"
+      },
+      {
+        "id": "b-44",
+        "type": "text",
+        "text": "Meta announced in May 2026 that UPI payments inside the chat were coming soon. Check your app to see whether this is available for your business before promising it to customers."
+      }
+    ]
+  },
+  {
     "id": "post-1797762208888",
     "title": "How to Create Google Business Profile Without an Office",
     "slug": "how-to-create-google-business-profile-without-office",
