@@ -73,11 +73,12 @@ export function Analytics() {
   };
 
   return (
+    // z-[85] keeps the banner under the site's custom mouse pointer (z-90), so the pointer stays visible over it.
     <div
       role="dialog"
       aria-live="polite"
       aria-label="Cookie choice"
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] z-[110] mx-auto max-w-[560px] rounded-[20px] border border-line-strong bg-surface-elevated p-5 shadow-[0_20px_60px_rgba(0,0,0,0.55)] md:bottom-6 md:left-6 md:right-auto md:mx-0"
+      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] z-[85] mx-auto max-w-[560px] rounded-[20px] border border-line-strong bg-surface-elevated p-5 shadow-[0_20px_60px_rgba(0,0,0,0.55)] md:bottom-6 md:left-6 md:right-auto md:mx-0"
     >
       <p className="text-[15px] leading-[1.55] text-fg">
         Can we use Google Analytics cookies to see which pages are useful? No ads, and nothing is sold.{" "}
