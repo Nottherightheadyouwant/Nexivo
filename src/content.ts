@@ -55,6 +55,16 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Services dropdown in the header (desktop) and the services list in the phone menu. */
+export const NAV_SERVICES = [
+  { label: "Website Development", href: "/services/website-development", blurb: "Fast, mobile-first business sites and stores", price: "From ₹7,000" },
+  { label: "SEO & Google Maps", href: "/services/seo", blurb: "Get found in Google search and Maps near you", price: "From ₹6,999/mo" },
+  { label: "Google & Meta Ads", href: "/services/ads-management", blurb: "Paid campaigns that bring in enquiries", price: "From ₹9,999/mo" },
+  { label: "Social Media Marketing", href: "/services/social-media", blurb: "Instagram and Facebook posts, reels and grids", price: "From ₹7,499/mo" },
+  { label: "Digital Marketing", href: "/services/digital-marketing", blurb: "Strategy, funnels and conversion improvements", price: "From ₹8,999/mo" },
+  { label: "Content Creation", href: "/services/content-creation", blurb: "Website copy, ad banners and video scripts", price: "From ₹4,999" },
+] as const;
+
 export const HERO = {
   eyebrow: "Ahmedabad, India & the UK — 1:1 with the founders",
   headlineLines: [
