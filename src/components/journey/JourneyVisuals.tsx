@@ -65,7 +65,7 @@ function PlanStage() {
             Nexivo Estimate Ticket
           </span>
           <span className="rounded-full bg-bg px-2.5 py-0.5 font-mono text-[10px] font-bold text-accent uppercase tabular-nums">
-            10–14 days
+            10–21 days
           </span>
         </div>
 
@@ -75,19 +75,19 @@ function PlanStage() {
               <Check className="h-4 w-4 text-accent" aria-hidden="true" />
               Starter Website
             </span>
-            <span className="tabular-nums">₹7,000</span>
+            <span className="tabular-nums">₹8,999</span>
           </div>
           <div className="flex items-center justify-between text-bg/75">
             <span className="inline-flex items-center gap-2">
               <span className="h-3.5 w-3.5 rounded-[3px] border border-bg/40" />
-              CMS integration
+              Easy self-editing
             </span>
             <span className="tabular-nums">+₹2,000</span>
           </div>
           <div className="flex items-center justify-between text-bg/75">
             <span className="inline-flex items-center gap-2">
               <span className="h-3.5 w-3.5 rounded-[3px] border border-bg/40" />
-              Speed optimisation
+              Extra speed boost
             </span>
             <span className="tabular-nums">+₹1,500</span>
           </div>
@@ -172,7 +172,7 @@ function BuildStage() {
         <p className="text-cobalt-text">&lt;Page speed=&quot;fast&quot;&gt;</p>
         <p className="pl-3 text-fg/85">&lt;MobileFirst /&gt;</p>
         <p className="pl-3 text-accent">&lt;SEO ready /&gt;</p>
-        <p className="pl-3 text-fg/75">&lt;CMS optional /&gt;</p>
+        <p className="pl-3 text-fg/75">&lt;EasyEdits optional /&gt;</p>
         <p className="text-cobalt-text">&lt;/Page&gt;</p>
       </div>
 

@@ -2,19 +2,37 @@
 
 import { ArrowUpRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { DELIVERY_WINDOW, RESPONSE_PROMISE } from "@/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitWeb3Form } from "@/lib/web3forms";
 import { trackEvent } from "@/lib/analytics";
 
-const BUDGET_OPTIONS = ["Starter (₹7,000)", "₹7,000 – ₹12,500", "Custom / Growth"];
-const TIMELINE_OPTIONS = ["10–14 days", "14–21 days", "Flexible"];
+const BUDGET_OPTIONS = [
+  "Starter (₹8,999)",
+  "Standard (₹13,999)",
+  "Redesign (₹9,999+)",
+  "E-commerce (₹24,999)",
+  "Launch Bundle (₹39,999)",
+  "Monthly Growth (₹4,999–₹16,999/mo)",
+];
+
+const TIME_SLOTS = [
+  "10:00 AM – 12:00 PM IST",
+  "12:00 PM – 3:00 PM IST",
+  "3:00 PM – 5:30 PM IST",
+  "5:30 PM – 7:00 PM IST",
+];
+
+const TIMELINE_OPTIONS = [DELIVERY_WINDOW.short, "Flexible"];
 
 export function BookForm() {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
-  const [projectType, setProjectType] = useState("Business website");
+  const [projectType, setProjectType] = useState("Starter website");
   const [budget, setBudget] = useState(BUDGET_OPTIONS[0]);
-  const [timeline, setTimeline] = useState(TIMELINE_OPTIONS[0]);
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredSlot, setPreferredSlot] = useState(TIME_SLOTS[0]);
+  const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
   const [message, setMessage] = useState("");
   const [botcheck, setBotcheck] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -25,10 +43,12 @@ export function BookForm() {
 
   const waUrl = buildWhatsAppUrl(
     [
-      "Hi Studio Nexivo, I'd like to book a consultation:",
+      "Hi Studio Nexivo, I'd like to request a call:",
       name ? `• Name: ${name}` : "",
       `• Project: ${projectType}`,
       `• Budget: ${budget}`,
+      preferredDate ? `• Preferred date: ${preferredDate}` : "",
+      `• Preferred time: ${preferredSlot}`,
       `• Timeline: ${timeline}`,
       message ? `• Notes: ${message}` : "",
     ]
@@ -55,8 +75,14 @@ export function BookForm() {
       projectType,
       budget,
       timeline,
-      message: message.trim() || "Consultation request",
-      subject: `Consultation request — ${name.trim()} (${projectType})`,
+      message: [
+        preferredDate ? `Preferred date: ${preferredDate}` : "",
+        `Preferred time: ${preferredSlot}`,
+        message.trim() || "Call request",
+      ]
+        .filter(Boolean)
+        .join(" | "),
+      subject: `Call request — ${name.trim()} (${projectType})`,
       botcheck,
     });
 
@@ -65,10 +91,11 @@ export function BookForm() {
     if (res.ok) {
       setStatus({
         type: "success",
-        text: "Consultation request received! Jay or Saurav will reach out directly.",
+        text: `Request received! ${RESPONSE_PROMISE}.`,
       });
       setName("");
       setContact("");
+      setPreferredDate("");
       setMessage("");
     } else {
       setStatus({ type: "error", text: res.error });
@@ -142,18 +169,59 @@ export function BookForm() {
           onChange={(e) => setProjectType(e.target.value)}
           className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg focus:border-accent-sky focus:outline-none"
         >
-          <option>Business website</option>
+          <option>Starter website</option>
+          <option>Standard website</option>
+          <option>Launch bundle (Website + 3 mo Local Growth)</option>
           <option>E-commerce store</option>
           <option>Website redesign</option>
-          <option>SEO &amp; Google Maps ranking</option>
-          <option>Google &amp; Meta Ads</option>
+          <option>Google Maps / SEO + Maps</option>
+          <option>Ads management (1 platform)</option>
           <option>Social media &amp; content</option>
         </select>
       </div>
 
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="book-date"
+            className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+          >
+            Preferred call date
+          </label>
+          <input
+            id="book-date"
+            type="date"
+            value={preferredDate}
+            onChange={(e) => setPreferredDate(e.target.value)}
+            className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg focus:border-accent-sky focus:outline-none [color-scheme:dark]"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="book-slot"
+            className="mb-2 block font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase"
+          >
+            Preferred time (Mon–Sat)
+          </label>
+          <select
+            id="book-slot"
+            value={preferredSlot}
+            onChange={(e) => setPreferredSlot(e.target.value)}
+            className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg focus:border-accent-sky focus:outline-none"
+          >
+            {TIME_SLOTS.map((slot) => (
+              <option key={slot} value={slot}>
+                {slot}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
       <div className="mt-5">
         <p className="mb-2 font-mono text-[11px] font-bold tracking-[0.07em] text-fg-muted uppercase">
-          Budget range
+          Budget range (founding offer, no GST)
         </p>
         <div className="flex flex-wrap gap-2">
           {BUDGET_OPTIONS.map((opt) => {
@@ -164,10 +232,11 @@ export function BookForm() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setBudget(opt)}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] font-bold tracking-[0.05em] uppercase transition-colors ${active
-                  ? "border-accent bg-accent text-bg"
-                  : "border-line-strong bg-bg text-fg-muted hover:border-fg/40 hover:text-fg"
-                  }`}
+                className={`rounded-full border px-3.5 py-2 font-mono text-[11px] font-bold tracking-[0.04em] uppercase transition-colors ${
+                  active
+                    ? "border-accent bg-accent text-bg"
+                    : "border-line-strong bg-bg text-fg-muted hover:border-fg/40 hover:text-fg"
+                }`}
               >
                 {opt}
               </button>
@@ -189,10 +258,11 @@ export function BookForm() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTimeline(opt)}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] font-bold tracking-[0.05em] uppercase transition-colors ${active
-                  ? "border-accent-sky bg-accent-sky text-fg"
-                  : "border-line-strong bg-bg text-fg-muted hover:border-fg/40 hover:text-fg"
-                  }`}
+                className={`rounded-full border px-4 py-2 font-mono text-[11px] font-bold tracking-[0.05em] uppercase transition-colors ${
+                  active
+                    ? "border-accent-sky bg-accent-sky text-fg"
+                    : "border-line-strong bg-bg text-fg-muted hover:border-fg/40 hover:text-fg"
+                }`}
               >
                 {opt}
               </button>
@@ -213,7 +283,7 @@ export function BookForm() {
           rows={3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Current website URL, goals, or preferred call time..."
+          placeholder="Current website URL or a quick line about your business..."
           className="w-full rounded-[12px] border border-line-strong bg-bg p-4 text-[15px] text-fg placeholder:text-fg-subtle focus:border-accent-sky focus:outline-none"
         />
       </div>
@@ -221,10 +291,11 @@ export function BookForm() {
       {status.type !== "idle" ? (
         <div
           role={status.type === "error" ? "alert" : "status"}
-          className={`mt-4 flex items-start gap-2.5 rounded-[12px] border p-3.5 text-[14px] ${status.type === "success"
-            ? "border-accent/50 bg-accent/12 text-fg"
-            : "border-[#F28B82]/40 bg-[#F28B82]/10 text-fg"
-            }`}
+          className={`mt-4 flex items-start gap-2.5 rounded-[12px] border p-3.5 text-[14px] ${
+            status.type === "success"
+              ? "border-accent/50 bg-accent/12 text-fg"
+              : "border-[#F28B82]/40 bg-[#F28B82]/10 text-fg"
+          }`}
         >
           {status.type === "success" ? (
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -246,7 +317,7 @@ export function BookForm() {
             </>
           ) : (
             <>
-              Request consultation
+              Request a call
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
@@ -260,9 +331,13 @@ export function BookForm() {
           className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-line-strong bg-bg px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
         >
           <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
-          Book on WhatsApp
+          WhatsApp instead
         </a>
       </div>
+
+      <p className="mt-3 text-center font-mono text-[11px] text-fg-subtle">
+        {RESPONSE_PROMISE} · Mon–Sat, 10 AM – 7 PM IST
+      </p>
     </form>
   );
 }

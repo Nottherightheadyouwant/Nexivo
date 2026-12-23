@@ -173,7 +173,7 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

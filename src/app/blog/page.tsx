@@ -5,9 +5,9 @@ import { BLOG_POSTS } from "@/data/pages";
 import { SITE } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Blog — SEO, React Web Dev & Paid Ads Guides",
+  title: "Blog — Local SEO, Fast Websites & Paid Ads Guides",
   description:
-    "Actionable guides from Studio Nexivo on local SEO, Google Maps ranking, fast React websites, and high-ROAS Google & Meta Ads.",
+    "Practical guides from Studio Nexivo on local SEO, Google Maps ranking, fast-loading websites, and Google & Meta Ads.",
   alternates: { canonical: `${SITE.url}/blog` },
 };
 

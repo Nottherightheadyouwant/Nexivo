@@ -3,18 +3,19 @@
 import {
   ArrowUpRight,
   CheckCircle2,
+  Clock,
   Instagram,
   Loader2,
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitWeb3Form } from "@/lib/web3forms";
 import { trackEvent } from "@/lib/analytics";
-import { Reveal } from "@/components/motion/Reveal";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -59,7 +60,7 @@ export function Contact() {
     if (res.ok) {
       setStatus({
         type: "success",
-        text: "Message sent! Jay or Saurav will get back to you shortly.",
+        text: "Message sent! Jay or Saurav will reply within 2 working hours.",
       });
       setName("");
       setContact("");
@@ -73,7 +74,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div
         aria-hidden="true"
@@ -83,7 +84,7 @@ export function Contact() {
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 lg:col-span-5">
-            <Reveal>
+            <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
                 10 / Contact
               </span>
@@ -95,12 +96,14 @@ export function Contact() {
                 <span className="text-cobalt-text">something sharp.</span>
               </h2>
               <p className="mt-4 max-w-[42ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
-                Message the founders directly — quick WhatsApp chat or drop a
-                short brief here.
+                Talk directly with Jay or Saurav — call, WhatsApp, or send a
+                short brief.{" "}
+                <strong className="text-fg">{SITE.responsePromise}.</strong>
               </p>
-            </Reveal>
+            </div>
 
             <div className="mt-8 space-y-3">
+              {/* Primary WhatsApp CTA */}
               <a
                 href={waUrl}
                 target="_blank"
@@ -112,7 +115,7 @@ export function Contact() {
                   <MessageCircle className="h-5 w-5 text-accent group-hover:text-bg" aria-hidden="true" />
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.08em] text-fg-muted uppercase group-hover:text-bg/75">
-                      WhatsApp
+                      WhatsApp (Fastest)
                     </p>
                     <p className="font-display text-lg font-bold tabular-nums">
                       {SITE.contact.whatsappDisplay}
@@ -120,6 +123,25 @@ export function Contact() {
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              {/* Tap-to-call phone link */}
+              <a
+                href={SITE.contact.phoneHref}
+                className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent"
+              >
+                <div className="flex items-center gap-3.5">
+                  <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                      Tap to call
+                    </p>
+                    <p className="text-[15px] font-semibold text-fg tabular-nums">
+                      {SITE.contact.whatsappDisplay}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
               </a>
 
               <a
@@ -160,14 +182,78 @@ export function Contact() {
                 <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
               </a>
 
-              <div className="flex items-center gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4">
-                <MapPin className="h-5 w-5 text-fg-subtle" aria-hidden="true" />
+              {SITE.contact.googleBusinessUrl ? (
+                <a
+                  href={SITE.contact.googleBusinessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <MapPin className="h-5 w-5 text-accent" aria-hidden="true" />
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                        Google Business Profile
+                      </p>
+                      <p className="text-[15px] font-semibold text-fg">
+                        View location &amp; reviews
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              {SITE.contact.linkedinUrl ? (
+                <a
+                  href={SITE.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-[18px] border border-line-strong bg-surface p-4 transition-colors hover:border-accent-sky"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <ArrowUpRight className="h-5 w-5 text-cobalt-text" aria-hidden="true" />
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                        LinkedIn
+                      </p>
+                      <p className="text-[15px] font-semibold text-fg">
+                        Studio Nexivo
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-fg-muted" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              <div className="flex items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-fg-subtle" aria-hidden="true" />
                 <div>
                   <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
                     Location
                   </p>
                   <p className="text-[15px] font-medium text-fg">
-                    {SITE.location.city}, {SITE.location.country}
+                    {SITE.location.streetAddress
+                      ? `${SITE.location.streetAddress}, `
+                      : ""}
+                    {SITE.location.city}, {SITE.location.region}
+                    {SITE.location.postalCode ? ` ${SITE.location.postalCode}` : ""},{" "}
+                    {SITE.location.country}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.08em] text-fg-subtle uppercase">
+                    Opening hours
+                  </p>
+                  <p className="text-[15px] font-medium text-fg">
+                    {SITE.openingHours}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-accent">
+                    {SITE.responsePromise}
                   </p>
                 </div>
               </div>
@@ -241,11 +327,13 @@ export function Contact() {
                   onChange={(e) => setProjectType(e.target.value)}
                   className="h-12 w-full rounded-[12px] border border-line-strong bg-bg px-4 text-[15px] text-fg focus:border-accent-sky focus:outline-none"
                 >
-                  <option>Business website</option>
-                  <option>E-commerce store</option>
-                  <option>Website redesign</option>
-                  <option>SEO &amp; Google Maps ranking</option>
-                  <option>Google &amp; Meta Ads</option>
+                  <option>Starter website (₹8,999)</option>
+                  <option>Standard website (₹13,999)</option>
+                  <option>Launch bundle (₹39,999)</option>
+                  <option>Website redesign (₹9,999+)</option>
+                  <option>E-commerce store (₹24,999)</option>
+                  <option>Google Maps / SEO + Maps</option>
+                  <option>Ads management (1 platform)</option>
                   <option>Social media &amp; content</option>
                 </select>
               </div>
@@ -263,7 +351,7 @@ export function Contact() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your business and timeline..."
+                  placeholder="Tell us about your business and what you want to launch..."
                   className="w-full rounded-[12px] border border-line-strong bg-bg p-4 text-[15px] text-fg placeholder:text-fg-subtle focus:border-accent-sky focus:outline-none"
                 />
               </div>
@@ -271,10 +359,11 @@ export function Contact() {
               {status.type !== "idle" ? (
                 <div
                   role={status.type === "error" ? "alert" : "status"}
-                  className={`mt-4 flex items-start gap-2.5 rounded-[12px] border p-3.5 text-[14px] ${status.type === "success"
-                    ? "border-accent/50 bg-accent/12 text-fg"
-                    : "border-[#F28B82]/40 bg-[#F28B82]/10 text-fg"
-                    }`}
+                  className={`mt-4 flex items-start gap-2.5 rounded-[12px] border p-3.5 text-[14px] ${
+                    status.type === "success"
+                      ? "border-accent/50 bg-accent/12 text-fg"
+                      : "border-[#F28B82]/40 bg-[#F28B82]/10 text-fg"
+                  }`}
                 >
                   {status.type === "success" ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -283,7 +372,7 @@ export function Contact() {
                 </div>
               ) : null}
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="submit"
                   disabled={submitting}
@@ -302,6 +391,9 @@ export function Contact() {
                   )}
                 </button>
               </div>
+              <p className="mt-3 text-center font-mono text-[11px] text-fg-subtle sm:text-left">
+                {SITE.responsePromise} · {SITE.openingHours}
+              </p>
             </form>
           </div>
         </div>

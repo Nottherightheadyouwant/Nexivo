@@ -3,9 +3,9 @@ import { AuditTool } from "@/components/sections/AuditTool";
 import { SITE } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Free Website Speed & SEO Audit",
+  title: "Free Homepage Sample & Website Speed Check",
   description:
-    "Run a free Google PageSpeed Insights audit on your website for mobile or desktop — performance, accessibility, SEO, and Core Web Vitals.",
+    "No website yet? Get a free homepage sample on WhatsApp. Already have a site? Run a free loading speed and Google SEO check.",
   alternates: { canonical: `${SITE.url}/audit` },
 };
 

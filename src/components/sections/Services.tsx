@@ -57,7 +57,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div
         aria-hidden="true"
@@ -138,11 +138,18 @@ export function Services() {
                             </p>
 
                             {service.priceLabel ? (
-                              <span
-                                className={`mt-3 inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.06em] uppercase tabular-nums ${theme.priceClass}`}
-                              >
-                                {service.priceLabel}
-                              </span>
+                              <div className="mt-3 flex flex-wrap items-center gap-2 font-mono tabular-nums">
+                                <span
+                                  className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.06em] uppercase ${theme.priceClass}`}
+                                >
+                                  {service.priceLabel}
+                                </span>
+                                {service.listPriceLabel ? (
+                                  <span className="text-[11px] text-fg-subtle line-through">
+                                    {service.listPriceLabel}
+                                  </span>
+                                ) : null}
+                              </div>
                             ) : null}
                           </div>
                         </div>

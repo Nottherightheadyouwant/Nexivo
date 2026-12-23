@@ -141,7 +141,7 @@ export function JourneySection() {
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg"
     >
       {/* Header */}
       <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-20 md:px-8 md:pb-12 md:pt-28 lg:px-12">

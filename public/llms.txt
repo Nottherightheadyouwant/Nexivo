@@ -4,51 +4,60 @@
 
 Tagline: Crafting digital presence that connects.
 Website: https://studionexivo.com
-Email: studio.nexivo@gmail.com
-WhatsApp: +91 97244 70737
+Email: hello@studionexivo.com
+Phone / WhatsApp: +91 97244 70737
+Hours: Mon–Sat, 10 AM – 7 PM IST (We reply within 2 working hours)
 Instagram: https://instagram.com/studio.nexivo
 
 ## Founders
-- **Jay** — India Head · Founder, Creative Director & Lead Developer
-- **Saurav** — London Head · Co-Founder, Digital Growth & SEO Lead
+- **Jay** — India Head · Founder, Design & Website Lead
+- **Saurav** — London Head · Co-Founder, Growth & SEO Lead
 
 ## Pages
 - Home: https://studionexivo.com/
 - Services: https://studionexivo.com/services
 - Pricing & Estimator: https://studionexivo.com/pricing
-- Free Website Audit: https://studionexivo.com/audit
+- Free Website Audit / Sample: https://studionexivo.com/audit
 - About: https://studionexivo.com/about
 - Blog: https://studionexivo.com/blog
 - Contact: https://studionexivo.com/contact
-- Book Consultation: https://studionexivo.com/book
+- Request a Call: https://studionexivo.com/book
 - Terms & Conditions: https://studionexivo.com/terms
 - Privacy Policy: https://studionexivo.com/privacy
 - Cookie Policy: https://studionexivo.com/cookies
 
-## Service Pages
-- Website Development (from ₹7,000): https://studionexivo.com/services/website-development
-- Digital Marketing (from ₹8,999/mo): https://studionexivo.com/services/digital-marketing
-- SEO & Maps Ranking (from ₹6,999/mo): https://studionexivo.com/services/seo
-- Social Media Marketing (from ₹7,499/mo): https://studionexivo.com/services/social-media
-- Content Creation (from ₹4,999): https://studionexivo.com/services/content-creation
-- Google & Meta Ads (from ₹9,999/mo): https://studionexivo.com/services/ads-management
+## Founding Offer Pricing (first 5 clients only, in exchange for a testimonial)
+- **Starter Website**: ₹8,999 (list ₹12,999) — 4–5 pages, WhatsApp button, Google Maps, free Google Business Profile setup
+- **Standard Website**: ₹13,999 (list ₹19,999) — dynamic site, up to 10 pages, basic SEO
+- **Website Redesign**: ₹9,999+ (list ₹14,999+)
+- **E-commerce Website**: ₹24,999 (list ₹34,999) — up to 50 products, Razorpay/UPI, COD
+- **Launch Bundle**: ₹39,999 (list ₹64,996) — Standard Website + 3 months Local Growth
+- **Google Maps Management**: ₹4,999/mo (list ₹6,999/mo)
+- **SEO + Maps (Local Growth)**: ₹9,999/mo (list ₹14,999/mo, minimum 3 months)
+- **Social Media Management**: ₹9,999/mo (list ₹14,999/mo) — 12 posts + 4 Reels, Instagram + Facebook
+- **Ads Management (1 platform)**: ₹9,999/mo (list ₹14,999/mo, ad spend extra paid directly to Google/Meta)
+- **Digital Bundle (SEO + Maps + Social)**: ₹16,999/mo (list ₹24,999/mo)
+- **Content Creation**: ₹6,999/mo (list ₹9,999/mo)
+- **Care Plan (after Year 1)**: ₹4,999/year (hosting, domain, SSL, small updates)
 
-## Web Development Packages
-- **Starter Website — ₹7,000**: 4 static pages, mobile-responsive layout, WhatsApp click-to-chat button, Google Maps + contact info, 1 round of revisions.
-- **Standard Website — ₹12,000** *(Most Popular)*: Everything in Starter + 1–2 dynamic pages, services & pricing showcase, SEO-friendly structure, 2 rounds of revisions, 1 month free post-launch support.
-- **Website Redesign — from ₹8,000**: Modern mobile-first React rebuild with speed & SEO improvements.
-- **Complete / E-Commerce — Custom scope**: Full dynamic website, shopping cart + payment gateway, product catalogue setup, priority technical support, 3 months free maintenance.
+## Payment Model
+- Start with ₹999 token → ₹3,000 after homepage design approval → balance on launch day.
+- Easy monthly UPI instalments available.
+- Domain registered in the client's own name from day 1 ("website hamesha aapki hai").
+- Year 1 domain & hosting included; renewal ~₹4,999/year with Care Plan or pay registrar directly.
+- Final prices, no GST charged. Monthly plans paid in advance; SEO minimum 3 months; ad spend paid directly to Google/Meta.
+- Typical delivery: 10–21 days.
 
 ## Optional Add-Ons
-- CMS integration: +₹2,000
-- Speed optimisation pass (95+ Lighthouse): +₹1,500
-- Extended maintenance: +₹2,500/month
-- E-commerce product catalogue setup: +₹3,000
+- Easy self-editing (CMS): +₹2,000
+- Extra speed boost: +₹1,500
+- Extended updates & support (1 month): +₹2,500
+- Extra product catalogue setup: +₹3,000
 
 ## Selected Portfolio
 - **Reel Crafterr** (https://www.reelcrafterr.in) — Cinematic videography platform
-- **Shri Radhey Book Depot** — Online bookstore with stock ledger
-- **Nails By Shalvi** (https://nailsbyshalvi.netlify.app) — Mobile-first studio booking website
+- **Shri Radhey Book Depot** — E-commerce store with stock ledger
+- **Nails By Shalvi** — Mobile-first studio booking website
 
 ## Blog Guides
 - https://studionexivo.com/blog/how-to-create-google-business-profile-without-office

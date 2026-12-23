@@ -31,9 +31,9 @@ export function MobileDock() {
           : "pointer-events-none translate-y-16 opacity-0"
       }`}
     >
-      <div className="flex w-full max-w-[340px] items-center gap-2 rounded-full border border-line-strong bg-bg/92 p-1.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+      <div className="flex w-full max-w-[340px] items-center gap-2 rounded-full border border-line-strong bg-[#070709] p-1.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)]">
         <Link
-          href="/#estimator"
+          href="/pricing#estimate"
           onClick={() => trackEvent("estimate_click", { source: "mobile_dock" })}
           className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-surface-elevated px-4 font-mono text-[11px] font-bold tracking-[0.06em] text-fg uppercase"
         >

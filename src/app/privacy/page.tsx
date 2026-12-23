@@ -35,10 +35,10 @@ export default function PrivacyPage() {
       <section>
         <h2>2. Free website audit requests</h2>
         <p>
-          When you run the PageSpeed audit tool, the public website URL you
-          enter is forwarded to <strong>Google PageSpeed Insights</strong> to
-          retrieve Lighthouse scores and Core Web Vitals. We do not store your
-          audited URLs in a database.
+          When you run the speed check tool, the public website URL you enter is
+          forwarded to <strong>Google PageSpeed Insights</strong> to retrieve
+          loading speed and SEO scores. We do not store your audited URLs in a
+          database.
         </p>
       </section>
 

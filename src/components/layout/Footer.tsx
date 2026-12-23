@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Instagram, Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { NAV_LINKS, SITE, HERO } from "@/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-x-clip border-t border-line bg-[#050507] pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] pt-16 text-fg md:pb-10 md:pt-20"
+      className="relative overflow-x-clip border-t border-line bg-[#050507] pb-[max(7.5rem,calc(env(safe-area-inset-bottom)+6.5rem))] pt-16 text-fg md:pb-10 md:pt-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12 md:pb-16">
@@ -57,8 +57,19 @@ export function Footer() {
             <p className="mt-3 max-w-[26ch] font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.03em] text-fg md:text-3xl">
               {SITE.tagline}
             </p>
-            <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-fg-subtle uppercase">
-              {SITE.location.city}, {SITE.location.country} · 1:1 with the founders
+            <p className="mt-3 flex items-start gap-2 font-mono text-[11px] leading-[1.55] tracking-[0.05em] text-fg-subtle uppercase">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+              <span>
+                {SITE.location.streetAddress
+                  ? `${SITE.location.streetAddress}, `
+                  : ""}
+                {SITE.location.city}, {SITE.location.region}
+                {SITE.location.postalCode ? ` ${SITE.location.postalCode}` : ""},{" "}
+                {SITE.location.country}
+              </span>
+            </p>
+            <p className="mt-2 font-mono text-[11px] tracking-[0.05em] text-fg-subtle">
+              {SITE.openingHours} · {SITE.responsePromise}
             </p>
           </div>
 
@@ -91,7 +102,7 @@ export function Footer() {
                     href="/book"
                     className="inline-flex items-center gap-1 text-cobalt-text transition-colors hover:text-accent"
                   >
-                    Book call
+                    Request a call
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </li>
@@ -103,6 +114,15 @@ export function Footer() {
                 Connect
               </p>
               <ul className="mt-4 space-y-2.5 text-[14px] text-fg-muted">
+                <li>
+                  <a
+                    href={SITE.contact.phoneHref}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent tabular-nums"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {SITE.contact.whatsappDisplay}
+                  </a>
+                </li>
                 <li>
                   <a
                     href={waUrl}
@@ -118,10 +138,10 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${SITE.contact.email}`}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-text"
+                    className="inline-flex items-center gap-2 break-all transition-colors hover:text-cobalt-text"
                   >
-                    <Mail className="h-3.5 w-3.5 text-cobalt-text" aria-hidden="true" />
-                    Email
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-cobalt-text" aria-hidden="true" />
+                    {SITE.contact.email}
                   </a>
                 </li>
                 <li>
@@ -135,6 +155,32 @@ export function Footer() {
                     {SITE.contact.instagramHandle}
                   </a>
                 </li>
+                {SITE.contact.googleBusinessUrl ? (
+                  <li>
+                    <a
+                      href={SITE.contact.googleBusinessUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      Google Business Profile
+                    </a>
+                  </li>
+                ) : null}
+                {SITE.contact.linkedinUrl ? (
+                  <li>
+                    <a
+                      href={SITE.contact.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-text"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5 text-cobalt-text" aria-hidden="true" />
+                      LinkedIn
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
 

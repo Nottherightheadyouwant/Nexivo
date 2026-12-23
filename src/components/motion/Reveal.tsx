@@ -26,17 +26,17 @@ export function Reveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y },
+        { opacity: 0.9, y: Math.min(y, 14) },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          delay,
-          ease: "power3.out",
+          duration: 0.35,
+          delay: Math.min(delay, 0.12),
+          ease: "power2.out",
           clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 94%",
             once: true,
           },
         }

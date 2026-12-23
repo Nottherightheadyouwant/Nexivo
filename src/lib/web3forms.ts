@@ -16,7 +16,7 @@ export type FormResult =
   | { ok: false; missingKey?: boolean; error: string };
 
 /**
- * Shared Web3Forms submit helper posting to studio.nexivo@gmail.com.
+ * Shared Web3Forms submit helper posting to hello@studionexivo.com.
  * Requires NEXT_PUBLIC_WEB3FORMS_KEY in .env.local (TODO).
  */
 export async function submitWeb3Form(payload: FormPayload): Promise<FormResult> {
@@ -29,8 +29,7 @@ export async function submitWeb3Form(payload: FormPayload): Promise<FormResult> 
     return {
       ok: false,
       missingKey: true,
-      error:
-        "Form key isn't connected yet. Please tap WhatsApp or email studio.nexivo@gmail.com directly.",
+      error: `Form key isn't connected yet. Please tap WhatsApp or email ${SITE.contact.email} directly.`,
     };
   }
 

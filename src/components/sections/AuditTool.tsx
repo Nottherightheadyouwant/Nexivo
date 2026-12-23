@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Gauge, Loader2, MessageCircle, Search } from "lucide-react";
+import { ArrowUpRight, Gauge, Loader2, MessageCircle, Search, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { CountUp } from "@/components/ui/CountUp";
-import { Reveal } from "@/components/motion/Reveal";
 
 type AuditResult = {
   url: string;
@@ -57,7 +56,7 @@ function ScoreRing({ label, score }: { label: string; score: number | null }) {
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold text-fg">
-          {score === null ? "—" : <CountUp value={score} duration={650} />}
+          {score === null ? "—" : <CountUp value={score} duration={500} />}
         </div>
       </div>
       <span className="mt-2 font-mono text-[10px] font-bold tracking-[0.07em] text-fg-muted uppercase">
@@ -78,7 +77,7 @@ export function AuditTool() {
     e.preventDefault();
     const cleaned = urlInput.trim();
     if (!cleaned) {
-      setError("Paste a website URL to run the free PageSpeed check.");
+      setError("Paste a website URL to run the free speed check.");
       return;
     }
 
@@ -92,28 +91,32 @@ export function AuditTool() {
       );
       const data = (await res.json()) as AuditResult & { error?: string };
       if (!res.ok) {
-        setError(data.error || "Could not run the audit right now.");
+        setError(data.error || "Could not run the check right now.");
       } else {
         setResult(data);
       }
     } catch {
-      setError("Network issue while running the audit. Please try again.");
+      setError("Network issue while running the check. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  const sampleWaUrl = buildWhatsAppUrl(
+    "Hi Studio Nexivo, I don't have a website yet. Could I get a free homepage sample?"
+  );
+
   const fixWaUrl = buildWhatsAppUrl(
     result
-      ? `Hi Studio Nexivo, I ran the free audit on ${result.url} (${result.strategy}): Performance ${result.scores.performance ?? "—"}, SEO ${result.scores.seo ?? "—"}. Can we improve it?`
-      : "Hi Studio Nexivo, I'd like a free website speed & SEO audit for my site."
+      ? `Hi Studio Nexivo, I checked ${result.url} (${result.strategy}): Speed ${result.scores.performance ?? "—"}, Google SEO ${result.scores.seo ?? "—"}. Can you help make it faster and bring more calls?`
+      : "Hi Studio Nexivo, I'd like help making my current website faster."
   );
 
   return (
     <section
       id="audit"
       aria-labelledby="audit-heading"
-      className="relative overflow-x-clip border-t border-line bg-surface/60 py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-surface/60 py-20 md:py-28"
     >
       <div
         aria-hidden="true"
@@ -121,25 +124,52 @@ export function AuditTool() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1040px] px-5 md:px-8 lg:px-12">
-        <Reveal className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent-sky/40 bg-accent-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
-            <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
-            07 / Free PageSpeed Audit
+        {/* PRIMARY: No website? Get a free homepage sample */}
+        <div className="rounded-[26px] border-2 border-accent/60 bg-bg p-6 text-center shadow-[0_20px_60px_-25px_rgba(95,219,174,0.35)] md:p-10">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-accent/12 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-accent uppercase">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            07 / Free Homepage Sample
           </span>
           <h2
             id="audit-heading"
-            className="mx-auto mt-4 max-w-[16ch] font-display text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
+            className="mx-auto mt-4 max-w-[18ch] font-display text-[clamp(2rem,4.8vw,3.5rem)] font-extrabold leading-[1.0] tracking-[-0.04em] text-fg uppercase"
           >
-            How fast is your{" "}
-            <span className="text-accent">current site?</span>
+            No website?{" "}
+            <span className="text-accent">Get a free homepage sample.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-[52ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
-            Drop your URL for a live Google PageSpeed snapshot — performance,
-            accessibility, SEO, and Core Web Vitals.
+            Message us your business name and what you sell. We&apos;ll reply
+            within 2 working hours and share a homepage preview before you
+            commit — start later with just a ₹999 token.
           </p>
-        </Reveal>
 
-        <div className="mt-10 rounded-[26px] border border-line-strong bg-bg p-5 shadow-2xl md:p-7">
+          <a
+            href={sampleWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { source: "free_sample_cta" })}
+            className="mt-7 inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-accent px-8 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-transform hover:scale-[1.02] hover:bg-fg active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Get free homepage sample on WhatsApp
+          </a>
+        </div>
+
+        {/* SECONDARY: Already have a website? Free PageSpeed check */}
+        <div className="mt-8 rounded-[26px] border border-line-strong bg-bg p-5 shadow-2xl md:p-7">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
+                <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
+                Already have a website? Free speed check
+              </p>
+              <p className="mt-1 text-[14px] text-fg-muted">
+                See how fast your site opens on phones and how easy it is for
+                customers to find on Google.
+              </p>
+            </div>
+          </div>
+
           <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3 sm:flex-row">
             <label htmlFor="audit-url" className="sr-only">
               Website URL
@@ -162,7 +192,7 @@ export function AuditTool() {
 
             <div className="flex flex-wrap gap-2 sm:flex-nowrap">
               <select
-                aria-label="Audit device strategy"
+                aria-label="Check device type"
                 value={strategy}
                 onChange={(e) =>
                   setStrategy(e.target.value === "desktop" ? "desktop" : "mobile")
@@ -176,16 +206,16 @@ export function AuditTool() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg disabled:cursor-wait disabled:opacity-75 sm:h-13 sm:flex-none"
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-fg/25 bg-surface-elevated px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-fg uppercase transition-colors hover:border-accent hover:bg-accent hover:text-bg disabled:cursor-wait disabled:opacity-75 sm:h-13 sm:flex-none"
               >
                 {loading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    Scanning
+                    Checking
                   </>
                 ) : (
                   <>
-                    Run audit
+                    Check speed
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </>
                 )}
@@ -196,10 +226,10 @@ export function AuditTool() {
           {loading ? (
             <div className="mt-6 rounded-[18px] border border-line bg-surface/60 p-5 text-center">
               <p className="font-mono text-[12px] tracking-[0.06em] text-cobalt-text uppercase">
-                Running live Google Lighthouse check ({strategy})…
+                Checking your site speed ({strategy})…
               </p>
               <p className="mt-1 text-[13px] text-fg-muted">
-                Usually takes 10–25 seconds depending on the site&apos;s speed.
+                Usually takes 10–25 seconds.
               </p>
             </div>
           ) : null}
@@ -232,40 +262,20 @@ export function AuditTool() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <ScoreRing label="Performance" score={result.scores.performance} />
-                <ScoreRing label="Accessibility" score={result.scores.accessibility} />
-                <ScoreRing label="SEO" score={result.scores.seo} />
-                <ScoreRing label="Best Practices" score={result.scores.bestPractices} />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { label: "LCP", value: result.metrics.lcp },
-                  { label: "FCP", value: result.metrics.fcp },
-                  { label: "CLS", value: result.metrics.cls },
-                  { label: "TBT", value: result.metrics.tbt },
-                ].map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-[14px] border border-line bg-surface/80 px-4 py-3"
-                  >
-                    <p className="font-mono text-[10px] tracking-[0.07em] text-fg-subtle uppercase">
-                      {metric.label}
-                    </p>
-                    <p className="mt-1 font-display text-lg font-bold text-fg tabular-nums">
-                      {metric.value}
-                    </p>
-                  </div>
-                ))}
+                <ScoreRing label="Loading speed" score={result.scores.performance} />
+                <ScoreRing label="Ease of use" score={result.scores.accessibility} />
+                <ScoreRing label="Google SEO" score={result.scores.seo} />
+                <ScoreRing label="Reliability" score={result.scores.bestPractices} />
               </div>
 
               <div className="flex flex-col items-start justify-between gap-4 rounded-[18px] border border-accent/45 bg-accent/10 p-5 sm:flex-row sm:items-center">
                 <div>
                   <p className="font-display text-lg font-extrabold text-fg">
-                    Want a faster, higher-converting score?
+                    Want faster loading and more calls?
                   </p>
                   <p className="text-[14px] text-fg-muted">
-                    Speed optimisation starts at +₹1,500, redesigns from ₹7,000.
+                    Extra speed boost is +₹1,500. Full redesigns start at ₹9,999+
+                    (list ₹14,999+).
                   </p>
                 </div>
                 <a

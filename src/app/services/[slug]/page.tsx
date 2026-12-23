@@ -132,14 +132,30 @@ export default async function ServiceDetailPage({
                 ))}
               </ul>
             </div>
+
+            {service.underTheHood && service.underTheHood.length > 0 ? (
+              <details className="mt-5 rounded-[18px] border border-line bg-surface/55 p-5 text-[14px] text-fg-muted">
+                <summary className="cursor-pointer font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
+                  Under the hood (technical details)
+                </summary>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5">
+                  {service.underTheHood.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </div>
 
           <div className="lg:col-span-5">
             <div className="sticky top-24 rounded-[22px] border-2 border-bg bg-fg p-5 text-bg shadow-[5px_5px_0_#3D5AFF] sm:rounded-[24px] sm:p-6 sm:shadow-[10px_10px_0_#3D5AFF] md:p-8">
               <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-bg/65 uppercase">
-                Starting investment
+                Founding price
               </p>
-              <p className="mt-2 font-display text-4xl font-extrabold tracking-[-0.04em] tabular-nums">
+              <p className="mt-1 font-mono text-[13px] text-bg/55 line-through tabular-nums">
+                List {service.listPriceLabel}
+              </p>
+              <p className="mt-1 font-display text-4xl font-extrabold tracking-[-0.04em] tabular-nums">
                 {service.priceLabel}
               </p>
               <p className="mt-1 font-mono text-[11px] font-bold text-accent-sky uppercase">
@@ -168,7 +184,7 @@ export default async function ServiceDetailPage({
                   {service.ctaLabel}
                 </a>
                 <Link
-                  href="/pricing#estimator"
+                  href="/pricing#estimate"
                   className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-bg/25 px-5 font-mono text-[11px] font-bold tracking-[0.07em] text-bg uppercase hover:bg-bg/10"
                 >
                   Open full estimator

@@ -19,16 +19,14 @@ export default function CookiesPage() {
         <h2>1. What we store in your browser</h2>
         <ul>
           <li>
-            <strong>Intro animation flag (`sessionStorage`):</strong> When you
-            first open the site, a temporary key (<code>nexivo_intro_seen_v1</code>)
-            is saved for that browser tab session only so the logo intro does
-            not replay every time you navigate back to the home page. It is
-            automatically cleared when you close the tab.
-          </li>
-          <li>
             <strong>No advertising or login cookies:</strong> {SITE.name} does
             not set user-authentication cookies, shopping-cart tracking cookies,
             or third-party retargeting cookies on this website.
+          </li>
+          <li>
+            <strong>Minimal functional storage:</strong> Your browser only keeps
+            temporary state needed while you interact with the estimate planner
+            or forms.
           </li>
         </ul>
       </section>

@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
             Web Design &amp; SEO Agency in Ahmedabad
           </div>
           <div style={{ fontSize: 28, color: "#B1B0BE", maxWidth: 880 }}>
-            Fast React websites from ₹7,000 · SEO · Google &amp; Meta Ads · 1:1 with the founders
+            Websites from ₹8,999 · Start with ₹999 token · SEO · Google &amp; Meta Ads
           </div>
         </div>
 
