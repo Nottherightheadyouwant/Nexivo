@@ -47,10 +47,6 @@ export default function CookiesPage() {
                 banner.
               </li>
               <li>
-                <strong>Intro animation</strong> (<code>nexivo_intro_seen_v1</code>, session storage): stops the opening animation
-                replaying on every page. It is deleted when you close the tab.
-              </li>
-              <li>
                 <strong>Blog admin sign-in</strong> (<code>nexivo_admin</code> cookie): only set for the two founders when they sign in
                 to edit the blog.
               </li>

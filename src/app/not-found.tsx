@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageShell } from "@/components/pages/PageParts";
+
+export const metadata: Metadata = {
+  title: "Page Not Found (404)",
+  description: "This page does not exist. Find our services, pricing and contact details instead.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

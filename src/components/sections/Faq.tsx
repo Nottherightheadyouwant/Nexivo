@@ -12,7 +12,7 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <script
         type="application/ld+json"

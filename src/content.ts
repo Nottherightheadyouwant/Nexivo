@@ -1,7 +1,21 @@
+import type { EstimatorAddOn, EstimatorPackage } from "@/lib/estimator";
+
 /**
  * Single source of truth for Studio Nexivo business facts, packages, pricing, and copy.
- * Prices, packages, quotes, and URLs synced with studionexivo.com.
+ * Unknown real-world details are marked TODO and kept out of public UI text.
  */
+
+export const FOUNDING_OFFER_BADGE =
+  "Founding offer — first 5 clients only, in exchange for a testimonial";
+
+export const DELIVERY_WINDOW = {
+  minDays: 10,
+  maxDays: 21,
+  short: "10–21 days",
+  label: "10–21 days typical delivery",
+} as const;
+
+export const RESPONSE_PROMISE = "We reply within 2 working hours";
 
 export const SITE = {
   name: "Studio Nexivo",
@@ -10,43 +24,111 @@ export const SITE = {
   seoTitle: "Studio Nexivo | Web Design & SEO Agency in Ahmedabad",
   tagline: "Crafting digital presence that connects.",
   description:
-    "Web design, SEO and Google & Meta Ads studio in Ahmedabad, India and the UK. Fast websites from ₹7,000, built 1:1 with the founders.",
+    "Studio Nexivo is a web design, SEO, Google & Meta Ads, and digital marketing agency in Ahmedabad, India — serving growing businesses across India and the UK. Websites from ₹8,999, start with ₹999 token, direct 1:1 with the founders.",
   location: {
     city: "Ahmedabad",
     region: "Gujarat",
     country: "India",
     countryCode: "IN",
-    // TODO: Jay to confirm exact street address / postal code if desired for LocalBusiness JSON-LD
+    // Add the full street address and PIN code here and it appears in the footer, /contact and schema
     streetAddress: "",
     postalCode: "",
   },
-  openingHours: "Mo-Sa 10:00-19:00" as string,
+  // Opening hours shown on /contact and LocalBusiness schema
+  openingHours: "Mon–Sat, 10 AM – 7 PM IST",
   hoursDisplay: "Monday to Saturday, 10 AM to 7 PM IST",
   locationDisplay: "Ahmedabad, India & the UK",
-  // Same Google Search Console verification as the old site, so verification is never lost
+  // Google Search Console verification: never remove, or the property loses access
   googleSiteVerification: "hlSMwYjssYtebRyNofidgcSSmDvGKe9-UN9i2HJmigk",
-  // Google Tag Manager container from the old site. GA4 (G-0CZB6VMWHG) fires inside it,
-  // so it is NOT loaded separately here (the old site loaded it twice and double-counted).
+  // Google Tag Manager container. GA4 (G-0CZB6VMWHG) fires inside it, so it is NOT loaded separately.
   gtmId: "GTM-N64DNR9D",
   productionHosts: ["studionexivo.com", "www.studionexivo.com"],
-  // Google Sheet that collects enquiries (same Apps Script web app as the old site)
+  // Google Sheet that collects enquiries (Apps Script web app)
   leadSheetUrl:
     process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ||
     "https://script.google.com/macros/s/AKfycbzZe-yxYcEQs7yfglDP50Xt39cOEsidILQQXJhwzr_vy4SgNJvBbR76_QAUQPFG7EOOlA/exec",
+  openingHoursSchema: "Mo-Sa 10:00-19:00",
+  responsePromise: RESPONSE_PROMISE,
   contact: {
     whatsappDisplay: "+91 97244 70737",
     whatsappNumber: "919724470737",
-    email: "studio.nexivo@gmail.com",
+    phoneHref: "tel:+919724470737",
+    email: "hello@studionexivo.com",
     instagramHandle: "@studio.nexivo",
     instagramUrl: "https://instagram.com/studio.nexivo",
+    // TODO: Jay to add verified Google Business Profile URL & review link
+    googleBusinessUrl: "" as string,
+    googleReviewUrl: "" as string,
+    // TODO: Jay to add verified LinkedIn company/profile URL
+    linkedinUrl: "" as string,
+  },
+  proof: {
+    // Matches the three projects in WORK below. Update both together.
+    projectsLaunched: "3" as string,
+    projectsNote: "Client projects, all shown in our work section",
+    // TODO: Jay to confirm real Google rating & review count once GBP reviews exist
+    googleRating: "" as string,
+    googleReviewCount: "" as string,
   },
   logoPath: "/images/logo.png",
-  // Web3Forms access key: emails every enquiry to studio.nexivo@gmail.com.
+  // Web3Forms access key: emails every enquiry to the founders' inbox registered with Web3Forms.
   // Public by design (it ships in the page code and can only deliver to that inbox).
   web3FormsKey:
     process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "f69b756f-58c0-4a18-99ee-67135cd61299",
   // TODO: Jay to choose privacy-friendly analytics provider (vercel | plausible | umami | none)
   analyticsProvider: "none" as "vercel" | "plausible" | "umami" | "none",
+} as const;
+
+export const PAYMENT_MODEL = {
+  eyebrow: "Simple Payment Plan",
+  headline: "Low risk to start. Full ownership from day one.",
+  badge: FOUNDING_OFFER_BADGE,
+  milestones: [
+    {
+      step: "01",
+      amount: "₹999",
+      label: "Token to start",
+      detail: "Lock your founding slot and kick off your homepage design.",
+    },
+    {
+      step: "02",
+      amount: "₹3,000",
+      label: "After design approval",
+      detail: "Paid only after you see and love your homepage design.",
+    },
+    {
+      step: "03",
+      amount: "Balance",
+      label: "On launch day",
+      detail: "Paid only when your finished website goes live.",
+    },
+  ],
+  highlights: [
+    {
+      title: "Easy monthly UPI instalments",
+      detail: "Spread your website cost in simple monthly payments via UPI.",
+    },
+    {
+      title: "Website hamesha aapki hai",
+      detail:
+        "Domain registered in your own name from day 1 — you own everything 100%.",
+    },
+    {
+      title: "Year 1 domain & hosting included",
+      detail:
+        "First year is covered. After year 1, renew at ~₹4,999/year with our Care Plan or pay the registrar directly.",
+    },
+    {
+      title: "Final prices — no GST charged",
+      detail:
+        "Monthly plans are paid in advance. SEO requires a 3-month minimum. Ad spend is paid directly by you to Google or Meta.",
+    },
+  ],
+  carePlan: {
+    name: "Care Plan (after Year 1)",
+    priceLabel: "₹4,999/year",
+    detail: "Hosting, domain renewal, SSL security, and small text/image updates.",
+  },
 } as const;
 
 export const NAV_LINKS = [
@@ -59,27 +141,28 @@ export const NAV_LINKS = [
 
 /** Services dropdown in the header (desktop) and the services list in the phone menu. */
 export const NAV_SERVICES = [
-  { label: "Website Development", href: "/services/website-development", blurb: "Fast, mobile-first business sites and stores", price: "From ₹7,000" },
-  { label: "SEO & Google Maps", href: "/services/seo", blurb: "Get found in Google search and Maps near you", price: "From ₹6,999/mo" },
-  { label: "Google & Meta Ads", href: "/services/ads-management", blurb: "Paid campaigns that bring in enquiries", price: "From ₹9,999/mo" },
-  { label: "Social Media Marketing", href: "/services/social-media", blurb: "Instagram and Facebook posts, reels and grids", price: "From ₹7,499/mo" },
-  { label: "Digital Marketing", href: "/services/digital-marketing", blurb: "Strategy, funnels and conversion improvements", price: "From ₹8,999/mo" },
-  { label: "Content Creation", href: "/services/content-creation", blurb: "Website copy, ad banners and video scripts", price: "From ₹4,999" },
+  { label: "Website Development", href: "/services/website-development", blurb: "Fast, mobile-first business sites and stores", price: "From ₹8,999" },
+  { label: "SEO & Google Maps", href: "/services/seo", blurb: "Get found in Google search and Maps near you", price: "₹9,999/mo" },
+  { label: "Google & Meta Ads", href: "/services/ads-management", blurb: "Paid campaigns that bring in enquiries", price: "₹9,999/mo" },
+  { label: "Social Media Marketing", href: "/services/social-media", blurb: "12 posts and 4 Reels on Instagram and Facebook", price: "₹9,999/mo" },
+  { label: "Digital Bundle", href: "/services/digital-marketing", blurb: "SEO, Google Maps and social media in one plan", price: "₹16,999/mo" },
+  { label: "Content Creation", href: "/services/content-creation", blurb: "Website copy, ad banners and video scripts", price: "₹6,999/mo" },
 ] as const;
 
 export const HERO = {
-  eyebrow: "Ahmedabad, India & the UK — 1:1 with the founders",
+  eyebrow: "Ahmedabad, India — 1:1 with the founders",
   headlineLines: [
     "Websites that do the",
     "selling before you",
     "say a word.",
   ],
+  offerLine: "Websites from ₹8,999 — start with ₹999 token",
   support:
-    "Fast, custom React websites, SEO, and paid ads built directly with founders in India & the UK — tailored to grow real enquiries.",
-  primaryCta: "Get free estimate",
-  secondaryCta: "Chat on WhatsApp",
+    "Fast-loading websites, Google Maps ranking, and ads built directly with founders in India & the UK to bring you more calls and enquiries.",
+  primaryCta: "Chat on WhatsApp",
+  secondaryCta: "See pricing & estimate",
   whatsappMessage:
-    "Hi Studio Nexivo, I'd like to discuss a website or digital growth project.",
+    "Hi Studio Nexivo, I saw the founding offer (websites from ₹8,999, ₹999 token). I'd like to discuss a project.",
 } as const;
 
 export const PROOF_STRIP = [
@@ -106,24 +189,26 @@ export const SERVICE_GROUPS: {
     title: string;
     subtitle: string;
     priceLabel?: string;
+    listPriceLabel?: string;
     icon: "code" | "trending" | "target" | "search" | "share" | "pen";
     highlights?: string[];
   }[];
 }[] = [
   {
     key: "development",
-    label: "Development",
+    label: "Websites",
     items: [
       {
         id: "website-development",
         title: "Website Development",
-        subtitle: "Fast React & Vite builds",
-        priceLabel: "From ₹7,000",
+        subtitle: "Fast-loading sites built for more calls & enquiries",
+        listPriceLabel: "₹12,999",
+        priceLabel: "From ₹8,999",
         icon: "code",
         highlights: [
-          "Business sites",
-          "E-commerce stores",
-          "Redesigns from ₹8,000",
+          "Starter ₹8,999 + free Google profile",
+          "E-commerce ₹24,999",
+          "Redesigns ₹9,999+",
         ],
       },
     ],
@@ -134,43 +219,48 @@ export const SERVICE_GROUPS: {
     items: [
       {
         id: "digital-marketing",
-        title: "Digital Marketing",
-        subtitle: "Funnel strategy & revenue CRO",
-        priceLabel: "From ₹8,999/mo",
+        title: "Digital Bundle",
+        subtitle: "SEO + Maps + Social media in one plan",
+        listPriceLabel: "₹24,999/mo",
+        priceLabel: "₹16,999/mo",
         icon: "trending",
       },
       {
         id: "google-meta-ads",
-        title: "Google & Meta Ads",
-        subtitle: "Paid campaigns built for enquiries",
-        priceLabel: "From ₹9,999/mo",
+        title: "Ads Management",
+        subtitle: "1 platform (Google or Meta), ad spend extra",
+        listPriceLabel: "₹14,999/mo",
+        priceLabel: "₹9,999/mo",
         icon: "target",
       },
     ],
   },
   {
     key: "seo",
-    label: "SEO & Branding",
+    label: "SEO & Content",
     items: [
       {
         id: "seo-maps",
-        title: "SEO & Maps Ranking",
-        subtitle: "Local & national search visibility (~14d setup)",
-        priceLabel: "From ₹6,999/mo",
+        title: "SEO + Maps (Local Growth)",
+        subtitle: "Google Maps alone from ₹4,999/mo",
+        listPriceLabel: "₹14,999/mo",
+        priceLabel: "₹9,999/mo",
         icon: "search",
       },
       {
         id: "social-media-marketing",
-        title: "Social Media Marketing",
-        subtitle: "Instagram reels & grid management (~7d setup)",
-        priceLabel: "From ₹7,499/mo",
+        title: "Social Media",
+        subtitle: "12 posts + 4 Reels on Instagram & Facebook",
+        listPriceLabel: "₹14,999/mo",
+        priceLabel: "₹9,999/mo",
         icon: "share",
       },
       {
         id: "content-creation",
         title: "Content Creation",
-        subtitle: "High-converting copywriting & banners",
-        priceLabel: "From ₹4,999",
+        subtitle: "Ready-to-post graphics, captions & ad copy",
+        listPriceLabel: "₹9,999/mo",
+        priceLabel: "₹6,999/mo",
         icon: "pen",
       },
     ],
@@ -179,15 +269,15 @@ export const SERVICE_GROUPS: {
 
 export const SERVICES = {
   web: {
-    label: "Development",
+    label: "Websites",
     items: [
       {
         id: "website-development",
         title: "Website Development",
         summary:
-          "Fast React & Vite builds — business sites, e-commerce stores, and redesigns.",
+          "Fast-loading business sites, e-commerce stores, and redesigns built to bring more calls and enquiries.",
         tag: "01",
-        startingPrice: "From ₹7,000",
+        startingPrice: "From ₹8,999",
       },
     ] satisfies ServiceItem[],
   },
@@ -196,38 +286,38 @@ export const SERVICES = {
     items: [
       {
         id: "digital-marketing",
-        title: "Digital Marketing",
-        summary: "Funnel strategy & revenue CRO.",
+        title: "Digital Bundle (SEO + Maps + Social)",
+        summary: "Search ranking, Google Maps, and social media managed together.",
         tag: "02",
-        startingPrice: "From ₹8,999/mo",
+        startingPrice: "₹16,999/mo",
       },
       {
         id: "google-meta-ads",
-        title: "Google & Meta Ads",
-        summary: "Paid campaigns built for enquiries.",
+        title: "Ads Management",
+        summary: "Lead-focused campaigns on 1 platform (Google or Meta). Ad spend extra.",
         tag: "03",
-        startingPrice: "From ₹9,999/mo",
+        startingPrice: "₹9,999/mo",
       },
       {
         id: "seo-maps",
-        title: "SEO & Maps Ranking",
-        summary: "Local & national search visibility.",
+        title: "SEO + Maps (Local Growth)",
+        summary: "Show up when nearby customers search for your business.",
         tag: "04",
-        startingPrice: "From ₹6,999/mo",
+        startingPrice: "₹9,999/mo",
       },
       {
         id: "social-media-marketing",
-        title: "Social Media Marketing",
-        summary: "Instagram reels & grid management.",
+        title: "Social Media Management",
+        summary: "12 posts + 4 Reels every month across Instagram & Facebook.",
         tag: "05",
-        startingPrice: "From ₹7,499/mo",
+        startingPrice: "₹9,999/mo",
       },
       {
         id: "content-creation",
         title: "Content Creation",
-        summary: "High-converting copywriting & banners.",
+        summary: "Clear website copy, ad banners, and short-form video scripts.",
         tag: "06",
-        startingPrice: "From ₹4,999",
+        startingPrice: "₹6,999/mo",
       },
     ] satisfies ServiceItem[],
   },
@@ -236,11 +326,7 @@ export const SERVICES = {
 export const JOURNEY = {
   eyebrow: "How we work",
   title: "Six clear steps from first chat to steady growth.",
-  deliveryWindow: {
-    minDays: 10,
-    maxDays: 21,
-    label: "10 to 21 days typical delivery",
-  },
+  deliveryWindow: DELIVERY_WINDOW,
   steps: [
     {
       id: "talk",
@@ -258,8 +344,8 @@ export const JOURNEY = {
       index: "02",
       title: "Plan",
       lines: [
-        "Free estimate with your package and chosen add-ons.",
-        "We agree on scope, milestones, and a clear delivery date.",
+        "Pick your package, lock your spot with a ₹999 token.",
+        "We confirm scope, total price, and your launch date.",
       ],
       progress: 0.28,
       daysLabel: "Day 2–4",
@@ -269,8 +355,8 @@ export const JOURNEY = {
       index: "03",
       title: "Design",
       lines: [
-        "A visual direction shaped around your brand and logo.",
-        "Shared early for honest, 1:1 feedback before building.",
+        "Homepage design built around your brand — reviewed 1:1.",
+        "Pay ₹3,000 only after you approve the homepage design.",
       ],
       progress: 0.48,
       daysLabel: "Day 4–8",
@@ -280,8 +366,8 @@ export const JOURNEY = {
       index: "04",
       title: "Build",
       lines: [
-        "A fast React build, crafted mobile first for real phones.",
-        "CMS integration and speed optimisation added if chosen.",
+        "Fast-loading, mobile-first pages built for real Android phones.",
+        "Easy self-editing and extra speed boost added if chosen.",
       ],
       progress: 0.72,
       daysLabel: "Day 8–16",
@@ -291,8 +377,8 @@ export const JOURNEY = {
       index: "05",
       title: "Launch",
       lines: [
-        "Domain, hosting, SEO basics, and Google Maps listing set up.",
-        "A direct WhatsApp booking button ready from day one.",
+        "Domain registered in your name, hosting live, Google Maps set up.",
+        "Balance paid only on launch day — with WhatsApp ready to book.",
       ],
       progress: 0.9,
       daysLabel: "Day 16–21",
@@ -302,8 +388,8 @@ export const JOURNEY = {
       index: "06",
       title: "Grow",
       lines: [
-        "SEO, Google and Meta Ads, social, and content creation.",
-        "Extended maintenance included if you choose to keep us on.",
+        "SEO, Google Maps, social media, and ads to bring steady enquiries.",
+        "Optional Care Plan after year 1 at ₹4,999/year.",
       ],
       progress: 1,
       daysLabel: "Ongoing",
@@ -317,16 +403,16 @@ export const WORK = [
     name: "Reel Crafterr",
     category: "Cinematic videography platform",
     summary:
-      "A fast portfolio website for a videography studio, built to show their work and bring in shoot enquiries.",
+      "A fast-loading portfolio website built for a videography studio to showcase reels and turn visitors into shoot enquiries.",
     image: "/images/work/reel-crafterr.webp" as string,
     liveUrl: "https://www.reelcrafterr.in",
   },
   {
     slug: "shri-radhey-book-depot",
     name: "Shri Radhey Book Depot",
-    category: "Online store with stock ledger",
+    category: "E-commerce store with stock ledger",
     summary:
-      "An online bookstore catalogue paired with a stock ledger to keep inventory and retail orders organised.",
+      "Fast online bookstore catalogue paired with a stock ledger to keep inventory and retail orders organised.",
     image: "/images/work/shri-radhey-book-depot.webp" as string,
     // Private client system, no public link
     liveUrl: "" as string,
@@ -338,260 +424,355 @@ export const WORK = [
     summary:
       "A mobile-first booking website with direct WhatsApp slot booking built for a nail studio.",
     image: "/images/work/nails-by-shalvi.webp" as string,
-    liveUrl: "https://nailsbyshalvi.netlify.app",
+    // No public link until the site is on its own domain. Add that address here.
+    liveUrl: "" as string,
   },
 ] as const;
 
-export type EstimatorPackage = {
-  id: string;
-  name: string;
-  price: number;
-  priceLabel: string;
-  isMonthly?: boolean;
-  isCustom?: boolean;
-  popular?: boolean;
-  minDays: number;
-  maxDays: number;
-  bestFor: string;
-  description: string;
-  features: string[];
-};
-
-export const ESTIMATOR = {
-  // Exact packages & pricing from studionexivo.com
+export const ESTIMATOR: {
+  packages: EstimatorPackage[];
+  addOns: EstimatorAddOn[];
+  carePlan: { name: string; priceLabel: string; note: string };
+} = {
   packages: [
     {
       id: "starter",
       name: "Starter Website",
-      price: 7000,
-      priceLabel: "₹7,000",
+      kind: "website",
+      listPrice: 12999,
+      price: 8999,
+      listPriceLabel: "₹12,999",
+      priceLabel: "₹8,999",
+      badge: "Free Google profile setup",
       minDays: 10,
-      maxDays: 14,
+      maxDays: 21,
       bestFor: "Single shop or local business",
       description:
-        "4 static pages, mobile-responsive layout, WhatsApp click-to-chat button, Google Maps + contact info, and 1 revision round.",
+        "4–5 mobile-first pages, WhatsApp enquiry button, Google Maps setup, and free Google Business Profile setup.",
+      bonusNote: "Includes FREE Google Business Profile setup + Year 1 domain & hosting.",
       features: [
-        "4 static pages",
-        "Mobile-responsive layout",
-        "WhatsApp click-to-chat button",
+        "4–5 pages built for mobile phones",
+        "Direct WhatsApp chat button",
         "Google Maps + contact info",
-        "1 round of revisions",
+        "FREE Google Business Profile setup",
+        "Domain registered in your name",
+        "Year 1 domain & hosting included",
       ],
     },
     {
       id: "standard",
       name: "Standard Website",
-      price: 12000,
-      priceLabel: "₹12,000",
+      kind: "website",
+      listPrice: 19999,
+      price: 13999,
+      listPriceLabel: "₹19,999",
+      priceLabel: "₹13,999",
       popular: true,
-      minDays: 14,
+      minDays: 10,
       maxDays: 21,
-      bestFor: "Clinics, pharmacies & growing brands",
+      bestFor: "Clinics, services & growing brands",
       description:
-        "Everything in Starter + 1–2 dynamic pages, services & pricing showcase, SEO-friendly structure, 2 revisions, and 1 month free support.",
+        "Dynamic website up to 10 pages with basic SEO setup, clear services showcase, and WhatsApp lead capture.",
       features: [
-        "Everything in Starter",
-        "1–2 dynamic pages",
+        "Dynamic site, up to 10 pages",
+        "Basic SEO setup included",
         "Services & pricing showcase",
-        "SEO-friendly structure",
-        "2 rounds of revisions",
-        "1 month free post-launch support",
+        "Direct WhatsApp & call buttons",
+        "Domain registered in your name",
+        "Year 1 domain & hosting included",
+      ],
+    },
+    {
+      id: "launch-bundle",
+      name: "Launch Bundle",
+      kind: "bundle",
+      listPrice: 64996,
+      price: 39999,
+      listPriceLabel: "₹64,996",
+      priceLabel: "₹39,999",
+      highlight: true,
+      badge: "Best value · Save ₹24,997",
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Standard Website + 3 months Local Growth",
+      description:
+        "Our complete launch pack: Standard Website (up to 10 pages) plus 3 full months of SEO + Google Maps (Local Growth).",
+      features: [
+        "Standard Website (up to 10 pages)",
+        "3 months of SEO + Maps (Local Growth)",
+        "Basic SEO & Google Business Profile",
+        "Domain in your name + Year 1 hosting",
+        "Save ₹24,997 vs regular list price",
+        "Direct 1:1 founder support",
       ],
     },
     {
       id: "redesign",
       name: "Website Redesign",
-      price: 8000,
-      priceLabel: "From ₹8,000",
-      minDays: 10,
-      maxDays: 18,
-      bestFor: "Replacing slow or dated websites",
-      description:
-        "Modern React rebuild focused on speed, clear mobile UX, SEO basics, and stronger enquiries.",
-      features: [
-        "Modern mobile-first UI rebuild",
-        "Speed & Core Web Vitals pass",
-        "SEO-friendly structure",
-        "WhatsApp CTA integration",
-      ],
-    },
-    {
-      id: "complete-ecommerce",
-      name: "Complete / E-Commerce",
-      price: 0,
-      priceLabel: "Custom scope",
-      isCustom: true,
-      minDays: 14,
-      maxDays: 21,
-      bestFor: "Businesses ready to sell online",
-      description:
-        "Full dynamic website, shopping cart + payment gateway integration, product catalogue setup, priority support, and 3 months free maintenance.",
-      features: [
-        "Everything in Standard",
-        "Full dynamic website",
-        "Shopping cart + payment gateway",
-        "Product catalogue setup",
-        "Priority technical support",
-        "3 months free maintenance",
-      ],
-    },
-    {
-      id: "seo-boost",
-      name: "SEO & Maps Ranking",
-      price: 6999,
-      priceLabel: "₹6,999/mo",
-      isMonthly: true,
-      minDays: 14,
-      maxDays: 14,
-      bestFor: "Local & national search visibility",
-      description:
-        "Google Business Profile optimisation and local \"near me\" + organic search SEO (~14-day setup).",
-      features: [
-        "Google Business Profile & Maps",
-        "Local & national SEO setup",
-        "On-page keyword structure",
-        "~14-day initial setup",
-      ],
-    },
-    {
-      id: "digital-marketing",
-      name: "Digital Marketing",
-      price: 8999,
-      priceLabel: "₹8,999/mo",
-      isMonthly: true,
-      minDays: 7,
-      maxDays: 14,
-      bestFor: "Funnels & conversion growth",
-      description:
-        "Sales funnel strategy, conversion rate optimisation (CRO), and automated lead triggers.",
-      features: [
-        "Funnel & conversion strategy",
-        "Revenue CRO recommendations",
-        "Lead capture optimisation",
-      ],
-    },
-    {
-      id: "google-meta-ads",
-      name: "Google & Meta Ads",
+      kind: "website",
+      listPrice: 14999,
       price: 9999,
+      listPriceLabel: "₹14,999+",
+      priceLabel: "₹9,999+",
+      isPlus: true,
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Upgrading slow or outdated websites",
+      description:
+        "Fresh, fast-loading redesign focused on clearer messaging, easier phone navigation, and more calls/enquiries.",
+      features: [
+        "Modern mobile-first redesign",
+        "Faster loading on 4G/5G phones",
+        "Basic SEO & clean page layout",
+        "Direct WhatsApp & tap-to-call CTAs",
+      ],
+    },
+    {
+      id: "ecommerce",
+      name: "E-commerce Website",
+      kind: "website",
+      listPrice: 34999,
+      price: 24999,
+      listPriceLabel: "₹34,999",
+      priceLabel: "₹24,999",
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Online stores selling up to 50 products",
+      description:
+        "Ready-to-sell online store for up to 50 products with Razorpay/UPI online payments and Cash on Delivery (COD).",
+      features: [
+        "Up to 50 products uploaded",
+        "Razorpay / UPI payment setup",
+        "Cash on Delivery (COD) option",
+        "Mobile-first cart & checkout",
+        "Basic SEO & WhatsApp order alerts",
+        "Year 1 domain & hosting included",
+      ],
+    },
+    {
+      id: "google-maps",
+      name: "Google Maps Management",
+      kind: "monthly",
+      listPrice: 6999,
+      price: 4999,
+      listPriceLabel: "₹6,999/mo",
+      priceLabel: "₹4,999/mo",
+      isMonthly: true,
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Local shops wanting more map calls",
+      description:
+        "Monthly Google Business Profile care, updates, photos, and review guidance to bring more local calls and visits.",
+      features: [
+        "Profile optimisation & category cleanup",
+        "Weekly Google updates & photos",
+        "Review response support",
+        "Paid monthly in advance",
+      ],
+    },
+    {
+      id: "local-growth",
+      name: "SEO + Maps (Local Growth)",
+      kind: "monthly",
+      listPrice: 14999,
+      price: 9999,
+      listPriceLabel: "₹14,999/mo",
       priceLabel: "₹9,999/mo",
       isMonthly: true,
-      minDays: 7,
-      maxDays: 14,
-      bestFor: "Paid campaigns built for enquiries",
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Steady local search & Maps enquiries",
       description:
-        "Targeted Search, Instagram, and Facebook ad campaigns built for qualified enquiries.",
+        "Website SEO plus full Google Maps management so nearby buyers find you first on Google. Minimum 3 months.",
       features: [
-        "Google Search & Meta campaigns",
-        "Audience targeting & funnels",
-        "ROAS & enquiry tracking",
+        "On-page SEO & local keywords",
+        "Full Google Maps management",
+        "Monthly progress summary",
+        "Minimum 3-month commitment",
       ],
     },
     {
       id: "social-media",
-      name: "Social Media Pack",
-      price: 7499,
-      priceLabel: "₹7,499/mo",
+      name: "Social Media Management",
+      kind: "monthly",
+      listPrice: 14999,
+      price: 9999,
+      listPriceLabel: "₹14,999/mo",
+      priceLabel: "₹9,999/mo",
       isMonthly: true,
-      minDays: 7,
-      maxDays: 7,
-      bestFor: "Instagram reels & grid management",
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Instagram + Facebook consistency",
       description:
-        "Content calendars, reel strategies, visual grids, and community engagement (~7-day setup).",
+        "12 posts + 4 Reels every month across Instagram and Facebook — planned, designed, and captioned for you.",
       features: [
-        "Content calendar & reel ideas",
-        "Visual grid management",
-        "~7-day initial setup",
+        "12 custom posts per month",
+        "4 Reels per month",
+        "Instagram + Facebook scheduling",
+        "Captions & enquiry hooks",
       ],
     },
-  ] satisfies EstimatorPackage[],
+    {
+      id: "ads-management",
+      name: "Ads Management (1 platform)",
+      kind: "monthly",
+      listPrice: 14999,
+      price: 9999,
+      listPriceLabel: "₹14,999/mo",
+      priceLabel: "₹9,999/mo",
+      isMonthly: true,
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Fast enquiries via Google or Meta Ads",
+      description:
+        "Campaign setup and management on 1 platform (Google or Meta). Ad spend is paid directly by you to Google/Meta.",
+      features: [
+        "1 platform: Google Ads OR Meta Ads",
+        "Targeting, ad copy & setup",
+        "Call & WhatsApp lead tracking",
+        "Ad spend paid directly to Google/Meta",
+      ],
+    },
+    {
+      id: "digital-bundle",
+      name: "Digital Bundle",
+      kind: "monthly",
+      listPrice: 24999,
+      price: 16999,
+      listPriceLabel: "₹24,999/mo",
+      priceLabel: "₹16,999/mo",
+      isMonthly: true,
+      badge: "Save ₹8,000/mo",
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "SEO + Maps + Social all in one",
+      description:
+        "Full digital presence management: Local SEO, Google Maps, and Social Media (12 posts + 4 Reels) together.",
+      features: [
+        "SEO + Google Maps included",
+        "12 posts + 4 Reels monthly",
+        "Instagram + Facebook management",
+        "Single monthly founder check-in",
+      ],
+    },
+    {
+      id: "content",
+      name: "Content Creation",
+      kind: "monthly",
+      listPrice: 9999,
+      price: 6999,
+      listPriceLabel: "₹9,999/mo",
+      priceLabel: "₹6,999/mo",
+      isMonthly: true,
+      minDays: 10,
+      maxDays: 21,
+      bestFor: "Ad copy, captions & visual creatives",
+      description:
+        "Consistent brand copywriting, promotional graphics, and short-form video scripts tailored to your customers.",
+      features: [
+        "Website & offer copywriting",
+        "Promotional post & ad banners",
+        "Reel scripts & hooks",
+        "Monthly advance billing",
+      ],
+    },
+  ],
   addOns: [
     {
       id: "cms",
-      name: "CMS integration",
+      name: "Easy self-editing",
       price: 2000,
-      extraMinDays: 1,
-      extraMaxDays: 2,
-      description: "Edit text, sections, and updates yourself without touching code.",
+      extraMinDays: 0,
+      extraMaxDays: 0,
+      description:
+        "Update your text, photos, and offers yourself anytime without calling a developer.",
     },
     {
       id: "speed",
-      name: "Speed optimisation pass",
+      name: "Extra speed boost",
       price: 1500,
       extraMinDays: 0,
-      extraMaxDays: 1,
-      description: "Extra asset, font, and Core Web Vitals tuning targeting 95+ Lighthouse.",
+      extraMaxDays: 0,
+      description:
+        "Extra image and loading optimisation so pages open fast even on mobile data.",
     },
     {
       id: "maintenance",
-      name: "Extended maintenance (1 month)",
+      name: "Extended updates & support (1 mo)",
       price: 2500,
+      isMonthly: true,
       extraMinDays: 0,
       extraMaxDays: 0,
-      description: "Ongoing updates, checks, and support after launch (₹2,500/month).",
+      description:
+        "Hands-on text, banner, and small page updates plus priority help for a full month.",
     },
     {
       id: "ecommerce-catalogue",
-      name: "E-commerce product catalogue setup",
+      name: "Extra product catalogue setup",
       price: 3000,
-      extraMinDays: 3,
-      extraMaxDays: 6,
-      description: "Structured product catalogue setup ready for online enquiries or orders.",
+      extraMinDays: 0,
+      extraMaxDays: 0,
+      description:
+        "Structured product listings organised and uploaded so customers can browse and order easily.",
     },
   ],
-  standaloneContent: {
-    name: "Content Creation",
-    priceLabel: "From ₹4,999",
-    note: "Copywriting, ad graphics, and short-form video scripts.",
+  carePlan: {
+    name: "Care Plan (after Year 1)",
+    priceLabel: "₹4,999/year",
+    note: "Includes hosting, domain renewal, SSL security, and small updates. Or pay your registrar directly — website hamesha aapki hai.",
   },
-} as const;
+};
 
 export const FOUNDERS = [
   {
     name: "Jay Parmar",
     locationHead: "India Head",
-    role: "Founder · Creative Director & Lead Developer",
-    note: "Leads design direction, frontend architecture, and build quality — directly with you, 1:1.",
+    role: "Founder · Design & Website Lead",
+    note: "Leads design direction, mobile-first builds, and fast page delivery — working directly with you, 1:1.",
+    // Add Jay's verified experience here and it appears on his card and on /about
+    experienceNote: "" as string,
     image: "/images/founders/jay.webp" as string,
   },
   {
     name: "Saurav Vaghela",
     locationHead: "UK Head",
-    role: "Co-Founder · Digital Growth & SEO Lead",
-    note: "Leads search visibility, Google Maps ranking, paid ads, and conversion strategy — directly with you, 1:1.",
-    image: "/images/founders/saurav.webp" as string,
+    role: "Co-Founder · Growth & SEO Lead",
+    note: "Leads Google Maps ranking, SEO, paid ads, and enquiry growth — working directly with you, 1:1.",
+    experienceNote:
+      "Completing an MA in Digital Marketing at the University of Portsmouth. HubSpot Academy certified in Social Media." as string,
+    image: "/images/founders/saurav-portrait.webp" as string,
   },
 ] as const;
 
 /**
- * Only real, client-approved quotes go here, word for word. Leave the list empty
- * and the reviews section stays hidden. Never invent or reword a client quote.
+ * Only real, client-approved quotes go here, word for word. Never invent or reword a client quote.
+ * While the list is empty the homepage shows "founding client reviews will appear here" instead.
  */
 export const TESTIMONIALS: readonly { id: string; quote: string; author: string; context: string }[] = [];
 
 export const FAQS = [
   {
-    q: "How much does a website cost at Studio Nexivo?",
-    a: "Starter websites start at ₹7,000 (4 static pages, mobile-responsive, WhatsApp button, Google Maps). The Standard package is ₹12,000 (adds dynamic pages, SEO-friendly structure, 2 revision rounds, and 1 month free support). Website redesigns start from ₹8,000, and Complete E-Commerce stores are custom-scoped based on catalogue size.",
+    q: "How much does a website cost with the founding offer?",
+    a: "Starter websites (4–5 pages, WhatsApp button, Google Maps, plus free Google Business Profile setup) are ₹8,999 founding (list ₹12,999). Standard dynamic websites (up to 10 pages, basic SEO) are ₹13,999 founding (list ₹19,999). Redesigns start at ₹9,999+ (list ₹14,999+), and e-commerce stores (up to 50 products, Razorpay/UPI, COD) are ₹24,999 founding (list ₹34,999). Founding pricing is for the first 5 clients only, in exchange for a testimonial.",
   },
   {
-    q: "What are your SEO, ads, and marketing prices?",
-    a: "SEO & Google Maps ranking starts at ₹6,999/month, Social Media Marketing starts at ₹7,499/month, Digital Marketing & Growth Strategy starts at ₹8,999/month, Google & Meta Ads start at ₹9,999/month, and Content Creation starts at ₹4,999.",
+    q: "How does payment work? Do I have to pay everything upfront?",
+    a: "No. Start with just a ₹999 token. Pay ₹3,000 only after you approve the homepage design, and the remaining balance only on launch day. Easy monthly instalments via UPI are also available. All prices are final — no GST charged.",
   },
   {
-    q: "What optional add-ons are available?",
-    a: "You can add CMS integration (+₹2,000), a Speed Optimisation pass targeting 95+ Lighthouse (+₹1,500), 1-month Extended Maintenance (+₹2,500/month), or E-commerce product catalogue setup (+₹3,000).",
+    q: "Who owns the website and domain?",
+    a: "You do — website hamesha aapki hai. Your domain is registered in your own name from day 1. First-year domain and hosting are included; after year 1 you can renew with our Care Plan at ₹4,999/year (hosting, domain, SSL, small updates) or pay the registrar directly.",
+  },
+  {
+    q: "What are your SEO, social media, and ads prices?",
+    a: "Google Maps management is ₹4,999/mo (list ₹6,999/mo). SEO + Maps (Local Growth) is ₹9,999/mo (list ₹14,999/mo, minimum 3 months). Social media (12 posts + 4 Reels, Instagram + Facebook) is ₹9,999/mo (list ₹14,999/mo). Ads management (1 platform, ad spend extra) is ₹9,999/mo (list ₹14,999/mo). Digital bundle (SEO + Maps + Social) is ₹16,999/mo (list ₹24,999/mo). Content is ₹6,999/mo (list ₹9,999/mo). Or grab the Launch Bundle: Standard website + 3 months Local Growth for ₹39,999 (list ₹64,996). Monthly plans are paid in advance, and ad spend goes directly to Google/Meta.",
   },
   {
     q: "How long does it take to launch a website?",
-    a: "Most Studio Nexivo projects ship within 10 to 21 days depending on scope, content readiness, and add-ons. Larger catalogues or custom e-commerce scopes can take longer (~30 days max).",
+    a: "Typical delivery is 10–21 days from your token and content handoff, depending on scope and how quickly feedback comes back.",
   },
   {
-    q: "Where is Studio Nexivo based and who do I work with?",
-    a: "Studio Nexivo is based in Ahmedabad, Gujarat, India (Jay Parmar, India Head), with Saurav Vaghela (UK Head) working from the UK. Every client works 1:1 directly with the founders — no account managers or junior handoffs.",
-  },
-  {
-    q: "How do I get started or request a free estimate?",
-    a: "Use the free project estimate planner on this page to select your package and add-ons and send it directly to WhatsApp (+91 97244 70737), run the free PageSpeed website audit, email studio.nexivo@gmail.com, or book a consultation at /book.",
+    q: "How fast do you reply if I message or request a call?",
+    a: "We reply within 2 working hours (Mon–Sat, 10 AM – 7 PM IST). Call or WhatsApp +91 97244 70737, email hello@studionexivo.com, or request a call at /book.",
   },
 ] as const;

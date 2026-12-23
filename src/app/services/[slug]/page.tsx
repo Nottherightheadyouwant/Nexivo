@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { SITE } from "@/content";
+import { FOUNDING_OFFER_BADGE, SITE } from "@/content";
 import { getService, SERVICES_LIST, serviceName } from "@/lib/site-data";
 import {
   breadcrumbSchema,
@@ -96,6 +96,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 </li>
               ))}
             </ol>
+
+            {service.underTheHood?.length ? (
+              <details className="mt-8 rounded-[16px] border border-line p-5 text-[14px] text-fg-muted">
+                <summary className="cursor-pointer font-semibold text-fg">Under the hood (for the technically curious)</summary>
+                <ul className="mt-3 list-disc space-y-2 pl-5 leading-[1.6]">
+                  {service.underTheHood.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </div>
 
           <aside className="lg:col-span-5">
@@ -103,7 +114,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               <dl className="space-y-5">
                 <div>
                   <dt className="text-[13px] text-fg-subtle">Price</dt>
-                  <dd className="mt-1 text-[24px] font-bold leading-[1.25] text-fg">{service.budget}</dd>
+                  <dd className="mt-1 text-[24px] font-bold leading-[1.25] text-fg">
+                    {service.budget}
+                    {service.listBudget ? <s className="ml-3 text-[16px] font-semibold text-fg-subtle">{service.listBudget}</s> : null}
+                  </dd>
+                  <dd className="mt-2 text-[13px] leading-[1.5] text-spark">{FOUNDING_OFFER_BADGE}</dd>
                 </div>
                 <div>
                   <dt className="text-[13px] text-fg-subtle">Timeline</dt>

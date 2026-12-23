@@ -24,7 +24,7 @@ export default function BlogPage() {
           eyebrow="Blog"
           title="Plain advice on getting"
           accent="found online."
-          intro="Guides on websites, Google Maps, SEO and ads for small businesses. New posts every Tuesday and Friday."
+          intro="Guides on websites, Google Maps, SEO and ads for small businesses."
         />
 
         {lead ? (
@@ -80,7 +80,7 @@ export default function BlogPage() {
 
         <CtaBand
           title="Rather we just did it for you?"
-          text="Websites from ₹7,000 and local SEO from ₹6,999 a month, handled directly by the founders."
+          text="Websites from ₹8,999 (start with a ₹999 token) and Google Maps management from ₹4,999 a month, handled directly by the founders."
           message="Hi Studio Nexivo, I read your blog and I'd like some help with my business."
         />
       </Container>

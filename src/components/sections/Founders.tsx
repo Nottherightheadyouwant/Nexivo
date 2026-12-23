@@ -13,7 +13,7 @@ export function Founders() {
     <section
       id="founders"
       aria-labelledby="founders-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -63,14 +63,14 @@ export function Founders() {
                           alt={founder.name}
                           fill
                           sizes="112px"
-                          className="object-cover"
+                          className={idx === 0 ? "object-cover" : "object-cover object-top"}
                         />
                       ) : (
                         <span aria-hidden="true">{MONOGRAMS[idx] ?? founder.name[0]}</span>
                       )}
                     </div>
 
-                    <span className="rounded-full border border-fg/15 bg-bg/80 px-3 py-1 font-mono text-[11.5px] font-bold tracking-[0.07em] text-fg-muted uppercase">
+                    <span className="rounded-full border border-fg/15 bg-bg/80 px-3 py-1 font-mono text-[12px] font-bold tracking-[0.07em] text-fg-muted uppercase">
                       1:1 Direct
                     </span>
                   </div>
@@ -90,6 +90,11 @@ export function Founders() {
                   <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.6] text-fg-muted">
                     {founder.note}
                   </p>
+                  {founder.experienceNote ? (
+                    <p className="mt-3 border-t border-line pt-3 text-[13px] leading-[1.55] text-fg-subtle">
+                      {founder.experienceNote}
+                    </p>
+                  ) : null}
                 </article>
               </Reveal>
             );

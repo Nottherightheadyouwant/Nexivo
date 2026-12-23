@@ -20,14 +20,14 @@ export function CountUp({
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(value);
-  const prevRef = useRef(0);
+  const currentRef = useRef(value);
   const startedRef = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) {
       setDisplay(value);
-      prevRef.current = value;
+      currentRef.current = value;
       return;
     }
 
@@ -40,11 +40,10 @@ export function CountUp({
         const progress = Math.min(1, elapsed / duration);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.round(from + (to - from) * eased);
+        currentRef.current = current;
         setDisplay(current);
         if (progress < 1) {
           raf = requestAnimationFrame(step);
-        } else {
-          prevRef.current = to;
         }
       };
 
@@ -53,7 +52,7 @@ export function CountUp({
     };
 
     if (startedRef.current) {
-      return animateTo(prevRef.current, value);
+      return animateTo(currentRef.current, value);
     }
 
     let cleanup: (() => void) | undefined;

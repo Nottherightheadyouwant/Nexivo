@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE, WORK } from "@/content";
 import { Founders } from "@/components/sections/Founders";
 import { breadcrumbSchema, Container, CtaBand, Crumbs, JsonLd, PageHeader } from "@/components/pages/PageParts";
 
@@ -34,11 +35,25 @@ export default function AboutPage() {
         />
       </Container>
       <Founders />
+      <Container>
+        <ul className="mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            ["Direct with the founders", "No junior handoffs or ticket queues. You speak with Jay and Saurav from first message to launch day."],
+            ["Website hamesha aapki hai", "Your domain is registered in your own name from day 1, and the renewal price is clear before you start."],
+            ["Work you can see", `${SITE.proof.projectsLaunched} client projects so far: ${WORK.map((w) => w.name).join(", ")}.`],
+          ].map(([title, text]) => (
+            <li key={title} className="rounded-[20px] border border-line bg-surface p-6">
+              <h2 className="text-[17px] font-bold text-fg">{title}</h2>
+              <p className="mt-2 text-[15px] leading-[1.6] text-fg-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
       <div className="pb-24">
         <Container>
           <CtaBand
             title="Want to work with us?"
-            text="Tell us about your business on WhatsApp and we will reply Monday to Saturday."
+            text="Tell us about your business on WhatsApp and we will reply within 2 working hours, Monday to Saturday."
             message="Hi Studio Nexivo, I'd like to talk about a project."
           />
         </Container>

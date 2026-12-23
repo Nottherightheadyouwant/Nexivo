@@ -81,7 +81,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
               className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.glow}`}
             />
             <span
-              className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11.5px] font-bold tracking-[0.07em] uppercase ${isLight
+              className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[12px] font-bold tracking-[0.07em] uppercase ${isLight
                 ? "bg-bg/10 text-bg/75"
                 : "border border-fg/15 bg-bg/80 text-fg-muted"
                 }`}
@@ -98,7 +98,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
         )}
 
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-bg/90 px-4 py-2.5 font-mono text-[11.5px] font-bold tracking-[0.08em] text-fg uppercase backdrop-blur-md transition-transform duration-300 ${tapped
+          className={`pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-bg/90 px-4 py-2.5 font-mono text-[12px] font-bold tracking-[0.08em] text-fg uppercase backdrop-blur-md transition-transform duration-300 ${tapped
             ? "translate-y-0"
             : "translate-y-full group-hover:translate-y-0"
             }`}
@@ -112,7 +112,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
         <div>
           <div className="flex items-center justify-between gap-3">
             <span
-              className={`rounded-full px-3 py-1 font-mono text-[11.5px] font-bold tracking-[0.07em] uppercase ${theme.badge}`}
+              className={`rounded-full px-3 py-1 font-mono text-[12px] font-bold tracking-[0.07em] uppercase ${theme.badge}`}
             >
               {project.category}
             </span>
@@ -146,7 +146,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
               : "border-fg/12 text-fg-subtle"
             }`}
         >
-          {project.liveUrl ? "Open live project ↗" : "Private client project"}
+          {project.liveUrl ? "Open live project ↗" : "Client project"}
         </p>
       </div>
     </article>
@@ -173,7 +173,7 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -192,7 +192,7 @@ export function Work() {
 
           <p className="max-w-[36ch] font-mono text-[12px] leading-[1.6] text-fg-muted">
             Three client projects across videography, retail
-            inventory, and studio bookings. Two are public; the stock ledger is private.
+            inventory, and studio bookings. 
           </p>
         </div>
 

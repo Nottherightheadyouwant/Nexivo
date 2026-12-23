@@ -20,6 +20,8 @@ export type Service = {
   deliverables: string[];
   process: { step: string; title: string; desc: string }[];
   budget: string;
+  listBudget?: string;
+  underTheHood?: string[];
   timeline: string;
   faqs: Faq[];
 };

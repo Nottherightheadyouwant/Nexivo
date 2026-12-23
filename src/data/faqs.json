@@ -1,1 +1,22 @@
-[{"q":"How fast can my website be launched?","a":"Starter websites are usually live in 10–14 days. Standard websites take 14–21 days. E-commerce and custom builds are scoped on a call, because timing depends on the catalogue and features."},{"q":"Can I update content myself after launch?","a":"Yes. We can add a simple content management system so you can update text, prices, blog posts or products without touching code."},{"q":"Why do you put WhatsApp at the centre of enquiries?","a":"Most customers in India already use WhatsApp every day, so a one tap chat button is often easier for them than filling in a long form. We still add a normal contact form as well."},{"q":"Do you manage website hosting and domain setup?","a":"Yes. We handle domain configuration, free SSL setup, and fast hosting on a global CDN."},{"q":"What are the payment terms?","a":"50% advance to start design and development, and the remaining 50% after final review and go-live."}]
+[
+  {
+    "q": "How fast can my website be launched?",
+    "a": "Typical delivery is 10–21 days, depending on scope and how quickly we get your content and feedback."
+  },
+  {
+    "q": "Can I update content myself after launch?",
+    "a": "Yes. With the easy self-editing add-on (+₹2,000) you can update text, prices and photos without touching code."
+  },
+  {
+    "q": "Why do you put WhatsApp at the centre of enquiries?",
+    "a": "Most customers in India already use WhatsApp every day, so a one tap chat button is often easier than a long form. We still add a normal contact form as well."
+  },
+  {
+    "q": "Do you manage website hosting and domain setup?",
+    "a": "Yes. The first year of domain and hosting is included, and the domain is registered in your own name. After that, renew with our Care Plan at ₹4,999 a year or pay the registrar directly."
+  },
+  {
+    "q": "What are the payment terms?",
+    "a": "Start with a ₹999 token, pay ₹3,000 after you approve the homepage design, and the balance only on launch day. Easy monthly instalments by UPI are available. Prices are final, with no GST charged. Monthly plans are paid in advance."
+  }
+]

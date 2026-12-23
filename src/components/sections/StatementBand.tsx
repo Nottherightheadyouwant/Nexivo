@@ -46,9 +46,9 @@ const PILLARS: Pillar[] = [
     id: "websites",
     label: "Websites",
     tag: "Development",
-    headline: "Fast React & Vite builds that convert on the first scroll.",
+    headline: "Fast-loading websites built to bring more calls and enquiries.",
     payoff:
-      "Business sites, e-commerce stores, and redesigns crafted mobile-first — delivered in 10 to 21 days.",
+      "Business sites, e-commerce stores, and redesigns built mobile-first — delivered in 10–21 days. Start with a ₹999 token.",
     activeClass: "bg-accent text-bg border-bg",
     shadowClass: "shadow-[5px_5px_0_#070709]",
     accentDot: "bg-accent",
@@ -112,7 +112,7 @@ export function StatementBand() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".stmt-word",
-        { opacity: 0.16, y: 8 },
+        { opacity: 0.85, y: 6 },
         {
           opacity: 1,
           y: 0,
@@ -120,9 +120,9 @@ export function StatementBand() {
           ease: "none",
           scrollTrigger: {
             trigger: el,
-            start: "top 80%",
-            end: "center 52%",
-            scrub: 0.4,
+            start: "top 82%",
+            end: "center 55%",
+            scrub: 0.35,
           },
         }
       );

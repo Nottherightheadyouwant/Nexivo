@@ -27,22 +27,39 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>2. Estimates &amp; pricing</h2>
+        <h2>2. Founding offer, estimates &amp; pricing</h2>
         <p>
-          The free project estimate planner provides an{" "}
-          <strong>indicative starting estimate</strong> based on selected scope
-          and add-ons. Final pricing, deliverables, payment milestones, and
-          delivery timelines are confirmed in writing after a direct discussion
-          between you and the founders.
+          The free estimate planner calculates totals from our founding offer
+          package prices plus any selected add-ons. Prices shown are final with
+          no GST charged. Founding pricing applies to the first 5 clients only,
+          in exchange for a testimonial.
         </p>
+        <ul>
+          <li>
+            <strong>Website milestones:</strong> ₹999 token to start, ₹3,000
+            after homepage design approval, and the remaining balance on launch
+            day (or easy monthly UPI instalments where agreed).
+          </li>
+          <li>
+            <strong>Monthly plans:</strong> Paid in advance. SEO + Maps (Local
+            Growth) has a 3-month minimum. Ad spend is paid directly by the
+            client to Google or Meta.
+          </li>
+          <li>
+            <strong>Domain &amp; hosting:</strong> Year 1 included; domain is
+            registered in the client&apos;s own name from day 1. Renewal is
+            ~₹4,999/year with our Care Plan or payable directly to the
+            registrar.
+          </li>
+        </ul>
       </section>
 
       <section>
         <h2>3. Project scope &amp; delivery</h2>
         <ul>
           <li>
-            Standard delivery timelines (typically 10 to 21 days) depend on
-            timely receipt of client copy, logos, brand assets, and feedback.
+            Standard delivery timelines (typically 10–21 days) depend on timely
+            receipt of client copy, logos, brand assets, and feedback.
           </li>
           <li>
             Additional features, extra pages, or third-party integrations added

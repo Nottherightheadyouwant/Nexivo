@@ -317,7 +317,7 @@ Please reply with a number:
 [1] *Web Development*
 [2] *Local SEO & Google Maps*
 [3] *Digital Marketing & Ads*
-[4] *Get 2026 Services Brochure (PDF)*
+[4] *See all prices*
 [5] *Speak with Founder Jay Parmar*`;
 
   // 1. Greetings & Menu Triggers
@@ -339,13 +339,16 @@ Please reply with a number:
   // 2. Option 1: Web Development
   if (lower === '1' || lower.includes('web dev') || lower.includes('website')) {
     const reply = `*Nexivo Web Development*
-We build fast, phone-optimized custom websites engineered for sub-second speed.
+We build fast-loading websites made for phones.
 
-• *Starter Plan*: 4 static pages, mobile responsive, 1-tap WhatsApp trigger. Live in 10-14 days.
-• *Standard Plan*: Dynamic pages, services showcase, SEO-friendly architecture, 1 month support.
-• *E-commerce / Custom*: Full cart & payment gateway setup.
+• *Starter*: ₹8,999 (list ₹12,999). 4-5 pages, WhatsApp button, Google Maps, free Google Business Profile setup.
+• *Standard*: ₹13,999 (list ₹19,999). Dynamic site, up to 10 pages, basic SEO.
+• *Redesign*: ₹9,999+ (list ₹14,999+).
+• *E-commerce*: ₹24,999 (list ₹34,999). Up to 50 products, Razorpay/UPI, COD.
+• *Launch Bundle*: ₹39,999 (list ₹64,996). Standard website + 3 months SEO + Maps.
 
-*Turnaround*: Starter sites 10-14 days, Standard sites 14-21 days (50% advance to start).
+Founding offer for the first 5 clients, in exchange for a testimonial.
+*Start with a ₹999 token*, ₹3,000 after homepage design approval, balance on launch day. Delivery in 10-21 days.
 Would you like to discuss scope for your business? Reply *5* to speak directly with founder Jay Parmar.`;
     await msg.reply(reply);
     return;
@@ -353,14 +356,13 @@ Would you like to discuss scope for your business? Reply *5* to speak directly w
 
   // 3. Option 2: Local SEO & Google Maps
   if (lower === '2' || lower.includes('seo') || lower.includes('google map')) {
-    const reply = `*Nexivo Local SEO & Google Maps Domination*
+    const reply = `*Nexivo SEO & Google Maps*
 Get found when nearby customers search for your services.
 
-• *Local Boost*: Google Business Profile setup, top 5 local keywords, directory citations.
-• *Map Pack Domination*: Aim for top 3 Google Maps results, 15 local keywords, schema SEO.
-• *National Authority*: 35 nationwide keywords, high-authority backlink outreach.
+• *Google Maps management*: ₹4,999/mo (list ₹6,999/mo).
+• *SEO + Maps (Local Growth)*: ₹9,999/mo (list ₹14,999/mo), minimum 3 months.
 
-Reply *4* to download our complete Services Brochure PDF or *5* to talk to Jay Parmar!`;
+Reply *4* to see all prices or *5* to talk to Jay Parmar!`;
     await msg.reply(reply);
     return;
   }
@@ -368,25 +370,24 @@ Reply *4* to download our complete Services Brochure PDF or *5* to talk to Jay P
   // 4. Option 3: Digital Marketing & Ads
   if (lower === '3' || lower.includes('marketing') || lower.includes('ads')) {
     const reply = `*Nexivo Digital Marketing & Paid Ads*
-Turn website traffic into high-converting inquiries.
+Monthly plans, paid in advance.
 
-• *Growth Funnel*: Lead capture landing pages & WhatsApp conversion triggers.
-• *PPC Lead Launch*: Targeted Google Search & Meta Instagram/Facebook campaigns.
-• *High ROAS Scaling*: Multi-ad set A/B testing & Conversion API tracking.
+• *Ads management*: ₹9,999/mo (list ₹14,999/mo), 1 platform, ad spend extra.
+• *Social media*: ₹9,999/mo (list ₹14,999/mo), 12 posts + 4 Reels.
+• *Digital bundle*: ₹16,999/mo (list ₹24,999/mo), SEO + Maps + Social.
+• *Content*: ₹6,999/mo (list ₹9,999/mo).
 
 Reply *5* to discuss custom campaign strategy with founder Jay Parmar!`;
     await msg.reply(reply);
     return;
   }
 
-  // 5. Option 4: Brochure PDF Download
-  if (lower === '4' || lower.includes('brochure') || lower.includes('pdf')) {
-    const reply = `*Nexivo Official 2026 Services & Pricing Brochure (PDF)*
+  // 5. Option 4: Prices
+  if (lower === '4' || lower.includes('brochure') || lower.includes('pdf') || lower.includes('price')) {
+    const reply = `*Nexivo prices and estimate planner*
 
-You can view and download our complete 5-page official brochure directly here:
-https://www.studionexivo.com/Nexivo-Services-Brochure-2026.pdf
-
-Includes deliverables scope for Web Development, Local SEO, Social Media, and Paid Ads packages!`;
+See every package, pick add-ons and get your total here:
+https://www.studionexivo.com/pricing`;
     await msg.reply(reply);
     return;
   }
@@ -398,7 +399,7 @@ Includes deliverables scope for Web Development, Local SEO, Social Media, and Pa
 Thank you! Founder **Jay Parmar** will assist you directly with custom project scope, fixed pricing, and timelines.
 
 • *WhatsApp / Phone*: +91 97244 70737
-• *Email*: studio.nexivo@gmail.com
+• *Email*: hello@studionexivo.com
 • *Website*: https://www.studionexivo.com/
 
 Please tell us a bit about your business name and goals, and Jay will reply shortly!`;
@@ -408,7 +409,7 @@ Please tell us a bit about your business name and goals, and Jay will reply shor
 
   // 7. General Knowledge Answers (Turnaround, Location, Payment)
   if (lower.includes('turnaround') || lower.includes('time') || lower.includes('days')) {
-    await msg.reply('*Nexivo Turnaround Time*: Starter sites take 10-14 days. Standard and custom web builds take 14-21 days typical turnaround.');
+    await msg.reply('*Nexivo Turnaround Time*: Websites typically take 10-21 days.');
     return;
   }
 
@@ -418,7 +419,7 @@ Please tell us a bit about your business name and goals, and Jay will reply shor
   }
 
   if (lower.includes('payment') || lower.includes('advance') || lower.includes('terms')) {
-    await msg.reply('*Payment Terms*: 50% advance payment to commence project work, and the remaining 50% balance upon final review & go-live.');
+    await msg.reply('*Payment Terms*: Start with a ₹999 token, pay ₹3,000 after you approve the homepage design, and the balance only on launch day. Easy monthly instalments by UPI are available. Prices are final, with no GST charged. Monthly plans are paid in advance.');
     return;
   }
 

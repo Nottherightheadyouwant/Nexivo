@@ -6,7 +6,6 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { IntroLoader } from "@/components/motion/IntroLoader";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { MobileDock } from "@/components/layout/MobileDock";
 import "./globals.css";
@@ -52,12 +51,11 @@ export const metadata: Metadata = {
     "SEO agency Ahmedabad",
     "digital marketing agency Ahmedabad",
     "website development India",
-    "ecommerce website development Ahmedabad",
+    "e-commerce website development Ahmedabad",
     "Google Maps ranking Ahmedabad",
     "Google Ads agency Ahmedabad",
     "Meta Ads agency India",
     "social media marketing Ahmedabad",
-    "React web development agency",
     "web design India UK",
     "affordable business website India",
   ],
@@ -115,7 +113,7 @@ function StructuredData() {
         description: SITE.description,
         email: SITE.contact.email,
         telephone: SITE.contact.whatsappDisplay,
-        sameAs: [SITE.contact.instagramUrl],
+        sameAs: [SITE.contact.instagramUrl, SITE.contact.googleBusinessUrl, SITE.contact.linkedinUrl].filter(Boolean),
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -141,7 +139,8 @@ function StructuredData() {
         description: SITE.description,
         email: SITE.contact.email,
         telephone: SITE.contact.whatsappDisplay,
-        priceRange: "₹4,999 – ₹12,000+",
+        openingHours: SITE.openingHoursSchema,
+        priceRange: "₹4,999 – ₹39,999",
         address: {
           "@type": "PostalAddress",
           addressLocality: SITE.location.city,
@@ -165,7 +164,6 @@ function StructuredData() {
           name: "Web Design, SEO & Digital Marketing Services",
           itemListElement: [
             ...ESTIMATOR.packages
-              .filter((p) => !p.isCustom)
               .map((pkg) => ({
                 "@type": "Offer",
                 priceCurrency: "INR",
@@ -215,7 +213,6 @@ export default function RootLayout({
         <div aria-hidden="true" className="grain-overlay fixed inset-0 z-[60]" />
         <StructuredData />
         <Analytics />
-        <IntroLoader />
         <ScrollProgress />
         <SmoothScroll>
           <Header />

@@ -171,8 +171,8 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 md:px-6 md:pt-4">
       <div
         className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full border px-3 pl-4 transition-[background-color,border-color,backdrop-filter] duration-300 md:h-[60px] md:px-4 md:pl-5 ${scrolled || menuOpen
-          ? "border-line-strong bg-bg/90 backdrop-blur-xl"
-          : "border-line/70 bg-bg/55 backdrop-blur-md"
+          ? "border-line-strong bg-bg"
+          : "border-line/80 bg-bg/90 backdrop-blur-md"
           }`}
       >
         <div className="flex items-center gap-4">
@@ -225,7 +225,7 @@ export function Header() {
               : "bg-accent text-bg hover:bg-fg"
               }`}
           >
-            <span>Book call</span>
+            <span>Request a call</span>
             <ArrowUpRight
               className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -248,7 +248,7 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="mx-auto mt-2.5 max-h-[calc(100svh-5.5rem)] max-w-[1280px] overflow-y-auto overscroll-contain rounded-[24px] border border-line-strong bg-bg/98 p-5 backdrop-blur-xl sm:p-6 lg:hidden"
+          className="fixed inset-x-4 top-[4.65rem] z-50 max-h-[calc(100svh-5.6rem)] overflow-y-auto overscroll-contain rounded-[24px] border border-line-strong bg-[#070709] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.95)] sm:p-6 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link, idx) => {
@@ -329,7 +329,7 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-5 font-mono text-[12px] font-semibold tracking-[0.07em] text-bg uppercase"
             >
-              Book consultation
+              Request a call
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a

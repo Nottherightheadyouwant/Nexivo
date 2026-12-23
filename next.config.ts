@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // The 2026 brochure showed old prices. Links already shared go to the live price list instead.
+      { source: "/Nexivo-Services-Brochure-2026.pdf", destination: "/pricing", permanent: false },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

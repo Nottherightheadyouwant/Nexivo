@@ -5,9 +5,9 @@ import { SERVICE_PAGES } from "@/data/pages";
 import { SITE } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Web Design, SEO & Marketing Services",
+  title: "Services — Websites, SEO, Maps & Digital Marketing",
   description:
-    "Explore Studio Nexivo services: React website development from ₹7,000, SEO & Google Maps ranking, Google & Meta Ads, social media marketing, and content creation.",
+    "Explore Studio Nexivo services: Starter websites from ₹8,999, Standard ₹13,999, E-commerce ₹24,999, SEO + Maps ₹9,999/mo, Social media ₹9,999/mo, and Ads management ₹9,999/mo.",
   alternates: { canonical: `${SITE.url}/services` },
 };
 
@@ -72,9 +72,16 @@ export default function ServicesIndexPage() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 font-mono text-[12px] tabular-nums">
-                <span className="font-bold">{svc.priceLabel}</span>
-                <span className="text-fg-subtle uppercase">{svc.setupLabel}</span>
+              <div className="mt-6 flex items-center justify-between gap-2 border-t border-line pt-4 font-mono text-[12px] tabular-nums">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-bold">{svc.priceLabel}</span>
+                  <span className="text-[12px] text-fg-subtle line-through">
+                    {svc.listPriceLabel}
+                  </span>
+                </div>
+                <span className="text-[12px] text-fg-subtle uppercase">
+                  {svc.setupLabel}
+                </span>
               </div>
             </Link>
           ))}

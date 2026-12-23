@@ -213,13 +213,13 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
 
               <div className="relative flex items-center justify-between gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11.5px] font-bold tracking-[0.08em] uppercase ${card.badgeClass}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] uppercase ${card.badgeClass}`}
                 >
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                   {card.tag}
                 </span>
                 <span
-                  className={`font-mono text-[11.5px] tracking-[0.08em] uppercase tabular-nums ${card.metaClass}`}
+                  className={`font-mono text-[12px] tracking-[0.08em] uppercase tabular-nums ${card.metaClass}`}
                 >
                   {card.index} / 0{DECK_CARDS.length}
                 </span>
@@ -238,7 +238,7 @@ function ShowcaseDeck({ pausedByScroll }: { pausedByScroll: boolean }) {
                 className={`relative mt-4 flex items-center justify-between border-t pt-3 ${card.dividerClass}`}
               >
                 <div
-                  className={`flex items-center gap-2 font-mono text-[11.5px] uppercase ${card.metaClass}`}
+                  className={`flex items-center gap-2 font-mono text-[12px] uppercase ${card.metaClass}`}
                 >
                   <span
                     className={`dot-pulse h-2 w-2 rounded-full ${card.dotClass}`}
@@ -320,36 +320,7 @@ export function Hero() {
 
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      // Slide only (no fade) so the intro text is painted straight away: faster LCP for Google.
-      tl.from(".hero-pop", {
-        y: 26,
-        duration: 0.65,
-        stagger: 0.06,
-        clearProps: "transform",
-      })
-        .from(
-          ".hero-headline-inner",
-          {
-            yPercent: 112,
-            duration: 0.85,
-            stagger: 0.075,
-            clearProps: "transform",
-          },
-          "-=0.45"
-        )
-        .from(
-          ".hero-deck",
-          {
-            y: 44,
-            opacity: 0,
-            scale: 0.94,
-            duration: 0.8,
-            clearProps: "transform",
-          },
-          "-=0.65"
-        );
-
+      // No opacity:0 or yPercent hiding on initial load — headline, offer & WhatsApp CTA paint instantly.
       gsap.to(".hero-drift-left", {
         x: -18,
         ease: "none",
@@ -406,13 +377,13 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-5 pb-8 pt-4 md:px-8 md:pb-10 md:pt-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="min-w-0 lg:col-span-7">
-            <div className="hero-pop mb-4 flex flex-wrap items-center gap-2">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-accent/12 px-3 py-1 font-mono text-[12px] font-medium tracking-[0.07em] text-accent uppercase">
                 <span className="dot-pulse h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                 {SITE.locationDisplay}
               </span>
-              <span className="rounded-full border border-line-strong bg-surface/80 px-3 py-1 font-mono text-[12px] tracking-[0.07em] text-fg-muted uppercase">
-                1:1 with the founders
+              <span className="rounded-full border border-spark/50 bg-spark/12 px-3 py-1 font-mono text-[12px] font-semibold tracking-[0.05em] text-spark uppercase">
+                {HERO.offerLine}
               </span>
             </div>
 
@@ -452,40 +423,41 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="hero-pop mt-5 max-w-[48ch] text-[15px] leading-[1.58] text-fg-muted md:text-[17px]">
+            <p className="mt-5 max-w-[48ch] text-[15px] leading-[1.58] text-fg-muted md:text-[17px]">
               {HERO.support}
             </p>
 
-            <div className="hero-pop mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <MagneticButton>
-                <Link
-                  href="/#estimator"
-                  onClick={() => trackEvent("estimate_click", { source: "hero" })}
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("whatsapp_click", { source: "hero" })}
                   className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-bg uppercase transition-colors hover:bg-fg sm:w-auto"
                 >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   {HERO.primaryCta}
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+                </a>
               </MagneticButton>
 
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("whatsapp_click", { source: "hero" })}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-fg/25 bg-surface/70 px-6 font-mono text-[12px] font-semibold tracking-[0.08em] text-fg uppercase backdrop-blur-sm transition-colors hover:border-accent-sky hover:bg-fg hover:text-bg sm:w-auto"
+              <Link
+                href="/pricing#estimate"
+                onClick={() => trackEvent("estimate_click", { source: "hero" })}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-fg/25 bg-surface/80 px-6 font-mono text-[12px] font-semibold tracking-[0.08em] text-fg uppercase transition-colors hover:border-accent-sky hover:bg-fg hover:text-bg sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
                 {HERO.secondaryCta}
-              </a>
+                <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
+              </Link>
 
               <div className="ml-auto hidden xl:block">
                 <RotatingStamp />
               </div>
             </div>
+
+            <p className="mt-4 font-mono text-[12px] tracking-[0.05em] text-fg-subtle">
+              {SITE.responsePromise} · {SITE.openingHours} · No GST
+            </p>
           </div>
 
           <div className="min-w-0 lg:col-span-5">

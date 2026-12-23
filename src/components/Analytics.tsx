@@ -54,11 +54,26 @@ export function Analytics() {
 
     const choice = readChoice();
     if (choice === "granted") loadTagManager();
-    else if (choice === null) setShow(true);
+
+    // First visit: let people read the page first. Ask after 5 seconds or the first scroll.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ask = () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", ask);
+      if (readChoice() === null) setShow(true);
+    };
+    if (choice === null) {
+      timer = setTimeout(ask, 5000);
+      window.addEventListener("scroll", ask, { passive: true, once: true });
+    }
 
     const reopen = () => setShow(true);
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    };
   }, []);
 
   if (!show) return null;

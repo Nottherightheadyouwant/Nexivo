@@ -63,7 +63,7 @@ export function PageHeader({
       <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
         {eyebrow}
       </span>
-      <h1 className="mt-5 max-w-[20ch] font-display text-[clamp(2.2rem,6vw,4.4rem)] font-extrabold leading-[1] tracking-[-0.04em] text-fg">
+      <h1 className="mt-5 max-w-[20ch] font-display text-[clamp(1.9rem,6vw,4.4rem)] font-extrabold leading-[1] tracking-[-0.04em] text-fg">
         {title} {accent ? <span className="text-accent">{accent}</span> : null}
       </h1>
       {intro ? <div className="mt-5 max-w-[62ch] text-[16px] leading-[1.65] text-fg-muted md:text-[18px]">{intro}</div> : null}
@@ -161,7 +161,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
 export function CtaBand({ title, text, message }: { title: string; text: string; message: string }) {
   return (
     <section className="mt-20 rounded-[28px] border border-line-strong bg-surface p-7 md:mt-24 md:p-12">
-      <h2 className="max-w-[18ch] font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg">
+      <h2 className="max-w-[18ch] font-display break-words text-[clamp(1.5rem,4vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg">
         {title}
       </h2>
       <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-fg-muted">{text}</p>

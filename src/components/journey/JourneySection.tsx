@@ -141,7 +141,7 @@ export function JourneySection() {
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg"
     >
       {/* Header */}
       <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-20 md:px-8 md:pb-12 md:pt-28 lg:px-12">
@@ -237,7 +237,7 @@ export function JourneySection() {
                           </span>
                         </div>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-[11.5px] font-bold tracking-[0.06em] uppercase tabular-nums ${isActive
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-[12px] font-bold tracking-[0.06em] uppercase tabular-nums ${isActive
                             ? "bg-accent text-bg"
                             : "bg-surface-elevated text-fg-subtle"
                             }`}
@@ -373,7 +373,7 @@ export function JourneySection() {
                     <span className="font-mono text-[12px] font-bold text-cobalt-text tabular-nums">
                       {step.index}
                     </span>
-                    <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-mono text-[11.5px] font-bold text-fg-muted uppercase tabular-nums">
+                    <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-mono text-[12px] font-bold text-fg-muted uppercase tabular-nums">
                       {step.daysLabel}
                     </span>
                   </div>

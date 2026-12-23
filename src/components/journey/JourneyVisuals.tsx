@@ -13,7 +13,7 @@ function TalkStage() {
         data-live="float"
         className="max-w-[82%] self-start rounded-[18px] rounded-bl-[4px] border border-line-strong bg-bg px-4 py-3 shadow-xl"
       >
-        <p className="font-mono text-[11.5px] tracking-[0.08em] text-accent uppercase">
+        <p className="font-mono text-[12px] tracking-[0.08em] text-accent uppercase">
           Jay · Founder
         </p>
         <p className="mt-1 text-[13px] font-medium text-fg sm:text-[14px]">
@@ -26,7 +26,7 @@ function TalkStage() {
         data-live="float-delay"
         className="max-w-[80%] self-end rounded-[18px] rounded-br-[4px] bg-accent px-4 py-3 text-bg shadow-xl"
       >
-        <p className="font-mono text-[11.5px] font-bold tracking-[0.08em] text-bg/70 uppercase">
+        <p className="font-mono text-[12px] font-bold tracking-[0.08em] text-bg/70 uppercase">
           Saurav · Growth
         </p>
         <p className="mt-1 text-[13px] font-semibold sm:text-[14px]">
@@ -61,11 +61,11 @@ function PlanStage() {
         className="w-full max-w-[330px] -rotate-1 rounded-[18px] border-2 border-bg bg-fg p-4 text-bg shadow-[6px_6px_0_#5FDBAE] sm:-rotate-2 sm:rounded-[20px] sm:p-5 sm:shadow-[10px_10px_0_#5FDBAE]"
       >
         <div className="flex items-center justify-between border-b border-dashed border-bg/25 pb-3">
-          <span className="font-mono text-[11.5px] font-bold tracking-[0.08em] uppercase">
+          <span className="font-mono text-[12px] font-bold tracking-[0.08em] uppercase">
             Nexivo Estimate Ticket
           </span>
-          <span className="rounded-full bg-bg px-2.5 py-0.5 font-mono text-[11.5px] font-bold text-accent uppercase tabular-nums">
-            10–14 days
+          <span className="rounded-full bg-bg px-2.5 py-0.5 font-mono text-[12px] font-bold text-accent uppercase tabular-nums">
+            10–21 days
           </span>
         </div>
 
@@ -75,26 +75,26 @@ function PlanStage() {
               <Check className="h-4 w-4 text-accent" aria-hidden="true" />
               Starter Website
             </span>
-            <span className="tabular-nums">₹7,000</span>
+            <span className="tabular-nums">₹8,999</span>
           </div>
           <div className="flex items-center justify-between text-bg/75">
             <span className="inline-flex items-center gap-2">
               <span className="h-3.5 w-3.5 rounded-[3px] border border-bg/40" />
-              CMS integration
+              Easy self-editing
             </span>
             <span className="tabular-nums">+₹2,000</span>
           </div>
           <div className="flex items-center justify-between text-bg/75">
             <span className="inline-flex items-center gap-2">
               <span className="h-3.5 w-3.5 rounded-[3px] border border-bg/40" />
-              Speed optimisation
+              Extra speed boost
             </span>
             <span className="tabular-nums">+₹1,500</span>
           </div>
         </div>
 
         <div className="mt-4 flex items-end justify-between border-t border-dashed border-bg/25 pt-3">
-          <span className="font-mono text-[11.5px] tracking-[0.08em] text-bg/65 uppercase">
+          <span className="font-mono text-[12px] tracking-[0.08em] text-bg/65 uppercase">
             Scope locked
           </span>
           <span className="font-display text-2xl font-extrabold tracking-[-0.04em] tabular-nums">
@@ -118,7 +118,7 @@ function DesignStage() {
           <p className="font-display text-5xl font-extrabold leading-none tracking-[-0.06em] text-fg sm:text-6xl">
             Aa
           </p>
-          <p className="mt-1 font-mono text-[11.5px] tracking-[0.08em] text-cobalt-text uppercase">
+          <p className="mt-1 font-mono text-[12px] tracking-[0.08em] text-cobalt-text uppercase">
             Bold type direction
           </p>
         </div>
@@ -142,11 +142,11 @@ function DesignStage() {
         className="rounded-[16px] border border-accent/50 bg-accent-navy/45 p-4 backdrop-blur-sm"
       >
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold tracking-[0.08em] text-cobalt-text uppercase">
             <Sparkles className="h-3 w-3" aria-hidden="true" />
             Logo-matched system
           </span>
-          <span className="rounded-full bg-fg px-2.5 py-0.5 font-mono text-[11.5px] font-bold text-bg uppercase">
+          <span className="rounded-full bg-fg px-2.5 py-0.5 font-mono text-[12px] font-bold text-bg uppercase">
             1:1 review
           </span>
         </div>
@@ -163,7 +163,7 @@ function BuildStage() {
   return (
     <div className="relative flex h-full w-full items-center justify-center gap-3 p-5 sm:gap-5 sm:p-7">
       {/* Code block */}
-      <div className="w-[56%] -rotate-2 rounded-[16px] border border-line-strong bg-[#0D0D0B] p-3.5 font-mono text-[11.5px] leading-[1.7] shadow-2xl sm:p-4 sm:text-[12px]">
+      <div className="w-[56%] -rotate-2 rounded-[16px] border border-line-strong bg-[#0D0D0B] p-3.5 font-mono text-[12px] leading-[1.7] shadow-2xl sm:p-4 sm:text-[12px]">
         <div className="mb-2 flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-accent" />
           <span className="h-2 w-2 rounded-full bg-accent-sky" />
@@ -172,7 +172,7 @@ function BuildStage() {
         <p className="text-cobalt-text">&lt;Page speed=&quot;fast&quot;&gt;</p>
         <p className="pl-3 text-fg/85">&lt;MobileFirst /&gt;</p>
         <p className="pl-3 text-accent">&lt;SEO ready /&gt;</p>
-        <p className="pl-3 text-fg/75">&lt;CMS optional /&gt;</p>
+        <p className="pl-3 text-fg/75">&lt;EasyEdits optional /&gt;</p>
         <p className="text-cobalt-text">&lt;/Page&gt;</p>
       </div>
 
@@ -187,7 +187,7 @@ function BuildStage() {
           <div className="mt-1.5 h-2 w-6 rounded-full bg-bg/45" />
         </div>
         <div className="h-6 rounded-[7px] bg-surface-elevated" />
-        <div className="h-7 rounded-full bg-fg text-center font-mono text-[9px] font-bold leading-7 text-bg uppercase">
+        <div className="h-7 rounded-full bg-fg text-center font-mono text-[12px] font-bold leading-7 text-bg uppercase">
           Tap CTA
         </div>
       </div>
@@ -223,19 +223,19 @@ function LaunchStage() {
       {/* Corner stickers */}
       <span
         data-live="float"
-        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[11.5px] font-bold text-cobalt-text uppercase"
+        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[12px] font-bold text-cobalt-text uppercase"
       >
         <Search className="h-3 w-3" aria-hidden="true" />
         SEO Ready
       </span>
       <span
         data-live="float-delay"
-        className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-bg px-3 py-1 font-mono text-[11.5px] font-bold text-accent uppercase"
+        className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-bg px-3 py-1 font-mono text-[12px] font-bold text-accent uppercase"
       >
         <MapPin className="h-3 w-3" aria-hidden="true" />
         Maps Listed
       </span>
-      <span className="absolute bottom-4 left-4 rounded-full bg-accent px-3 py-1 font-mono text-[11.5px] font-bold text-bg uppercase">
+      <span className="absolute bottom-4 left-4 rounded-full bg-accent px-3 py-1 font-mono text-[12px] font-bold text-bg uppercase">
         WhatsApp CTA
       </span>
     </div>
@@ -249,7 +249,7 @@ function GrowStage() {
         {["SEO", "Google Ads", "Meta Ads", "Reels"].map((chip) => (
           <span
             key={chip}
-            className="rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[11.5px] font-semibold tracking-[0.07em] text-fg-muted uppercase"
+            className="rounded-full border border-line-strong bg-bg px-3 py-1 font-mono text-[12px] font-semibold tracking-[0.07em] text-fg-muted uppercase"
           >
             {chip}
           </span>
@@ -284,7 +284,7 @@ function GrowStage() {
             />
           </div>
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-3 text-center font-mono text-[9px] uppercase">
+        <div className="mt-2 grid grid-cols-4 gap-3 text-center font-mono text-[12px] uppercase">
           <span className="text-fg-subtle">Base</span>
           <span className="text-fg-subtle">SEO</span>
           <span className="text-fg-subtle">Ads</span>

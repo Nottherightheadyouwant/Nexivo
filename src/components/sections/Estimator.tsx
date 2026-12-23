@@ -1,21 +1,28 @@
 "use client";
 
-import { Check, MessageCircle, Plus, RotateCcw, Sparkles } from "lucide-react";
+import { Check, MessageCircle, Plus, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ESTIMATOR } from "@/content";
+import { DELIVERY_WINDOW, ESTIMATOR, FOUNDING_OFFER_BADGE } from "@/content";
+import { calculateEstimate } from "@/lib/estimator";
 import { buildWhatsAppUrl, formatINR } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
-import { CountUp } from "@/components/ui/CountUp";
-import { Reveal } from "@/components/motion/Reveal";
+
+type GroupFilter = "all" | "website" | "monthly" | "bundle";
 
 export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
   const Title = titleAs;
   const [selectedPkgId, setSelectedPkgId] = useState<string>("starter");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [filter, setFilter] = useState<GroupFilter>("all");
 
   const pkg =
     ESTIMATOR.packages.find((p) => p.id === selectedPkgId) ??
     ESTIMATOR.packages[0];
+
+  const visiblePackages = useMemo(() => {
+    if (filter === "all") return ESTIMATOR.packages;
+    return ESTIMATOR.packages.filter((p) => p.kind === filter);
+  }, [filter]);
 
   const toggleAddOn = (id: string) => {
     setSelectedIds((prev) =>
@@ -23,102 +30,118 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
     );
   };
 
-  const calculation = useMemo(() => {
-    const selectedAddOns = ESTIMATOR.addOns.filter((item) =>
-      selectedIds.includes(item.id)
-    );
-    const addOnTotal = selectedAddOns.reduce((sum, item) => sum + item.price, 0);
-    const total = pkg.isCustom ? addOnTotal : pkg.price + addOnTotal;
-    const minDays = Math.min(
-      30,
-      pkg.minDays + selectedAddOns.reduce((sum, item) => sum + item.extraMinDays, 0)
-    );
-    const maxDays = Math.min(
-      30,
-      pkg.maxDays + selectedAddOns.reduce((sum, item) => sum + item.extraMaxDays, 0)
-    );
-    return {
-      selectedAddOns,
-      total,
-      minDays,
-      maxDays: Math.max(minDays, maxDays),
-    };
-  }, [pkg, selectedIds]);
+  const calculation = useMemo(
+    () => calculateEstimate(pkg, ESTIMATOR.addOns, selectedIds),
+    [pkg, selectedIds]
+  );
 
   const waMessage = useMemo(() => {
     const lines = [
-      "Hi Studio Nexivo, I used the package & estimate planner:",
+      "Hi Studio Nexivo, I used the founding offer estimate planner:",
       "",
-      `• Package: ${pkg.name} (${pkg.priceLabel})`,
+      `• Package: ${pkg.name} (${pkg.priceLabel}, list ${pkg.listPriceLabel})`,
     ];
     if (calculation.selectedAddOns.length > 0) {
       lines.push("• Add-ons:");
       for (const addon of calculation.selectedAddOns) {
         lines.push(`  - ${addon.name} (+${formatINR(addon.price)})`);
       }
+      lines.push(`• Add-ons subtotal: ${formatINR(calculation.addOnTotal)}`);
     } else {
       lines.push("• Add-ons: None selected");
     }
 
-    if (pkg.isCustom) {
-      lines.push(
-        "",
-        `• Estimated add-ons: ${calculation.total > 0 ? formatINR(calculation.total) : "Custom quote"}`,
-        "• Note: Custom scope based on catalogue size"
-      );
-    } else {
-      lines.push(
-        "",
-        `• Estimated total: ${formatINR(calculation.total)}${pkg.isMonthly ? " (+ monthly package)" : ""}`,
-        `• Typical window: ${calculation.minDays} to ${calculation.maxDays} days`
-      );
-    }
-
-    lines.push("", "Could we discuss scope and timeline?");
+    lines.push(
+      "",
+      `• Estimated total: ${formatINR(calculation.total)}${pkg.isPlus ? "+" : ""}${pkg.isMonthly ? (calculation.selectedAddOns.length ? " for the first month" : " per month") : ""}`,
+      ...(pkg.isMonthly ? [] : [`• Typical delivery: ${DELIVERY_WINDOW.short}`]),
+      pkg.isMonthly
+        ? "• Payment: monthly, in advance"
+        : "• Payment model: ₹999 token → ₹3,000 after homepage design approval → balance on launch day",
+      "",
+      "Could we confirm scope and get started?"
+    );
     return lines.join("\n");
   }, [pkg, calculation]);
 
   const waUrl = buildWhatsAppUrl(waMessage);
-  const deliveryPercent = Math.min(100, Math.round((calculation.maxDays / 21) * 100));
 
   return (
     <section
       id="estimator"
       aria-labelledby="estimator-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
+      {/* Alias anchor so both /pricing#estimate and /pricing#estimator work */}
+      <span id="estimate" className="absolute -top-24 left-0" aria-hidden="true" />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-1/4 hidden h-72 w-72 rounded-full bg-accent/15 blur-3xl sm:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
-            Packages &amp; Estimate Planner
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-spark/50 bg-spark/12 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.06em] text-spark uppercase">
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            {FOUNDING_OFFER_BADGE}
           </span>
           <Title
             id="estimator-heading"
-            className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
+            className="mt-4 max-w-[16ch] font-display text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
           >
             Pick your package.{" "}
-            <span className="text-cobalt-text">See the estimate.</span>
+            <span className="text-cobalt-text">See the exact total.</span>
           </Title>
-          <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
-            Clear starting prices. Choose any web
-            or growth package, toggle optional add-ons, and send it straight to
-            us on WhatsApp.
+          <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.6] text-fg-muted md:text-[16px]">
+            Founding price shown with regular list price struck through. Select
+            any package and toggle optional add-ons — total updates instantly.
+            No GST charged.
           </p>
-        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Category filter pills */}
+          <div
+            role="tablist"
+            aria-label="Filter packages"
+            className="mt-6 flex flex-wrap gap-2"
+          >
+            {(
+              [
+                { id: "all", label: "All packages (11)" },
+                { id: "website", label: "Websites (4)" },
+                { id: "bundle", label: "Launch Bundle" },
+                { id: "monthly", label: "Monthly Growth (6)" },
+              ] as const
+            ).map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`rounded-full border px-4 py-2 font-mono text-[12px] font-bold tracking-[0.06em] uppercase transition-colors ${
+                    active
+                      ? "border-accent bg-accent text-bg"
+                      : "border-line-strong bg-surface text-fg-muted hover:border-fg/40 hover:text-fg"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Packages + Add-ons */}
           <div className="lg:col-span-7">
             <p className="font-mono text-[12px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
               1. Choose base package
             </p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {ESTIMATOR.packages.map((item) => {
+              {visiblePackages.map((item) => {
                 const selected = item.id === pkg.id;
                 return (
                   <button
@@ -129,23 +152,29 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                     className={`relative flex flex-col justify-between rounded-[18px] border p-4 text-left transition-[transform,border-color,background-color] duration-200 active:scale-[0.99] md:p-5 ${
                       selected
                         ? "border-accent bg-surface shadow-[0_0_0_1px_rgba(95,219,174,0.45)]"
-                        : "border-line-strong bg-surface/65 hover:border-fg/35"
+                        : item.highlight
+                          ? "border-spark/60 bg-surface/90 hover:border-spark"
+                          : "border-line-strong bg-surface/70 hover:border-fg/35"
                     }`}
                   >
                     <div className="flex w-full items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span className="font-display text-[17px] font-extrabold leading-[1.15] tracking-[-0.02em] text-fg">
                             {item.name}
                           </span>
                           {item.popular ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-spark px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.06em] text-bg uppercase">
-                              <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-[12px] font-bold tracking-[0.06em] text-bg uppercase">
                               Popular
                             </span>
                           ) : null}
+                          {item.badge ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-spark px-2 py-0.5 font-mono text-[12px] font-bold tracking-[0.05em] text-bg uppercase">
+                              {item.badge}
+                            </span>
+                          ) : null}
                         </div>
-                        <p className="mt-1 text-[12px] text-fg-subtle">
+                        <p className="mt-1 text-[12px] leading-[1.4] text-fg-subtle">
                           {item.bestFor}
                         </p>
                       </div>
@@ -162,20 +191,21 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                       </span>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono tabular-nums">
-                      <span
-                        className={`text-[13px] font-bold ${
-                          selected ? "text-accent" : "text-cobalt-text"
-                        }`}
-                      >
-                        {item.priceLabel}
-                      </span>
-                      <span className="text-[11.5px] text-fg-subtle uppercase">
-                        {item.isCustom
-                          ? "Catalogue-based"
-                          : item.minDays === item.maxDays
-                            ? `~${item.minDays}d setup`
-                            : `${item.minDays}–${item.maxDays}d setup`}
+                    <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-line pt-3 font-mono tabular-nums">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={`text-[15px] font-bold ${
+                            selected ? "text-accent" : "text-cobalt-text"
+                          }`}
+                        >
+                          {item.priceLabel}
+                        </span>
+                        <span className="text-[12px] text-fg-subtle line-through">
+                          {item.listPriceLabel}
+                        </span>
+                      </div>
+                      <span className="text-[12px] text-fg-subtle uppercase">
+                        {item.isMonthly ? "Monthly" : DELIVERY_WINDOW.short}
                       </span>
                     </div>
                   </button>
@@ -184,10 +214,17 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
             </div>
 
             {/* Selected package inclusions */}
-            <div className="mt-5 rounded-[18px] border border-line bg-surface/50 p-5">
-              <p className="font-mono text-[11.5px] font-bold tracking-[0.08em] text-accent uppercase">
-                Included in {pkg.name}
-              </p>
+            <div className="mt-5 rounded-[18px] border border-line bg-surface/60 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
+                  Included in {pkg.name}
+                </p>
+                {pkg.bonusNote ? (
+                  <span className="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[12px] font-bold text-accent uppercase">
+                    Free Google Business Profile
+                  </span>
+                ) : null}
+              </div>
               <ul className="mt-3 grid grid-cols-1 gap-2 text-[13px] text-fg-muted sm:grid-cols-2">
                 {pkg.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2">
@@ -229,7 +266,7 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                     onClick={() => toggleAddOn(addon.id)}
                     className={`group flex flex-col justify-between rounded-[18px] border p-4 text-left transition-[transform,border-color,background-color] duration-200 active:scale-[0.98] md:p-5 ${
                       active
-                        ? "border-accent-sky bg-accent-navy/45 text-fg shadow-[0_0_0_1px_rgba(61,90,255,0.45)]"
+                        ? "border-accent bg-accent/12 text-fg shadow-[0_0_0_1px_rgba(95,219,174,0.45)]"
                         : "border-line-strong bg-surface text-fg hover:border-fg/35"
                     }`}
                   >
@@ -258,13 +295,11 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                     </p>
 
                     <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[12px] tabular-nums">
-                      <span className="font-bold text-cobalt-text">
+                      <span className="font-bold text-accent">
                         +{formatINR(addon.price)}
                       </span>
-                      <span className="text-[11.5px] text-fg-subtle uppercase">
-                        {addon.extraMaxDays > 0
-                          ? `+${addon.extraMinDays}–${addon.extraMaxDays}d`
-                          : "Same window"}
+                      <span className="text-[12px] text-fg-subtle uppercase">
+                        {addon.isMonthly ? "Per month" : "One-time"}
                       </span>
                     </div>
                   </button>
@@ -272,90 +307,100 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
               })}
             </div>
 
-            <p className="mt-4 font-mono text-[12px] text-fg-subtle">
-              Need standalone <span className="text-fg">{ESTIMATOR.standaloneContent.name}</span>?{" "}
-              <span className="text-accent">{ESTIMATOR.standaloneContent.priceLabel}</span> —{" "}
-              {ESTIMATOR.standaloneContent.note}
-            </p>
+            {/* Care Plan note */}
+            <div className="mt-5 flex items-start gap-3 rounded-[16px] border border-line bg-surface/50 p-4 text-[13px] text-fg-muted">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-text"
+                aria-hidden="true"
+              />
+              <p>
+                <strong className="text-fg">
+                  {ESTIMATOR.carePlan.name}: {ESTIMATOR.carePlan.priceLabel}.
+                </strong>{" "}
+                {ESTIMATOR.carePlan.note}
+              </p>
+            </div>
           </div>
 
           {/* Right: Sticky perforated ticket summary */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="overflow-hidden rounded-[22px] border-2 border-bg bg-fg p-5 text-bg shadow-[5px_5px_0_#3D5AFF] sm:rounded-[26px] sm:p-6 sm:shadow-[10px_10px_0_#3D5AFF] md:p-8">
-              <div className="flex items-center justify-between border-b-2 border-dashed border-bg/20 pb-4 font-mono text-[12px] font-bold tracking-[0.08em] uppercase">
+              <div className="flex items-center justify-between gap-2 border-b-2 border-dashed border-bg/20 pb-4 font-mono text-[12px] font-bold tracking-[0.06em] uppercase">
                 <span>Live Estimate</span>
                 <span className="rounded-full bg-spark px-3 py-1 text-bg tabular-nums">
-                  {pkg.isCustom
-                    ? "Custom scope"
-                    : `${calculation.minDays}–${calculation.maxDays} days`}
+                  {pkg.isMonthly ? "Monthly plan" : DELIVERY_WINDOW.short}
                 </span>
               </div>
 
               <div className="mt-6">
-                <p className="font-mono text-[12px] tracking-[0.08em] text-bg/65 uppercase">
-                  {pkg.isCustom ? "Package + add-ons" : "Estimated total"}
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="font-mono text-[12px] tracking-[0.08em] text-bg/65 uppercase">
+                    {pkg.isMonthly && calculation.selectedAddOns.length > 0 ? "First month total" : "Founding total"}
+                  </p>
+                  {calculation.savings > 0 ? (
+                    <span className="font-mono text-[12px] font-bold text-accent-sky uppercase tabular-nums">
+                      Save {formatINR(calculation.savings)}
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Direct synchronous rendering guarantees total always equals pkg + add-ons */}
+                <p
+                  data-testid="estimator-total"
+                  className="mt-1 font-display text-[clamp(2.5rem,5.5vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-bg tabular-nums"
+                >
+                  {formatINR(calculation.total)}
+                  {pkg.isPlus ? "+" : ""}
+                  {pkg.isMonthly && calculation.selectedAddOns.length === 0 ? (
+                    <span className="ml-1 font-mono text-sm font-bold text-bg/65">
+                      /mo*
+                    </span>
+                  ) : null}
                 </p>
-                {pkg.isCustom ? (
-                  <p className="mt-1 font-display text-[clamp(2rem,4.5vw,3rem)] font-extrabold leading-none tracking-[-0.03em] text-bg">
-                    Custom
-                    {calculation.total > 0 ? (
-                      <span className="mt-1 block font-mono text-base font-bold text-bg/70">
-                        + {formatINR(calculation.total)} add-ons
-                      </span>
-                    ) : null}
-                  </p>
-                ) : (
-                  <p className="mt-1 font-display text-[clamp(2.5rem,5.5vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-bg">
-                    <CountUp value={calculation.total} prefix="₹" duration={450} />
-                    {pkg.isMonthly ? (
-                      <span className="ml-1 font-mono text-sm font-bold text-bg/65">
-                        /mo*
-                      </span>
-                    ) : null}
-                  </p>
-                )}
+
+                <p className="mt-1.5 font-mono text-[12px] text-bg/55 line-through tabular-nums">
+                  List total: {formatINR(calculation.listTotal)}
+                  {pkg.isPlus ? "+" : ""}
+                </p>
               </div>
 
-              {!pkg.isCustom ? (
-                <div className="mt-6">
-                  <div className="mb-1.5 flex items-center justify-between font-mono text-[11.5px] font-bold tracking-[0.07em] text-bg/70 uppercase tabular-nums">
-                    <span>Typical window</span>
-                    <span>
-                      {calculation.minDays}–{calculation.maxDays} days
-                    </span>
-                  </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-bg/12">
-                    <div
-                      style={{ width: `${deliveryPercent}%` }}
-                      className="h-full rounded-full bg-bg transition-[width] duration-300 ease-out"
-                    />
-                  </div>
-                </div>
-              ) : null}
-
               <ul className="mt-6 space-y-2.5 border-t-2 border-dashed border-bg/20 pt-5 text-[14px]">
-                <li className="flex items-center justify-between font-semibold">
+                <li className="flex items-center justify-between gap-2 font-semibold">
                   <span>{pkg.name}</span>
                   <span className="tabular-nums">{pkg.priceLabel}</span>
                 </li>
                 {calculation.selectedAddOns.length === 0 ? (
-                  <li className="font-mono text-[12px] text-bg/70 uppercase">
+                  <li className="font-mono text-[12px] text-bg/55 uppercase">
                     No add-ons selected yet
                   </li>
                 ) : (
                   calculation.selectedAddOns.map((addon) => (
                     <li
                       key={addon.id}
-                      className="flex items-center justify-between text-bg/80"
+                      className="flex items-center justify-between gap-2 text-bg/85"
                     >
                       <span>+ {addon.name}</span>
-                      <span className="font-medium tabular-nums">
-                        {formatINR(addon.price)}
+                      <span className="font-semibold tabular-nums">
+                        +{formatINR(addon.price)}
                       </span>
                     </li>
                   ))
                 )}
               </ul>
+
+              {/* Payment milestone reminder */}
+              <div className="mt-5 rounded-[14px] border border-bg/15 bg-bg/[0.06] px-4 py-3 font-mono text-[12px] leading-[1.55] text-bg/80">
+                 {pkg.isMonthly ? (
+                  <>
+                    <strong className="text-bg">Payment:</strong> monthly in advance, no GST. Add-ons are added to your first month.
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-bg">Pay safely:</strong> ₹999 token → ₹3,000 after homepage design approval → balance on
+                    launch day. UPI monthly instalments available. No GST.
+                  </>
+                )}
+              </div>
 
               <a
                 href={waUrl}
@@ -372,16 +417,16 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                     package: pkg.id,
                   });
                 }}
-                className="mt-7 inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-bg px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-fg uppercase transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-bg px-6 font-mono text-[12px] font-bold tracking-[0.08em] text-fg uppercase transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
                 Send estimate on WhatsApp
               </a>
 
-              <p className="mt-3 text-center font-mono text-[11.5px] tracking-[0.04em] text-bg/60">
+              <p className="mt-3 text-center font-mono text-[12px] leading-[1.45] text-bg/60">
                 {pkg.isMonthly
-                  ? "*Add-ons are one-time unless marked monthly. Final scope confirmed on WhatsApp."
-                  : "Opens WhatsApp prefilled with your package & add-ons."}
+                  ? "*Monthly plan paid in advance; SEO min 3 months; ad spend paid directly to Google/Meta."
+                  : "Founding offer — first 5 clients only, in exchange for a testimonial."}
               </p>
             </div>
           </div>
