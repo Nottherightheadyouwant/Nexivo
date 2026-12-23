@@ -84,7 +84,7 @@ export function Estimator() {
     <section
       id="estimator"
       aria-labelledby="estimator-heading"
-      className="relative overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
     >
       <div
         aria-hidden="true"

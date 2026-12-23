@@ -168,7 +168,7 @@ export default async function ServiceDetailPage({
                   {service.ctaLabel}
                 </a>
                 <Link
-                  href="/pricing"
+                  href="/pricing#estimator"
                   className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-bg/25 px-5 font-mono text-[11px] font-bold tracking-[0.07em] text-bg uppercase hover:bg-bg/10"
                 >
                   Open full estimator
