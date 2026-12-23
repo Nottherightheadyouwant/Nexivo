@@ -399,7 +399,7 @@ https://www.studionexivo.com/pricing`;
 Thank you! Founder **Jay Parmar** will assist you directly with custom project scope, fixed pricing, and timelines.
 
 • *WhatsApp / Phone*: +91 97244 70737
-• *Email*: hello@studionexivo.com
+• *Email*: studio.nexivo@gmail.com
 • *Website*: https://www.studionexivo.com/
 
 Please tell us a bit about your business name and goals, and Jay will reply shortly!`;
@@ -414,7 +414,7 @@ Please tell us a bit about your business name and goals, and Jay will reply shor
   }
 
   if (lower.includes('location') || lower.includes('office') || lower.includes('where')) {
-    await msg.reply('*Where we are*: We are based in Ahmedabad, India, and one of our founders works from the UK. Hours: Monday to Saturday, 10 AM to 7 PM IST.');
+    await msg.reply('*Where we are*: We work remotely and do not have an office. One founder is in Ahmedabad, India, and the other is in the UK. Hours: Monday to Saturday, 10 AM to 7 PM IST.');
     return;
   }
 

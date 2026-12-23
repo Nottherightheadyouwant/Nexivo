@@ -30,14 +30,16 @@ export const SITE = {
     region: "Gujarat",
     country: "India",
     countryCode: "IN",
-    // Add the full street address and PIN code here and it appears in the footer, /contact and schema
-    streetAddress: "Chandkheda",
-    postalCode: "382424",
+    // No office: the studio works remotely. If that changes, add the address here and it appears in the footer, /contact and schema
+    streetAddress: "",
+    postalCode: "",
   },
   // Opening hours shown on /contact and LocalBusiness schema
   openingHours: "Mon–Sat, 10 AM – 7 PM IST",
   hoursDisplay: "Monday to Saturday, 10 AM to 7 PM IST",
   locationDisplay: "Ahmedabad, India & the UK",
+  // No office yet: shown wherever a location is
+  remoteNote: "We work remotely, by call and WhatsApp",
   // Google Search Console verification: never remove, or the property loses access
   googleSiteVerification: "hlSMwYjssYtebRyNofidgcSSmDvGKe9-UN9i2HJmigk",
   // Google Tag Manager container. GA4 (G-0CZB6VMWHG) fires inside it, so it is NOT loaded separately.
@@ -53,7 +55,7 @@ export const SITE = {
     whatsappDisplay: "+91 97244 70737",
     whatsappNumber: "919724470737",
     phoneHref: "tel:+919724470737",
-    email: "hello@studionexivo.com",
+    email: "studio.nexivo@gmail.com",
     instagramHandle: "@studio.nexivo",
     instagramUrl: "https://instagram.com/studio.nexivo",
     // Direct Maps listing. The share.google link opens a search page that also lists look-alike studios.
@@ -774,6 +776,6 @@ export const FAQS = [
   },
   {
     q: "How fast do you reply if I message or request a call?",
-    a: "We reply within 2 working hours (Mon–Sat, 10 AM – 7 PM IST). Call or WhatsApp +91 97244 70737, email hello@studionexivo.com, or request a call at /book.",
+    a: "We reply within 2 working hours (Mon–Sat, 10 AM – 7 PM IST). Call or WhatsApp +91 97244 70737, email studio.nexivo@gmail.com, or request a call at /book.",
   },
 ] as const;

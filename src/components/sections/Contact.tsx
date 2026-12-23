@@ -243,6 +243,7 @@ export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                     {SITE.location.postalCode ? ` ${SITE.location.postalCode}` : ""},{" "}
                     {SITE.location.country}
                   </p>
+                  <p className="mt-0.5 text-[13px] text-fg-muted">{SITE.remoteNote}</p>
                 </div>
               </div>
 

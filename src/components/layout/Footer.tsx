@@ -65,7 +65,7 @@ export function Footer() {
                   : ""}
                 {SITE.location.city}, {SITE.location.region}
                 {SITE.location.postalCode ? ` ${SITE.location.postalCode}` : ""},{" "}
-                {SITE.location.country}
+                {SITE.location.country} · {SITE.remoteNote}
               </span>
             </p>
             <p className="mt-2 font-mono text-[12px] tracking-[0.05em] text-fg-subtle">
