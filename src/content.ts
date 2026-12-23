@@ -721,7 +721,7 @@ export const FOUNDERS = [
     note: "Leads Google Maps ranking, SEO, paid ads, and enquiry growth — working directly with you, 1:1.",
     // TODO: Jay / Saurav to add verified experience / credentials summary for /about
     experienceNote: "",
-    image: "/images/founders/saurav.webp" as string,
+    image: "/images/founders/saurav-london.webp" as string,
   },
 ] as const;
 
