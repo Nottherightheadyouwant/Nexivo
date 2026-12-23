@@ -95,6 +95,16 @@ export function Founders() {
                       {founder.experienceNote}
                     </p>
                   ) : null}
+                  <a
+                    href={founder.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${founder.name} on LinkedIn`}
+                    className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-semibold text-fg underline underline-offset-4 hover:text-accent"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </article>
               </Reveal>
             );

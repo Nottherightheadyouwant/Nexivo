@@ -31,8 +31,8 @@ export const SITE = {
     country: "India",
     countryCode: "IN",
     // Add the full street address and PIN code here and it appears in the footer, /contact and schema
-    streetAddress: "",
-    postalCode: "",
+    streetAddress: "Chandkheda",
+    postalCode: "382424",
   },
   // Opening hours shown on /contact and LocalBusiness schema
   openingHours: "Mon–Sat, 10 AM – 7 PM IST",
@@ -56,11 +56,11 @@ export const SITE = {
     email: "hello@studionexivo.com",
     instagramHandle: "@studio.nexivo",
     instagramUrl: "https://instagram.com/studio.nexivo",
-    // TODO: Jay to add verified Google Business Profile URL & review link
-    googleBusinessUrl: "" as string,
+    // Direct Maps listing. The share.google link opens a search page that also lists look-alike studios.
+    googleBusinessUrl: "https://www.google.com/maps?cid=8748755244988496276" as string,
+    // Add the review link once Google has verified the profile
     googleReviewUrl: "" as string,
-    // TODO: Jay to add verified LinkedIn company/profile URL
-    linkedinUrl: "" as string,
+    linkedinUrl: "https://www.linkedin.com/in/nexivo-undefined-5932ba458" as string,
   },
   proof: {
     // Matches the three projects in WORK below. Update both together.
@@ -729,8 +729,8 @@ export const FOUNDERS = [
     locationHead: "India Head",
     role: "Founder · Design & Website Lead",
     note: "Leads design direction, mobile-first builds, and fast page delivery — working directly with you, 1:1.",
-    // Add Jay's verified experience here and it appears on his card and on /about
-    experienceNote: "" as string,
+    experienceNote: "The studio's mastermind: a jack of all trades, and master of them all." as string,
+    linkedinUrl: "https://www.linkedin.com/in/jay-parmar-b5190b309/",
     image: "/images/founders/jay.webp" as string,
   },
   {
@@ -740,6 +740,7 @@ export const FOUNDERS = [
     note: "Leads Google Maps ranking, SEO, paid ads, and enquiry growth — working directly with you, 1:1.",
     experienceNote:
       "Completing an MA in Digital Marketing at the University of Portsmouth. HubSpot Academy certified in Social Media." as string,
+    linkedinUrl: "https://www.linkedin.com/in/sauravvaghela19/",
     image: "/images/founders/saurav-portrait.webp" as string,
   },
 ] as const;

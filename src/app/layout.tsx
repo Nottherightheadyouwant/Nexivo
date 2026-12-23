@@ -128,6 +128,7 @@ function StructuredData() {
           "@type": "Person",
           name: founder.name,
           jobTitle: `${founder.locationHead} — ${founder.role}`,
+          sameAs: [founder.linkedinUrl],
         })),
       },
       {

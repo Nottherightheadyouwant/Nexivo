@@ -199,7 +199,7 @@ export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
                         Google Business Profile
                       </p>
                       <p className="text-[15px] font-semibold text-fg">
-                        View location &amp; reviews
+                        View on Google Maps
                       </p>
                     </div>
                   </div>
