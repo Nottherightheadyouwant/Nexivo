@@ -63,7 +63,7 @@ export function Founders() {
                           alt={founder.name}
                           fill
                           sizes="112px"
-                          className="object-cover"
+                          className="object-cover object-top"
                         />
                       ) : (
                         <span aria-hidden="true">{MONOGRAMS[idx] ?? founder.name[0]}</span>
