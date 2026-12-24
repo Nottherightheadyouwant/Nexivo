@@ -62,7 +62,7 @@ export const SITE = {
     googleBusinessUrl: "https://www.google.com/maps?cid=8748755244988496276" as string,
     // Add the review link once Google has verified the profile
     googleReviewUrl: "" as string,
-    linkedinUrl: "https://www.linkedin.com/in/nexivo-studio-5932ba458/" as string,
+    linkedinUrl: "https://www.linkedin.com/company/studionexivo/" as string,
   },
   proof: {
     // Matches the three projects in WORK below. Update both together.
