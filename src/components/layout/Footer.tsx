@@ -145,74 +145,67 @@ export function Footer() {
               <p className="font-mono text-[12px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
                 Connect
               </p>
-              <ul className="mt-4 space-y-2.5 text-[14px] text-fg-muted">
-                <li>
-                  <a
-                    href={SITE.contact.phoneHref}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-accent tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                    {SITE.contact.whatsappDisplay}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-                  >
-                    <BrandIcon name="whatsapp" className="h-4 w-4 shrink-0" />
-                    WhatsApp
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${SITE.contact.email}`}
-                    className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] tracking-[-0.01em] break-all transition-colors hover:text-cobalt-text"
-                  >
-                    <BrandIcon name="gmail" className="h-4 w-4 shrink-0" />
-                    {SITE.contact.email}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE.contact.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-                  >
-                    <BrandIcon name="instagram" className="h-4 w-4 shrink-0" />
-                    {SITE.contact.instagramHandle}
-                  </a>
-                </li>
-                {SITE.contact.googleBusinessUrl ? (
-                  <li>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {[
+                  {
+                    label: `Call ${SITE.contact.whatsappDisplay}`,
+                    href: SITE.contact.phoneHref,
+                    icon: <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />,
+                  },
+                  {
+                    label: "Chat on WhatsApp",
+                    href: waUrl,
+                    external: true,
+                    onClick: () => trackEvent("whatsapp_click", { source: "footer" }),
+                    icon: <BrandIcon name="whatsapp" className="h-[18px] w-[18px]" />,
+                  },
+                  {
+                    label: `Email ${SITE.contact.email}`,
+                    href: `mailto:${SITE.contact.email}`,
+                    icon: <BrandIcon name="gmail" className="h-[18px] w-[18px]" />,
+                  },
+                  {
+                    label: `Instagram ${SITE.contact.instagramHandle}`,
+                    href: SITE.contact.instagramUrl,
+                    external: true,
+                    icon: <BrandIcon name="instagram" className="h-[18px] w-[18px]" />,
+                  },
+                  ...(SITE.contact.googleBusinessUrl
+                    ? [
+                        {
+                          label: "Google Business Profile",
+                          href: SITE.contact.googleBusinessUrl,
+                          external: true,
+                          icon: <BrandIcon name="google" className="h-[18px] w-[18px]" />,
+                        },
+                      ]
+                    : []),
+                  ...(SITE.contact.linkedinUrl
+                    ? [
+                        {
+                          label: "LinkedIn",
+                          href: SITE.contact.linkedinUrl,
+                          external: true,
+                          icon: <BrandIcon name="linkedin" className="h-[18px] w-[18px]" />,
+                        },
+                      ]
+                    : []),
+                ].map((item) => (
+                  <li key={item.label}>
                     <a
-                      href={SITE.contact.googleBusinessUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                      href={item.href}
+                      aria-label={item.label}
+                      title={item.label}
+                      {...("external" in item && item.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      onClick={"onClick" in item ? item.onClick : undefined}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface transition-colors hover:border-accent"
                     >
-                      <BrandIcon name="google" className="h-4 w-4 shrink-0" />
-                      Google Business Profile
+                      {item.icon}
                     </a>
                   </li>
-                ) : null}
-                {SITE.contact.linkedinUrl ? (
-                  <li>
-                    <a
-                      href={SITE.contact.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-text"
-                    >
-                      <BrandIcon name="linkedin" className="h-4 w-4 shrink-0" />
-                      LinkedIn
-                    </a>
-                  </li>
-                ) : null}
+                ))}
               </ul>
             </div>
 
