@@ -71,6 +71,23 @@ export function Footer() {
             <p className="mt-2 font-mono text-[11px] tracking-[0.05em] text-fg-subtle">
               {SITE.openingHours} · {SITE.responsePromise}
             </p>
+            <a
+              href="https://businessfirms.co/company/nexivo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://businessfirms.co/images/bfirms-certified.png"
+                alt="Studio Nexivo on BusinessFirms"
+                width={110}
+                height={121}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-[110px]"
+              />
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-3">
