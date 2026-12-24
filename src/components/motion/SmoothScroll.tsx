@@ -43,21 +43,28 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       if (!isSamePageHash) return;
 
       const id = href.replace(/^\/?#/, "");
-      if (!id) return;
+      if (!id || id === "main-content") return;
 
       const el = document.getElementById(id);
       if (!el) return;
 
+      // Stop here, before Next's Link handler runs: two scrolls at once fought each other,
+      // and a second click on the same hash did nothing at all.
       event.preventDefault();
-      // Lenis already applies the CSS scroll-padding and scroll-margin, so no extra offset
-      lenis.scrollTo(el);
-      window.history.pushState(null, "", `#${id}`);
+      event.stopPropagation();
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      // Measured from the real scroll position, so it lands right however the page was scrolled
+      const y = el.getBoundingClientRect().top + window.scrollY - pad - margin;
+      lenis.scrollTo(Math.max(0, y), { force: true });
+      if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
     };
 
-    document.addEventListener("click", onAnchorClick);
+    // Capture phase: runs before React's click handlers
+    document.addEventListener("click", onAnchorClick, true);
 
     return () => {
-      document.removeEventListener("click", onAnchorClick);
+      document.removeEventListener("click", onAnchorClick, true);
       gsap.ticker.remove(onTick);
       lenis.destroy();
     };
