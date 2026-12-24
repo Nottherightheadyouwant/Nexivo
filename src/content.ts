@@ -39,7 +39,7 @@ export const SITE = {
   hoursDisplay: "Monday to Saturday, 10 AM to 7 PM IST",
   locationDisplay: "Ahmedabad, India & the UK",
   // No office yet: shown wherever a location is
-  remoteNote: "We work remotely (UK based company)",
+  remoteNote: "We work remotely, with founders in India and the UK",
   // Google Search Console verification: never remove, or the property loses access
   googleSiteVerification: "hlSMwYjssYtebRyNofidgcSSmDvGKe9-UN9i2HJmigk",
   // Google Tag Manager container. GA4 (G-0CZB6VMWHG) fires inside it, so it is NOT loaded separately.
