@@ -76,27 +76,29 @@ export function Footer() {
               <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
                 Find us on
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="mt-3 flex flex-wrap items-center gap-5">
                 <a
                   href="https://businessfirms.co/company/nexivo"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Studio Nexivo on BusinessFirms"
-                  className="inline-flex h-[72px] items-center rounded-2xl border border-line bg-surface px-3 transition-colors hover:border-accent"
+                  className="inline-flex items-center transition-opacity hover:opacity-85"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://businessfirms.co/images/bfirms-certified.png"
                     alt="Verified on BusinessFirms"
-                    width={52}
-                    height={57}
+                    width={82}
+                    height={90}
                     loading="lazy"
                     decoding="async"
-                    className="h-[57px] w-auto"
+                    className="h-[90px] w-auto"
                   />
                 </a>
-                <div className="flex h-[72px] w-[256px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface px-2 transition-colors hover:border-accent">
-                  <TrustpilotWidget />
+                <div className="h-[63px] w-[278px]">
+                  <div className="w-[232px] origin-top-left scale-[1.2]">
+                    <TrustpilotWidget />
+                  </div>
                 </div>
               </div>
             </div>
