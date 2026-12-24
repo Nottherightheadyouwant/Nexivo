@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 type AuditCategory = {
   score: number | null;
@@ -71,6 +72,12 @@ function tooMany(ip: string): boolean {
   return recent.length > LIMIT;
 }
 
+// Results are cached for an hour per URL and device, so repeat checks don't spend quota.
+const cache = new Map<string, { at: number; body: unknown }>();
+const CACHE_MS = 60 * 60 * 1000;
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export async function GET(request: NextRequest) {
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   if (tooMany(ip)) {
@@ -94,6 +101,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const cacheKey = `${strategy}|${targetUrl}`;
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.at < CACHE_MS) {
+    return NextResponse.json(cached.body);
+  }
+
   const endpoint = new URL(
     "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
   );
@@ -108,22 +121,39 @@ export async function GET(request: NextRequest) {
   const apiKey = process.env.PAGESPEED_API_KEY || process.env.VITE_PAGESPEED_API_KEY;
   if (apiKey) {
     endpoint.searchParams.set("key", apiKey);
+  } else {
+    // Without a key every keyless caller shares one tiny Google quota, so 429s are almost certain.
+    console.warn("[audit] PAGESPEED_API_KEY is not set; PageSpeed requests will hit the shared quota.");
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 28000);
+  const timeout = setTimeout(() => controller.abort(), 45000);
 
   try {
-    const res = await fetch(endpoint.toString(), {
-      signal: controller.signal,
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-    });
+    const call = () =>
+      fetch(endpoint.toString(), {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+    let res = await call();
+    // A short burst limit often clears within a second or two, so try once more.
+    if (res.status === 429) {
+      await wait(2000);
+      res = await call();
+    }
 
     const data = (await res.json()) as PageSpeedResponse;
 
     if (!res.ok) {
       const rateLimited = res.status === 429;
+      if (!rateLimited) console.error("[audit] PageSpeed error", res.status, data.error?.message);
+      if (/api key/i.test(data.error?.message || "")) {
+        return NextResponse.json(
+          { error: "The speed check is being set up. Send us the URL on WhatsApp for a free manual check." },
+          { status: 503 }
+        );
+      }
       return NextResponse.json(
         {
           error: rateLimited
@@ -139,7 +169,7 @@ export async function GET(request: NextRequest) {
     const cats = lr?.categories;
     const audits = lr?.audits ?? {};
 
-    return NextResponse.json({
+    const body = {
       url: lr?.finalUrl ?? targetUrl,
       strategy,
       scores: {
@@ -154,7 +184,10 @@ export async function GET(request: NextRequest) {
         cls: audits["cumulative-layout-shift"]?.displayValue ?? "—",
         tbt: audits["total-blocking-time"]?.displayValue ?? "—",
       },
-    });
+    };
+    if (cache.size > 500) cache.clear();
+    cache.set(cacheKey, { at: Date.now(), body });
+    return NextResponse.json(body);
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
     return NextResponse.json(

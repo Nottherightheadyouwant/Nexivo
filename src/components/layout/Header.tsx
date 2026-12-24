@@ -41,6 +41,8 @@ function ServicesMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // When hover opens the menu, the click that usually follows must not close it again.
+  const hoverOpenedAt = useRef(0);
   const active = pathname === "/services" || pathname.startsWith("/services/");
 
   useEffect(() => setOpen(false), [pathname]);
@@ -63,7 +65,10 @@ function ServicesMenu({ pathname }: { pathname: string }) {
 
   const show = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpen(true);
+    setOpen((v) => {
+      if (!v) hoverOpenedAt.current = Date.now();
+      return true;
+    });
   };
   const hideSoon = () => {
     closeTimer.current = setTimeout(() => setOpen(false), 150);
@@ -83,7 +88,13 @@ function ServicesMenu({ pathname }: { pathname: string }) {
         type="button"
         aria-expanded={open}
         aria-controls="services-menu"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (open && Date.now() - hoverOpenedAt.current < 1000) {
+            hoverOpenedAt.current = 0;
+            return;
+          }
+          setOpen((v) => !v);
+        }}
         className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-[0.07em] uppercase transition-colors ${
           active || open ? "bg-surface-elevated text-accent" : "text-fg-muted hover:bg-surface-elevated hover:text-fg"
         }`}
