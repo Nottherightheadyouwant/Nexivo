@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/Analytics";
-import { ArrowUp, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { NAV_LINKS, SITE, HERO } from "@/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { TrustpilotWidget } from "./TrustpilotWidget";
+import { BrandIcon } from "./brandIcons";
 
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -150,7 +151,7 @@ export function Footer() {
                     href={SITE.contact.phoneHref}
                     className="inline-flex items-center gap-2 transition-colors hover:text-accent tabular-nums"
                   >
-                    <Phone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     {SITE.contact.whatsappDisplay}
                   </a>
                 </li>
@@ -162,7 +163,7 @@ export function Footer() {
                     onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
                     className="inline-flex items-center gap-2 transition-colors hover:text-accent"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <BrandIcon name="whatsapp" className="h-4 w-4 shrink-0" />
                     WhatsApp
                   </a>
                 </li>
@@ -171,7 +172,7 @@ export function Footer() {
                     href={`mailto:${SITE.contact.email}`}
                     className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] tracking-[-0.01em] break-all transition-colors hover:text-cobalt-text"
                   >
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-cobalt-text" aria-hidden="true" />
+                    <BrandIcon name="gmail" className="h-4 w-4 shrink-0" />
                     {SITE.contact.email}
                   </a>
                 </li>
@@ -182,7 +183,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-accent"
                   >
-                    <Instagram className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <BrandIcon name="instagram" className="h-4 w-4 shrink-0" />
                     {SITE.contact.instagramHandle}
                   </a>
                 </li>
@@ -194,7 +195,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 transition-colors hover:text-accent"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      <BrandIcon name="google" className="h-4 w-4 shrink-0" />
                       Google Business Profile
                     </a>
                   </li>
@@ -207,7 +208,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-text"
                     >
-                      <ArrowUpRight className="h-3.5 w-3.5 text-cobalt-text" aria-hidden="true" />
+                      <BrandIcon name="linkedin" className="h-4 w-4 shrink-0" />
                       LinkedIn
                     </a>
                   </li>
