@@ -729,9 +729,10 @@ export const FOUNDERS = [
   {
     name: "Jay Parmar",
     locationHead: "India Head",
-    role: "Founder · Design & Website Lead",
-    note: "Leads design direction, mobile-first builds, and fast page delivery — working directly with you, 1:1.",
-    experienceNote: "The studio's mastermind: a jack of all trades, and master of them all." as string,
+    role: "Founder · Design & Development Lead",
+    note: "Leads web design, development, mobile speed, and website launches — working directly with you, 1:1.",
+    experienceNote:
+      "Bachelor's in Computer Science, specialising in AI & ML, and a former cybersecurity intern. Explores software and database architecture, builds scalable systems, and makes exceptional websites." as string,
     linkedinUrl: "https://www.linkedin.com/in/jay-parmar-b5190b309/",
     image: "/images/founders/jay.webp" as string,
   },
