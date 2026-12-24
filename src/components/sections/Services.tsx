@@ -57,7 +57,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative overflow-x-clip border-t border-line bg-bg py-16 md:py-20"
     >
       <div
         aria-hidden="true"
@@ -82,7 +82,7 @@ export function Services() {
 
           <Link
             href="/services"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-2.5 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-surface px-5 py-2.5 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
           >
             All service pages
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

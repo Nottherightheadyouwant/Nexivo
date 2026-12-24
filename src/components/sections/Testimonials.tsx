@@ -12,7 +12,7 @@ export function Testimonials() {
     <section
       id="words"
       aria-labelledby="words-heading"
-      className="relative scroll-mt-24 overflow-x-clip bg-accent-sky py-20 text-fg md:py-28"
+      className="relative overflow-x-clip bg-accent-sky py-16 text-fg md:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

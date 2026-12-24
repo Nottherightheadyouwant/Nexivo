@@ -51,8 +51,9 @@ export function JourneySection() {
     const { gsap, ScrollTrigger } = getGsap();
     const mm = gsap.matchMedia();
 
-    // Desktop (>= 1024px): pinned scroll story
-    mm.add("(min-width: 1024px)", () => {
+    // Desktop: the stage sticks with CSS (see .journey-track in globals.css) and this only reads progress.
+    // The track's height is in the page from the first paint, so links to sections below land correctly.
+    mm.add("(min-width: 1024px) and (min-height: 600px)", () => {
       const pinEl = desktopPinRef.current;
       if (!pinEl) return;
 
@@ -60,11 +61,7 @@ export function JourneySection() {
       const st = ScrollTrigger.create({
         trigger: pinEl,
         start: "top top",
-        end: () => `+=${totalSteps * 460}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.35,
-        anticipatePin: 1,
+        end: "bottom bottom",
         onUpdate: (self) => {
           const p = self.progress;
           if (desktopRailRef.current) {
@@ -141,10 +138,10 @@ export function JourneySection() {
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg"
+      className="relative overflow-x-clip border-t border-line bg-bg"
     >
       {/* Header */}
-      <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-20 md:px-8 md:pb-12 md:pt-28 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-16 md:px-8 md:pb-10 md:pt-20 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1 font-mono text-[12px] font-bold tracking-[0.08em] text-accent uppercase">
@@ -159,7 +156,7 @@ export function JourneySection() {
             </h2>
           </div>
 
-          <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-line-strong bg-surface px-4 py-2 font-mono text-[12px] font-semibold tracking-[0.06em] text-fg uppercase tabular-nums">
+          <div className="inline-flex w-fit shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-line-strong bg-surface px-4 py-2 font-mono text-[12px] font-semibold tracking-[0.06em] text-fg uppercase tabular-nums">
             <span className="dot-pulse h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             {JOURNEY.deliveryWindow.label}
           </div>
@@ -169,8 +166,9 @@ export function JourneySection() {
       {/* DESKTOP (>= 1024px): Pinned interactive stage */}
       <div
         ref={desktopPinRef}
-        className="relative hidden min-h-[100svh] items-center overflow-hidden border-t border-line/70 lg:flex"
+        className="journey-track relative hidden border-t border-line/70 lg:block"
       >
+      <div className="journey-stage relative flex min-h-[560px] items-center overflow-hidden">
         {/* Dynamic chapter mood glow */}
         <div
           aria-hidden="true"
@@ -186,7 +184,7 @@ export function JourneySection() {
           {activeStep.index}
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-12 items-center gap-8 px-8 pb-8 pt-20 xl:gap-10 xl:px-12 xl:pb-12 xl:pt-24">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-12 items-center gap-8 px-8 pb-6 pt-20 xl:gap-10 xl:px-12">
           {/* Left column: Glowing path + punchy interactive stops */}
           <div className="relative col-span-6 pl-10">
             <div
@@ -224,7 +222,7 @@ export function JourneySection() {
                       aria-current={isActive ? "step" : undefined}
                       className={`w-full rounded-[16px] px-4 py-2.5 text-left transition-[opacity,transform,background-color,border-color] duration-300 xl:py-3 ${isActive
                         ? "translate-x-1 border border-accent/50 bg-surface/95 opacity-100 shadow-xl"
-                        : "border border-transparent opacity-45 hover:opacity-85"
+                        : "border border-transparent opacity-80 hover:opacity-100"
                         }`}
                     >
                       <div className="flex items-center justify-between gap-4">
@@ -245,7 +243,7 @@ export function JourneySection() {
                           {step.daysLabel}
                         </span>
                       </div>
-                      <p className="mt-1 pl-[30px] text-[14px] leading-[1.48] text-fg-muted">
+                      <p className={isActive ? "mt-1.5 pl-[30px] text-[15px] leading-[1.5] text-fg-muted" : "sr-only"}>
                         {step.lines[0]} {step.lines[1]}
                       </p>
                     </button>
@@ -316,9 +314,10 @@ export function JourneySection() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* MOBILE (< 1024px): Unpinned smooth vertical timeline */}
-      <div className="px-5 pb-24 md:px-8 lg:hidden">
+      <div className="px-5 pb-16 md:px-8 lg:hidden">
         <div aria-hidden="true" className="sticky top-[74px] z-20 mb-8 rounded-full border border-line-strong bg-bg/95 px-4 py-2.5 shadow-xl backdrop-blur-xl">
           <div className="mb-1.5 flex items-center justify-between font-mono text-[12px] font-bold tracking-[0.06em] uppercase tabular-nums">
             <span className="text-accent">

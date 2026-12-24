@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, MessageCircle, Plus, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DELIVERY_WINDOW, ESTIMATOR, FOUNDING_OFFER_BADGE } from "@/content";
 import { calculateEstimate } from "@/lib/estimator";
 import { buildWhatsAppUrl, formatINR } from "@/lib/whatsapp";
@@ -14,6 +14,21 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
   const [selectedPkgId, setSelectedPkgId] = useState<string>("starter");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [filter, setFilter] = useState<GroupFilter>("all");
+
+  // "Select in estimator" links choose the package too, from another page or on this one
+  useEffect(() => {
+    const choose = (id: string | null | undefined) => {
+      if (id && ESTIMATOR.packages.some((p) => p.id === id)) {
+        setFilter("all");
+        setSelectedPkgId(id);
+      }
+    };
+    choose(new URLSearchParams(window.location.search).get("package"));
+    const onClick = (e: MouseEvent) =>
+      choose((e.target as HTMLElement | null)?.closest<HTMLElement>("[data-estimate-package]")?.dataset.estimatePackage);
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const pkg =
     ESTIMATOR.packages.find((p) => p.id === selectedPkgId) ??
@@ -70,10 +85,10 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
     <section
       id="estimator"
       aria-labelledby="estimator-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative overflow-x-clip border-t border-line bg-bg py-16 md:py-20"
     >
       {/* Alias anchor so both /pricing#estimate and /pricing#estimator work */}
-      <span id="estimate" className="absolute -top-24 left-0" aria-hidden="true" />
+      <span id="estimate" className="absolute left-0 top-0" aria-hidden="true" />
 
       <div
         aria-hidden="true"
@@ -88,7 +103,7 @@ export function Estimator({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
           </span>
           <Title
             id="estimator-heading"
-            className="mt-4 max-w-[16ch] font-display text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
+            className="mt-4 max-w-[24ch] font-display text-[clamp(2.1rem,4vw,3.2rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-fg uppercase"
           >
             Pick your package.{" "}
             <span className="text-cobalt-text">See the exact total.</span>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-16 md:pt-20">
+    <div className="pt-10 md:pt-12">
       <Contact titleAs="h1" />
     </div>
   );

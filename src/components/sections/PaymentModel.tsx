@@ -13,7 +13,7 @@ export function PaymentModel({ showLaunchBundle = true }: PaymentModelProps) {
     <section
       id="payment-plan"
       aria-labelledby="payment-plan-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-surface/60 py-16 md:py-24"
+      className="relative overflow-x-clip border-t border-line bg-surface/60 py-16 md:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -144,7 +144,8 @@ export function PaymentModel({ showLaunchBundle = true }: PaymentModelProps) {
               </div>
 
               <Link
-                href="/pricing#estimate"
+                href="/pricing?package=launch-bundle#estimate"
+                data-estimate-package="launch-bundle"
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-bg px-6 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase transition-transform hover:scale-[1.02]"
               >
                 Select in estimator

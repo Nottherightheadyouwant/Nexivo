@@ -49,7 +49,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       if (!el) return;
 
       event.preventDefault();
-      lenis.scrollTo(el, { offset: -72 });
+      // Lenis already applies the CSS scroll-padding and scroll-margin, so no extra offset
+      lenis.scrollTo(el);
       window.history.pushState(null, "", `#${id}`);
     };
 

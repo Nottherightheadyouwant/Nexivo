@@ -138,7 +138,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${SITE.contact.email}`}
-                    className="inline-flex items-center gap-2 break-all transition-colors hover:text-cobalt-text"
+                    className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] tracking-[-0.01em] break-all transition-colors hover:text-cobalt-text"
                   >
                     <Mail className="h-3.5 w-3.5 shrink-0 text-cobalt-text" aria-hidden="true" />
                     {SITE.contact.email}

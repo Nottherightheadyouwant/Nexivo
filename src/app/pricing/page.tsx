@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="pt-16 md:pt-20">
+    <div className="pt-10 md:pt-12">
       <Estimator titleAs="h1" />
       <PaymentModel />
       <Faq />

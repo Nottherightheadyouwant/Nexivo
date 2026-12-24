@@ -117,7 +117,7 @@ export function AuditTool({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
     <section
       id="audit"
       aria-labelledby="audit-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-surface/60 py-20 md:py-28"
+      className="relative overflow-x-clip border-t border-line bg-surface/60 py-16 md:py-20"
     >
       <div
         aria-hidden="true"
@@ -133,7 +133,7 @@ export function AuditTool({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
           </span>
           <Title
             id="audit-heading"
-            className="mx-auto mt-4 max-w-[18ch] font-display text-[clamp(2rem,4.8vw,3.5rem)] font-extrabold leading-[1.0] tracking-[-0.04em] text-fg uppercase"
+            className="mx-auto mt-4 max-w-[24ch] font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold leading-[1.0] tracking-[-0.04em] text-fg uppercase"
           >
             No website?{" "}
             <span className="text-accent">Get a free homepage sample.</span>

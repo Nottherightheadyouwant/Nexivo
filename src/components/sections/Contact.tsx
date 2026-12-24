@@ -77,7 +77,7 @@ export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" } = {}) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative overflow-x-clip border-t border-line bg-bg py-16 md:py-20"
     >
       <div
         aria-hidden="true"

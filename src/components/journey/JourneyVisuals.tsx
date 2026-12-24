@@ -162,18 +162,14 @@ function DesignStage() {
 function BuildStage() {
   return (
     <div className="relative flex h-full w-full items-center justify-center gap-3 p-5 sm:gap-5 sm:p-7">
-      {/* Code block */}
-      <div className="w-[56%] -rotate-2 rounded-[16px] border border-line-strong bg-[#0D0D0B] p-3.5 font-mono text-[12px] leading-[1.7] shadow-2xl sm:p-4 sm:text-[12px]">
-        <div className="mb-2 flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-accent" />
-          <span className="h-2 w-2 rounded-full bg-accent-sky" />
-          <span className="h-2 w-2 rounded-full bg-fg/30" />
-        </div>
-        <p className="text-cobalt-text">&lt;Page speed=&quot;fast&quot;&gt;</p>
-        <p className="pl-3 text-fg/85">&lt;MobileFirst /&gt;</p>
-        <p className="pl-3 text-accent">&lt;SEO ready /&gt;</p>
-        <p className="pl-3 text-fg/75">&lt;EasyEdits optional /&gt;</p>
-        <p className="text-cobalt-text">&lt;/Page&gt;</p>
+      {/* What gets built, in plain words */}
+      <div className="w-[56%] -rotate-2 rounded-[16px] border border-line-strong bg-bg p-4 text-[13px] font-semibold leading-[1.4] text-fg shadow-2xl sm:p-5 sm:text-[14px]">
+        {["Opens fast on phones", "Easy to call or WhatsApp", "Ready for Google", "Easy to update"].map((item) => (
+          <p key={item} className="flex items-start gap-2 py-1">
+            <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            {item}
+          </p>
+        ))}
       </div>
 
       {/* Live phone frame */}
@@ -188,7 +184,7 @@ function BuildStage() {
         </div>
         <div className="h-6 rounded-[7px] bg-surface-elevated" />
         <div className="h-7 rounded-full bg-fg text-center font-mono text-[12px] font-bold leading-7 text-bg uppercase">
-          Tap CTA
+          Call now
         </div>
       </div>
     </div>

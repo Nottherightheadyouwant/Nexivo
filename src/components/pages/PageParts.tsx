@@ -167,7 +167,7 @@ export function CtaBand({ title, text, message }: { title: string; text: string;
       <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-fg-muted">{text}</p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <WhatsAppButton message={message} />
-        <GhostLink href="/#estimator">Get a free estimate</GhostLink>
+        <GhostLink href="/pricing#estimate">Get a free estimate</GhostLink>
       </div>
       <p className="mt-5 text-[13px] text-fg-subtle">{SITE.hoursDisplay}</p>
     </section>

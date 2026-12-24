@@ -181,7 +181,7 @@ export function StatementBand() {
     <section
       ref={ref}
       aria-label="Studio approach"
-      className="relative -mt-6 overflow-x-clip bg-fg py-20 text-bg md:py-28"
+      className="relative -mt-6 overflow-x-clip bg-fg py-16 text-bg md:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         {/* Drifting top pills — updated to India · UK */}

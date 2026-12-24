@@ -55,6 +55,32 @@ html {
   }
 }
 
+/* Jump links: one place that decides where a section lands, just below the floating header */
+section[id],
+#estimate {
+  scroll-margin-top: -58px;
+}
+
+@media (min-width: 768px) {
+  section[id],
+  #estimate {
+    scroll-margin-top: -64px;
+  }
+}
+
+/* Journey: the scroll distance is real page height, so nothing shifts after load */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .journey-track {
+    height: calc(100svh + 1500px);
+  }
+
+  .journey-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
 /* Remove mobile tap flash and 300ms feel on interactive controls */
 a,
 button,

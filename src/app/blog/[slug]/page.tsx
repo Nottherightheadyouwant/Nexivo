@@ -61,11 +61,11 @@ function Block({ block }: { block: PostBlock }) {
     case "heading": {
       const id = block.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       return block.level === 3 ? (
-        <h3 id={id} className="mt-9 scroll-mt-28 text-[21px] font-bold leading-[1.3] text-fg">
+        <h3 id={id} className="mt-9 scroll-mt-4 text-[21px] font-bold leading-[1.3] text-fg">
           <RichText text={block.text} />
         </h3>
       ) : (
-        <h2 id={id} className="mt-12 scroll-mt-28 font-display text-[clamp(1.6rem,3vw,2.1rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-fg">
+        <h2 id={id} className="mt-12 scroll-mt-4 font-display text-[clamp(1.6rem,3vw,2.1rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-fg">
           <RichText text={block.text} />
         </h2>
       );

@@ -13,7 +13,7 @@ export function Founders() {
     <section
       id="founders"
       aria-labelledby="founders-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-line bg-bg py-20 md:py-28"
+      className="relative overflow-x-clip border-t border-line bg-bg py-16 md:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -32,7 +32,7 @@ export function Founders() {
 
           <Link
             href="/book"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-2.5 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-surface px-5 py-2.5 font-mono text-[12px] font-bold tracking-[0.07em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
           >
             Book founder call
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
