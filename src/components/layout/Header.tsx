@@ -84,24 +84,36 @@ function ServicesMenu({ pathname }: { pathname: string }) {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
       }}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="services-menu"
-        onClick={() => {
-          if (open && Date.now() - hoverOpenedAt.current < 1000) {
-            hoverOpenedAt.current = 0;
-            return;
-          }
-          setOpen((v) => !v);
-        }}
-        className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-[0.07em] uppercase transition-colors ${
+      <div
+        className={`inline-flex items-center rounded-full transition-colors ${
           active || open ? "bg-surface-elevated text-accent" : "text-fg-muted hover:bg-surface-elevated hover:text-fg"
         }`}
       >
-        Services
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-      </button>
+        {/* The word goes to the Services page; hover or the arrow shows the menu */}
+        <Link
+          href="/services"
+          className="py-1.5 pl-3.5 pr-1 font-mono text-[12px] tracking-[0.07em] uppercase"
+        >
+          Services
+        </Link>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="services-menu"
+          aria-label={open ? "Hide services menu" : "Show services menu"}
+          onClick={() => {
+            if (Date.now() - hoverOpenedAt.current < 1000) {
+              hoverOpenedAt.current = 0;
+              setOpen(true);
+              return;
+            }
+            setOpen((v) => !v);
+          }}
+          className="flex h-8 items-center justify-center py-1.5 pl-0.5 pr-3"
+        >
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+      </div>
 
       <div
         id="services-menu"
