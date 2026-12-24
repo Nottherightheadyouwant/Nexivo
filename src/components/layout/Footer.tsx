@@ -8,6 +8,7 @@ import { NAV_LINKS, SITE, HERO } from "@/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
+import { TrustpilotWidget } from "./TrustpilotWidget";
 
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -88,6 +89,9 @@ export function Footer() {
                 className="h-auto w-[110px]"
               />
             </a>
+            <div className="mt-5 w-[240px] max-w-full">
+              <TrustpilotWidget />
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-3">
