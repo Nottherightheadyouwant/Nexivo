@@ -30,12 +30,12 @@ export function TrustpilotWidget() {
       />
       <div
         ref={ref}
-        className="trustpilot-widget"
+        className="trustpilot-widget w-full"
         data-locale="en-US"
         data-template-id="56278e9abfbbba0bdcd568bc"
         data-businessunit-id="6b2d5139a5702842b7ed5d97"
         data-style-height="52px"
-        data-style-width="240px"
+        data-style-width="100%"
         data-theme="dark"
       >
         <a

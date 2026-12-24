@@ -72,25 +72,33 @@ export function Footer() {
             <p className="mt-2 font-mono text-[12px] tracking-[0.05em] text-fg-subtle">
               {SITE.openingHours} · {SITE.responsePromise}
             </p>
-            <a
-              href="https://businessfirms.co/company/nexivo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-block"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://businessfirms.co/images/bfirms-certified.png"
-                alt="Studio Nexivo on BusinessFirms"
-                width={110}
-                height={121}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-[110px]"
-              />
-            </a>
-            <div className="mt-5 w-[240px] max-w-full">
-              <TrustpilotWidget />
+            <div className="mt-8">
+              <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-fg-subtle uppercase">
+                Find us on
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://businessfirms.co/company/nexivo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Studio Nexivo on BusinessFirms"
+                  className="inline-flex h-[72px] items-center rounded-2xl border border-line bg-surface px-3 transition-colors hover:border-accent"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://businessfirms.co/images/bfirms-certified.png"
+                    alt="Verified on BusinessFirms"
+                    width={52}
+                    height={57}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[57px] w-auto"
+                  />
+                </a>
+                <div className="flex h-[72px] w-[256px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface px-2 transition-colors hover:border-accent">
+                  <TrustpilotWidget />
+                </div>
+              </div>
             </div>
           </div>
 
