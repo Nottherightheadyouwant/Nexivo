@@ -1,5 +1,275 @@
 [
   {
+    "id": "post-1798193880090",
+    "title": "Google AI Mode SEO: How Local Businesses Can Get Found",
+    "slug": "google-ai-mode-seo-local-businesses",
+    "excerpt": "Google AI Mode now answers long, local questions in India. Here is what Google says about appearing in it, and five practical steps for clinics, salons, shops and local services.",
+    "category": "SEO",
+    "author": "Jay Parmar",
+    "authorRole": "Founder & Creative Director",
+    "authorAvatar": "/team/jay-parmar.webp",
+    "featuredImage": "/blog/google-ai-mode-seo-local-businesses.webp",
+    "featuredImageAlt": "Studio Nexivo blog cover titled Google AI Mode SEO: How Local Businesses Can Get Found, a guide to Google AI Mode SEO for small businesses in India",
+    "status": "published",
+    "featured": false,
+    "publishedAt": "2026-12-25T12:07:39.000Z",
+    "updatedAt": "2026-12-25T12:07:39.000Z",
+    "metaTitle": "Google AI Mode SEO for Local Businesses",
+    "metaDescription": "Google AI Mode SEO for local businesses in India: what Google says, how to update your Business Profile and website, and five steps to get found.",
+    "focusKeyword": "google ai mode seo",
+    "blocks": [
+      {
+        "id": "b-1",
+        "type": "text",
+        "text": "Search in India is changing. Ask Google a long question today, like \"pure veg restaurant near me with parking that's open late\", and you may get a written answer instead of a list of websites to visit. That answer comes from AI Mode, and getting your business included in it is what people now call Google AI Mode SEO. The good news for clinics, salons, shops and local service businesses is that the same basics that help you show up in Google Search and Maps also help you get into AI Mode."
+      },
+      {
+        "id": "b-2",
+        "type": "text",
+        "text": "This article explains what AI Mode is, what Google itself says about appearing in it, and the steps a small business in Ahmedabad, Pune or Kochi can take this month."
+      },
+      {
+        "id": "b-3",
+        "type": "heading",
+        "level": 2,
+        "text": "What is Google AI Mode, and why it matters in India"
+      },
+      {
+        "id": "b-4",
+        "type": "text",
+        "text": "AI Mode is a tab inside Google Search where you can ask questions and get answers in a conversation. You can also speak your question, or point your camera at something to show Google what you mean. AI Mode came to India in 2025, first in English and then in Hindi. In October 2025, Google added seven more languages (Bengali, Kannada, Malayalam, Marathi, Tamil, Telugu and Urdu) and started rolling out Search Live, which lets you search using your voice and camera, as explained on [Google's India blog](https://blog.google/intl/en-in/products/supercharging-search-for-india-new-languages-in-ai-mode-search-live-debuts/)."
+      },
+      {
+        "id": "b-5",
+        "type": "text",
+        "text": "Each time you ask AI Mode something, Google breaks your question into smaller parts and searches for each of them at the same time. Google calls this query fan-out. A question like \"good dermatologist in Satellite for acne with evening appointments\" becomes several searches about dermatologists, the area, the treatment and the timings. If your website and your business listing answer those smaller questions clearly, you stand a better chance of being part of the answer Google gives."
+      },
+      {
+        "id": "b-6",
+        "type": "text",
+        "text": "People are already searching this way. Reporting on Google's Year in Search 2026, [BestMediaInfo noted](https://bestmediainfo.com/mediainfo/mediainfo-digital/google-year-in-search-2026-india-ai-mode-searches-marketers-12910122) that AI Mode queries are on average about three times longer than traditional searches. Google India's list of AI Mode searches also included local requests such as \"pure veg restaurants near me\" and \"cafes for working with wifi\". These are exactly the kinds of questions people ask when they are looking for businesses like yours."
+      },
+      {
+        "id": "b-7",
+        "type": "heading",
+        "level": 3,
+        "text": "AI Mode and AI Overviews are not the same thing"
+      },
+      {
+        "id": "b-8",
+        "type": "text",
+        "text": "AI Overviews are the brief summaries that sometimes appear at the top of a normal results page. AI Mode is the separate, full conversation. Both are part of Google Search, so in most cases the work that helps your business in regular results helps in both."
+      },
+      {
+        "id": "b-9",
+        "type": "heading",
+        "level": 2,
+        "text": "What Google says about Google AI Mode SEO"
+      },
+      {
+        "id": "b-10",
+        "type": "text",
+        "text": "Before spending money on \"AI optimisation\", read what Google has to say on the subject. Its [guide to optimising for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) answers the question of whether SEO still matters with \"In short, yes!\", and says this kind of work is still SEO from Google's point of view."
+      },
+      {
+        "id": "b-11",
+        "type": "text",
+        "text": "Of the points in that guide, three matter most for a local business. First, a page has to be indexed and eligible to appear in Google Search with a snippet before it can be used in an AI answer. If Google can't crawl your site, AI Mode can't use it either. Second, you don't need special AI files, new markup or an llms.txt file to appear. Structured data is still useful for rich results, but Google says it isn't required for AI search. Third, Google says a Business Profile can help your products and services become visible in both AI responses and other search results."
+      },
+      {
+        "id": "b-12",
+        "type": "text",
+        "text": "Google also wants \"non-commodity content\": information that isn't simply the same as what every other page on the subject says. Site owners are also expected to keep their facts correct and current. For a small business, that means your real services, your real prices and timings, and the details only you know. It also means nobody can promise you a spot, because Google states plainly that indexing and serving are not guaranteed."
+      },
+      {
+        "id": "b-13",
+        "type": "heading",
+        "level": 2,
+        "text": "Step 1: Make your Google Business Profile complete and current"
+      },
+      {
+        "id": "b-14",
+        "type": "text",
+        "text": "For local questions, your **Google Business Profile** is the most direct way to give Google verified facts about your business. Start with categories. Choose the primary category that best describes your business, then add any other categories that genuinely apply. A physiotherapy clinic that also offers sports injury rehab should say so, because that is exactly the kind of detail a longer question will ask about."
+      },
+      {
+        "id": "b-15",
+        "type": "text",
+        "text": "Next, add your services or products with a short description and a price or price range in rupees wherever you can. Include your regular hours, and update them for festivals and holidays. Customers are not happy to find you closed on Diwali when your listing says you're open. Then look through the attributes Google offers for your category, such as parking, wheelchair access, home visits or online appointments, and select the ones that are true for you."
+      },
+      {
+        "id": "b-16",
+        "type": "text",
+        "text": "Add real photos of your shop front, interiors, team and work, and post updates when you add a new service or offer. If you work from home or visit clients at their place, see our guide on [creating a Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) to set one up without breaking Google's rules."
+      },
+      {
+        "id": "b-17",
+        "type": "heading",
+        "level": 2,
+        "text": "Step 2: Answer the long questions on your website"
+      },
+      {
+        "id": "b-18",
+        "type": "text",
+        "text": "Your Business Profile has limited space. Your website has much more room, and this is where you answer the detailed questions AI Mode breaks a search into. Give each main service its own page, and on that page explain who it is for, what's included, roughly what it costs, how long it takes and which areas you serve."
+      },
+      {
+        "id": "b-19",
+        "type": "text",
+        "text": "A salon page for keratin treatment, for example, should mention the price range, how long the appointment takes, roughly how long the results last and how to book. A clinic page should list the doctor's qualifications, consultation timings and whether patients can walk in without an appointment. Add a short FAQ to each page with the questions customers actually ask you on WhatsApp and on the phone."
+      },
+      {
+        "id": "b-20",
+        "type": "text",
+        "text": "A single page with just a phone number gives Google very little to work with. A proper [website with clear service pages](/services/website-development) is often the biggest single improvement a small business can make, for both normal search and AI answers."
+      },
+      {
+        "id": "b-21",
+        "type": "heading",
+        "level": 3,
+        "text": "Write the way your customers ask"
+      },
+      {
+        "id": "b-22",
+        "type": "text",
+        "text": "Think about the conditions people add to their searches: pure veg, open on Sunday, female doctor, parking available, near a metro station, home delivery. If any of these are true for you, put them in plain words on your website and in your listing. If your customers often talk to you in Hindi or Gujarati, a sentence or two or a short FAQ in that language can help too. Keep it natural and written for people first."
+      },
+      {
+        "id": "b-23",
+        "type": "heading",
+        "level": 2,
+        "text": "Step 3: Make sure Google can read your site"
+      },
+      {
+        "id": "b-24",
+        "type": "text",
+        "text": "None of the content above helps if Google cannot crawl and index it. These checks take about an hour:"
+      },
+      {
+        "id": "b-25",
+        "type": "list",
+        "style": "ordered",
+        "items": [
+          "Add your website to Google Search Console and verify that you own it.",
+          "Use the URL Inspection tool on your homepage and main service pages to confirm they are indexed.",
+          "Make sure none of your important pages carry a noindex tag or are blocked in your robots.txt file.",
+          "Check that prices, timings and menus are written as real text, not only inside images or PDFs.",
+          "Open your site on a mobile phone and confirm it loads properly and the WhatsApp or call button works.",
+          "Review the Performance report in Search Console every month to see which searches already show your site."
+        ]
+      },
+      {
+        "id": "b-26",
+        "type": "heading",
+        "level": 2,
+        "text": "Step 4: Build reviews that describe the details"
+      },
+      {
+        "id": "b-27",
+        "type": "text",
+        "text": "Reviews give Google something your own website can't: other people describing your business in their own words. When customers mention that the wait at your clinic is short, that your staff explain things in Gujarati or that parking is easy, those are exactly the kinds of details long AI Mode questions are about."
+      },
+      {
+        "id": "b-28",
+        "type": "text",
+        "text": "Ask customers for a review soon after their visit, while the experience is fresh. For most Indian businesses, a short WhatsApp message with your review link works well. You can suggest they mention what they came in for, but never write the review for them, and never offer discounts or freebies in exchange, because Google's review policies do not allow incentivised reviews. Reply to every review, good or bad, politely and by name."
+      },
+      {
+        "id": "b-29",
+        "type": "heading",
+        "level": 2,
+        "text": "Step 5: Keep your details the same everywhere"
+      },
+      {
+        "id": "b-30",
+        "type": "text",
+        "text": "Make sure your business name, address, phone number and hours are the same everywhere they appear: your website, Business Profile, Instagram bio, WhatsApp Business profile and directories such as Justdial. When these details don't match, customers get confused and Google has a harder time knowing which version is correct."
+      },
+      {
+        "id": "b-31",
+        "type": "text",
+        "text": "Set a reminder every three months to check them all. Our post on [local SEO tactics for Google Maps ranking](/blog/top-local-seo-tactics-google-maps-ranking) has more suggestions along these lines."
+      },
+      {
+        "id": "b-32",
+        "type": "heading",
+        "level": 2,
+        "text": "What to do this month"
+      },
+      {
+        "id": "b-33",
+        "type": "text",
+        "text": "First, complete your Business Profile. Then add one detailed service page at a time to your website and check that Google can index it. Ask your next ten happy customers to leave a review. These steps help in Maps, in normal results and in AI Mode at the same time."
+      },
+      {
+        "id": "b-34",
+        "type": "text",
+        "text": "If you'd rather not do this yourself, our [SEO and Google Maps service](/services/seo) covers Business Profile management, service pages and monthly checks for small businesses across India. You can see the current founding offer prices on our [pricing page](/pricing), or send us a message on WhatsApp through the [contact page](/contact) to talk it through."
+      },
+      {
+        "id": "b-35",
+        "type": "heading",
+        "level": 2,
+        "text": "Frequently asked questions"
+      },
+      {
+        "id": "b-36",
+        "type": "heading",
+        "level": 3,
+        "text": "What is Google AI Mode SEO?"
+      },
+      {
+        "id": "b-37",
+        "type": "text",
+        "text": "It means making your business easy for Google to understand and trust, so it can be mentioned in AI Mode answers. Google says this is still SEO: crawlable pages, helpful and accurate content, and a complete Business Profile."
+      },
+      {
+        "id": "b-38",
+        "type": "heading",
+        "level": 3,
+        "text": "Do I need special code or an llms.txt file to appear in Google AI Mode?"
+      },
+      {
+        "id": "b-39",
+        "type": "text",
+        "text": "No. Google's guide says you do not need new machine-readable files, AI text files or special markup to appear in its AI features. An llms.txt file will neither help nor harm you in Google Search."
+      },
+      {
+        "id": "b-40",
+        "type": "heading",
+        "level": 3,
+        "text": "Does my Google Business Profile affect AI Mode?"
+      },
+      {
+        "id": "b-41",
+        "type": "text",
+        "text": "Google says a Business Profile can help your products and services become visible in AI responses as well as other search results. Keeping categories, services, hours and photos complete and current is one of the most useful things a local business can do."
+      },
+      {
+        "id": "b-42",
+        "type": "heading",
+        "level": 3,
+        "text": "Is Google AI Mode available in Hindi and other Indian languages?"
+      },
+      {
+        "id": "b-43",
+        "type": "text",
+        "text": "Yes. Google's India blog says AI Mode added Bengali, Kannada, Malayalam, Marathi, Tamil, Telugu and Urdu in October 2025, alongside English and Hindi. People can also search by voice and with their camera."
+      },
+      {
+        "id": "b-44",
+        "type": "heading",
+        "level": 3,
+        "text": "Can anyone guarantee my business will appear in AI Mode?"
+      },
+      {
+        "id": "b-45",
+        "type": "text",
+        "text": "No. Google says indexing and serving are not guaranteed, so be careful of anyone who promises a fixed position. What you can control is how complete, accurate and helpful your listing and website are."
+      }
+    ]
+  },
+  {
     "id": "post-1797934827061",
     "title": "WhatsApp Business AI: A Setup Guide for Small Businesses",
     "slug": "whatsapp-business-ai-setup-guide",
@@ -734,7 +1004,7 @@
     "status": "published",
     "featured": false,
     "publishedAt": "2026-09-18T14:30:00.000Z",
-    "updatedAt": "2026-12-20T12:59:48.000Z",
+    "updatedAt": "2026-12-25T12:07:39.000Z",
     "metaTitle": "5 Local SEO Tactics for Google Maps",
     "metaDescription": "Five practical local SEO tactics for Indian businesses: Google Business Profile categories, reviews, NAP consistency and schema for Google Maps.",
     "focusKeyword": "rank top 3 google maps local seo strategy",
@@ -819,7 +1089,7 @@
       {
         "id": "b-33",
         "type": "text",
-        "text": "Local SEO is not a one time setup. Keep your profile complete, collect genuine reviews and keep your details consistent, and your business has the best chance of showing up when nearby customers search. Want help? Our [local SEO service](/services/seo) covers all five tactics for ₹9,999 a month."
+        "text": "Local SEO is not a one time setup. Keep your profile complete, collect genuine reviews and keep your details consistent, and your business has the best chance of showing up when nearby customers search. Google's newer AI Mode answers rely on the same basics, as our guide to [Google AI Mode SEO for local businesses](/blog/google-ai-mode-seo-local-businesses) explains. Want help? Our [local SEO service](/services/seo) covers all five tactics for ₹9,999 a month."
       },
       {
         "id": "b-34",
