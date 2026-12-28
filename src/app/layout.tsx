@@ -60,7 +60,10 @@ export const metadata: Metadata = {
     "affordable business website India",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
-  verification: { google: SITE.googleSiteVerification },
+  verification: {
+    google: SITE.googleSiteVerification,
+    other: { "facebook-domain-verification": SITE.facebookDomainVerification },
+  },
   creator: SITE.name,
   publisher: SITE.name,
   robots: {

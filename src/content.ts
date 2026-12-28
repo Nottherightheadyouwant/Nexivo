@@ -42,6 +42,8 @@ export const SITE = {
   remoteNote: "We work remotely, with founders in India and the UK",
   // Google Search Console verification: never remove, or the property loses access
   googleSiteVerification: "hlSMwYjssYtebRyNofidgcSSmDvGKe9-UN9i2HJmigk",
+  // Meta Business domain verification: never remove, or the domain loses its verified status
+  facebookDomainVerification: "pcy46dthn8puzvqxy43gfgngjglk1n",
   // Google Tag Manager container. GA4 (G-0CZB6VMWHG) fires inside it, so it is NOT loaded separately.
   gtmId: "GTM-N64DNR9D",
   productionHosts: ["studionexivo.com", "www.studionexivo.com"],
