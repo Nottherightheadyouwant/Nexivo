@@ -415,7 +415,7 @@ export const WORK = [
     name: "Patttal Cafe",
     category: "South Indian cafe website",
     summary:
-      "A warm, mobile-first website for a South Indian cafe in Navrangpura, Ahmedabad, with the menu, live opening hours, directions, and one-tap Swiggy ordering and table booking.",
+      "A warm, mobile-first website for a South Indian cafe in Navrangpura, Ahmedabad, with the menu, live hours and one-tap Swiggy ordering. Built with the owner from first draft to launch, with his suggestions in the final version.",
     image: "/images/work/patttal-cafe.webp" as string,
     liveUrl: "https://www.patttal.com",
   },
