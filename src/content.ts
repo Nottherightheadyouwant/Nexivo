@@ -67,8 +67,8 @@ export const SITE = {
     linkedinUrl: "https://www.linkedin.com/company/studionexivo/" as string,
   },
   proof: {
-    // Matches the three projects in WORK below. Update both together.
-    projectsLaunched: "3" as string,
+    // Matches the projects in WORK below. Update both together.
+    projectsLaunched: "2" as string,
     projectsNote: "Client projects, all shown in our work section",
     // TODO: Jay to confirm real Google rating & review count once GBP reviews exist
     googleRating: "" as string,
@@ -171,8 +171,7 @@ export const HERO = {
 
 export const PROOF_STRIP = [
   { name: "Reel Crafterr", type: "Cinematic videography platform" },
-  { name: "Shri Radhey Book Depot", type: "Online store & stock ledger" },
-  { name: "Nails By Shalvi", type: "Studio booking site" },
+  { name: "Patttal Cafe", type: "South Indian cafe website" },
 ] as const;
 
 export type ServiceItem = {
@@ -412,24 +411,13 @@ export const WORK = [
     liveUrl: "https://www.reelcrafterr.in",
   },
   {
-    slug: "shri-radhey-book-depot",
-    name: "Shri Radhey Book Depot",
-    category: "E-commerce store with stock ledger",
+    slug: "patttal-cafe",
+    name: "Patttal Cafe",
+    category: "South Indian cafe website",
     summary:
-      "Fast online bookstore catalogue paired with a stock ledger to keep inventory and retail orders organised.",
-    image: "/images/work/shri-radhey-book-depot.webp" as string,
-    // Private client system, no public link
-    liveUrl: "" as string,
-  },
-  {
-    slug: "nails-by-shalvi",
-    name: "Nails By Shalvi",
-    category: "Studio booking site",
-    summary:
-      "A mobile-first booking website with direct WhatsApp slot booking built for a nail studio.",
-    image: "/images/work/nails-by-shalvi.webp" as string,
-    // No public link until the site is on its own domain. Add that address here.
-    liveUrl: "" as string,
+      "A warm, mobile-first website for a South Indian cafe in Navrangpura, Ahmedabad, with the menu, live opening hours, directions, and one-tap Swiggy ordering and table booking.",
+    image: "/images/work/patttal-cafe.webp" as string,
+    liveUrl: "https://www.patttal.com",
   },
 ] as const;
 

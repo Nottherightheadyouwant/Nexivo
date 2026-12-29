@@ -104,7 +104,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
             }`}
         >
           <span>{project.category}</span>
-          <span className="text-accent">0{index + 1} / 03</span>
+          <span className="text-accent">0{index + 1} / 0{WORK.length}</span>
         </div>
       </div>
 
@@ -191,12 +191,12 @@ export function Work() {
           </Reveal>
 
           <p className="max-w-[36ch] font-mono text-[12px] leading-[1.6] text-fg-muted">
-            Three client projects across videography, retail
-            inventory, and studio bookings. 
+            Two live client websites: a videography platform and a South
+            Indian cafe.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6">
           {WORK.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.08} className="h-full">
               <WorkCard project={project} index={index} />
