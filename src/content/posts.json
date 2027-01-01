@@ -1,5 +1,297 @@
 [
   {
+    "id": "post-1798799064202",
+    "title": "Website Design Cost in India 2027: A Small Business Guide",
+    "slug": "website-design-cost-in-india",
+    "excerpt": "What website design really costs in India in 2027 for clinics, salons, shops and local businesses, the yearly costs quotes leave out, and how to compare quotes before you pay.",
+    "category": "Website Development",
+    "author": "Jay Parmar",
+    "authorRole": "Founder & Creative Director",
+    "authorAvatar": "/team/jay-parmar.webp",
+    "featuredImage": "/blog/website-design-cost-in-india.webp",
+    "featuredImageAlt": "Studio Nexivo blog cover titled Website Design Cost in India 2027, a guide to website design cost in India for small businesses",
+    "status": "published",
+    "featured": false,
+    "publishedAt": "2027-01-01T15:40:33.000Z",
+    "updatedAt": "2027-01-01T15:40:33.000Z",
+    "metaTitle": "Website Design Cost in India (2027 Guide)",
+    "metaDescription": "Website design cost in India for 2027: what clinics, salons and shops really pay, the yearly costs quotes leave out, and how to compare website quotes.",
+    "focusKeyword": "website design cost in india",
+    "blocks": [
+      {
+        "id": "b-1",
+        "type": "text",
+        "text": "Ask three web designers in your city what a website costs and you're likely to hear three very different answers: ₹5,000, ₹40,000 or \"it depends\". Any of them could be honest. Website design cost in India varies this much because \"website\" covers everything from a one-page profile for a salon to an online store with hundreds of products."
+      },
+      {
+        "id": "b-2",
+        "type": "text",
+        "text": "This guide is for clinic owners, shopkeepers, salon owners and local service businesses thinking about a website in 2027. It covers what affects the price, the yearly costs that quotes often leave out, what a local business website really needs, and how to compare the quotes you get so you only pay for what matters."
+      },
+      {
+        "id": "b-3",
+        "type": "heading",
+        "level": 2,
+        "text": "What website design cost in India really depends on"
+      },
+      {
+        "id": "b-4",
+        "type": "text",
+        "text": "Three things decide most of the price."
+      },
+      {
+        "id": "b-5",
+        "type": "heading",
+        "level": 3,
+        "text": "How many pages, and what they have to do"
+      },
+      {
+        "id": "b-6",
+        "type": "text",
+        "text": "A five-page site with Home, About, Services, Gallery and Contact is a much smaller job than one that takes online bookings, shows a product catalogue or has a customer login. Pages that only display information are quick to build. Anything that handles bookings, payments or orders needs more design work and more testing, so it costs more."
+      },
+      {
+        "id": "b-7",
+        "type": "heading",
+        "level": 3,
+        "text": "Template or custom design"
+      },
+      {
+        "id": "b-8",
+        "type": "text",
+        "text": "A lightly edited template is the cheapest way to start, and for some businesses it's enough. The downside is that your site ends up looking like hundreds of others, and it's often slowed down by features you'll never use. A design made for your business costs more up front, but you get a clear layout, your own branding and pages planned around what your customers actually need to do."
+      },
+      {
+        "id": "b-9",
+        "type": "heading",
+        "level": 3,
+        "text": "Who builds it"
+      },
+      {
+        "id": "b-10",
+        "type": "text",
+        "text": "You have three options: build it yourself with a website builder, hire a freelancer, or hire an agency or small studio. Doing it yourself costs the least money but takes the most time. Freelancers usually charge less than agencies, though the quality of their work and their support after launch vary a lot. An agency or studio costs more, and for that you should get a set process, a written scope and someone who picks up the phone after launch."
+      },
+      {
+        "id": "b-11",
+        "type": "heading",
+        "level": 2,
+        "text": "Typical website cost in India for small businesses"
+      },
+      {
+        "id": "b-12",
+        "type": "text",
+        "text": "Published price guides give wide ranges. [Hostinger's India website cost guide](https://www.hostinger.com/in/tutorials/website-cost), for example, puts a small business website of 5 to 15 pages at ₹10,000 to ₹80,000, and an ecommerce website at ₹1,50,000 to ₹4,00,000 or more when an agency builds it. These are broad market figures, not a rate card, but they explain why one quote can be eight times another."
+      },
+      {
+        "id": "b-13",
+        "type": "heading",
+        "level": 3,
+        "text": "A simple business website"
+      },
+      {
+        "id": "b-14",
+        "type": "text",
+        "text": "Most clinics, salons, coaching classes and local service businesses need a fast, mobile-friendly site of five to ten pages. It should show your services, your prices or a price range, photos, reviews and a map, and make it easy to call or WhatsApp you. This is the most common kind of project and the one where prices vary the most, because the same brief can be met with a ₹3,000 template or a carefully planned custom design."
+      },
+      {
+        "id": "b-15",
+        "type": "heading",
+        "level": 3,
+        "text": "An online store"
+      },
+      {
+        "id": "b-16",
+        "type": "text",
+        "text": "Ecommerce website cost in India is higher because the site has to handle products, stock, a cart, payments, delivery charges and order emails. If you only sell a handful of products, you may not need a full store on day one. For many D2C brands and home businesses, a product page with an \"order on WhatsApp\" button is a sensible first step."
+      },
+      {
+        "id": "b-17",
+        "type": "heading",
+        "level": 3,
+        "text": "A redesign"
+      },
+      {
+        "id": "b-18",
+        "type": "text",
+        "text": "If your current site looks dated, loads slowly or is hard to update, a redesign usually costs less than starting from scratch, because your content, domain and some photos already exist. Ask the designer to keep your old page addresses or redirect them, so you don't lose the Google visibility you've already built."
+      },
+      {
+        "id": "b-19",
+        "type": "heading",
+        "level": 2,
+        "text": "The yearly costs that quotes often leave out"
+      },
+      {
+        "id": "b-20",
+        "type": "text",
+        "text": "The build price is paid once. A website also has running costs every year, and these are what surprise most business owners in year two. The same [Hostinger guide](https://www.hostinger.com/in/tutorials/website-cost) lists a domain at ₹500 to ₹1,500 a year and shared hosting at ₹2,000 to ₹5,000 a year. Watch out for introductory prices as well: a domain or hosting plan that's cheap in the first year often renews at a much higher rate."
+      },
+      {
+        "id": "b-21",
+        "type": "text",
+        "text": "Then there's maintenance. At some point someone has to update plugins, renew the security (SSL) certificate, fix a broken form and change your prices or timings when they change. Some designers include a few months of support, some sell an annual maintenance contract (AMC), and others charge for each change. Find out which one applies before you sign anything."
+      },
+      {
+        "id": "b-22",
+        "type": "text",
+        "text": "Also check whether the quote includes GST. Two quotes that look almost the same can end up quite different once tax is added, so always compare the final amount you'll actually pay."
+      },
+      {
+        "id": "b-23",
+        "type": "heading",
+        "level": 2,
+        "text": "What a local business website actually needs"
+      },
+      {
+        "id": "b-24",
+        "type": "text",
+        "text": "A lot of money goes on features that look impressive in a demo and do nothing for a local business. For a clinic, salon or shop, the website has a few simple jobs: show up when people search, load quickly on a phone, answer the basic questions and make it easy to get in touch."
+      },
+      {
+        "id": "b-25",
+        "type": "text",
+        "text": "That means a click-to-call button and a WhatsApp button on every page, because many customers would rather message a local business than fill in a form. Our [WhatsApp Business AI setup guide](/blog/whatsapp-business-ai-setup-guide) shows how to handle those chats well. It also means your address, opening hours and map should match your Google Business Profile exactly, since the website and the profile support each other. If you haven't set up a profile yet, our guide on [how to create a Google Business Profile without an office](/blog/how-to-create-google-business-profile-without-office) walks you through it."
+      },
+      {
+        "id": "b-26",
+        "type": "text",
+        "text": "Your content needs to be honest and useful too. Google's [guidance on core updates](https://developers.google.com/search/updates/core-updates) tells site owners to focus on content that's \"helpful, reliable, and people first\", and Google's December 2026 core update [finished rolling out on 18 December 2026](https://www.seroundtable.com/google-december-2026-core-update-done-42784.html). For a small business, that simply means real service details, real photos and real answers to the questions customers ask you every day, not copied filler text."
+      },
+      {
+        "id": "b-27",
+        "type": "text",
+        "text": "Speed matters just as much. Many of your visitors will be on a phone using mobile data, and if a heavy site takes too long to load, they'll leave before they even see your phone number. Ask any designer how they keep the site fast and whether they build it mobile-first."
+      },
+      {
+        "id": "b-28",
+        "type": "heading",
+        "level": 2,
+        "text": "How to work out your first-year website budget"
+      },
+      {
+        "id": "b-29",
+        "type": "text",
+        "text": "Follow these steps and you'll have a realistic figure before you speak to anyone."
+      },
+      {
+        "id": "b-30",
+        "type": "list",
+        "items": [
+          "Write down the pages you need and the one action you want visitors to take, such as calling, booking or ordering on WhatsApp.",
+          "Decide whether you need any special features, like online payments, appointment booking or a product catalogue. Each one adds to the cost.",
+          "Get a one-time build price for that scope from two or three designers.",
+          "Add the yearly running costs: domain, hosting and maintenance. Ask for renewal prices, not just first-year prices.",
+          "Add the cost of getting found, such as local SEO or a small ads budget, if you want the site to bring in enquiries from day one."
+        ],
+        "style": "ordered"
+      },
+      {
+        "id": "b-31",
+        "type": "text",
+        "text": "Steps three to five add up to your real first-year cost, which is usually higher than the headline build price."
+      },
+      {
+        "id": "b-32",
+        "type": "heading",
+        "level": 2,
+        "text": "How to compare website quotes"
+      },
+      {
+        "id": "b-33",
+        "type": "text",
+        "text": "The price on its own tells you very little. Start by checking that every quote covers the same scope: the same number of pages, the same features and the same content work. If one designer expects you to write all the text and supply every photo while another includes that, you're not comparing like with like."
+      },
+      {
+        "id": "b-34",
+        "type": "text",
+        "text": "Next, ask who owns what after launch. You should own your domain, registered in your name, and be able to get your website files and logins if you ever switch designers. Ask how long the build will take, how many rounds of changes are included and who fixes things if something breaks after launch."
+      },
+      {
+        "id": "b-35",
+        "type": "text",
+        "text": "Read the payment terms carefully as well. Be wary of anyone who wants most of the money up front, before you've seen a single design. A fair structure ties payments to progress: a small advance to start, a payment once you approve the design, and the balance when the site goes live. Finally, look at sites the designer has already built, open them on your phone and see how quickly they load."
+      },
+      {
+        "id": "b-36",
+        "type": "heading",
+        "level": 2,
+        "text": "What Studio Nexivo charges"
+      },
+      {
+        "id": "b-37",
+        "type": "text",
+        "text": "We're a small studio in Ahmedabad, and our prices are published openly on our [pricing page](/pricing). Right now we're running a founding offer for our first five clients, in exchange for a testimonial: **Starter websites at ₹8,999, Standard websites at ₹13,999 and ecommerce websites at ₹24,999**, with redesigns from ₹9,999. A site typically takes 10 to 21 days, and we don't charge GST."
+      },
+      {
+        "id": "b-38",
+        "type": "text",
+        "text": "You pay as the work progresses. You start with a ₹999 token, pay ₹3,000 once you approve the homepage design, and pay the balance on launch day. You can read more about how we build sites on our [website development service page](/services/website-development), and if you also want the site to show up on Google Maps and in search results, see our [SEO and Google Maps service](/services/seo). To talk through your project, [get in touch](/contact) or WhatsApp us on +91 97244 70737, Monday to Saturday, 10 AM to 7 PM."
+      },
+      {
+        "id": "b-39",
+        "type": "heading",
+        "level": 2,
+        "text": "Frequently asked questions"
+      },
+      {
+        "id": "b-40",
+        "type": "heading",
+        "level": 3,
+        "text": "How much does a website cost in India for a small business?"
+      },
+      {
+        "id": "b-41",
+        "type": "text",
+        "text": "It depends on the number of pages, the features and who builds it. Broad market guides such as [Hostinger's](https://www.hostinger.com/in/tutorials/website-cost) put a 5 to 15 page small business site anywhere between ₹10,000 and ₹80,000. A simple site for a clinic, salon or shop usually sits towards the lower end, because it needs clear information and easy ways to contact you rather than complex features."
+      },
+      {
+        "id": "b-42",
+        "type": "heading",
+        "level": 3,
+        "text": "Is maintenance included in the website design cost?"
+      },
+      {
+        "id": "b-43",
+        "type": "text",
+        "text": "Not always. Some designers include a short support period, while others sell an annual maintenance contract or bill each change separately. Get this in writing, along with the renewal prices for your domain and hosting, so there are no surprises in year two."
+      },
+      {
+        "id": "b-44",
+        "type": "heading",
+        "level": 3,
+        "text": "Is a freelancer cheaper than an agency?"
+      },
+      {
+        "id": "b-45",
+        "type": "text",
+        "text": "Usually, yes, at least for the build itself. The difference shows up in process and support. A good freelancer can do excellent work, but make sure you'll still be able to reach them after launch, and that you own your domain and files whoever builds the site."
+      },
+      {
+        "id": "b-46",
+        "type": "heading",
+        "level": 3,
+        "text": "How long does it take to build a website in India?"
+      },
+      {
+        "id": "b-47",
+        "type": "text",
+        "text": "A simple business website typically takes one to three weeks once the content is ready. Online stores and sites with booking or payments take longer. More often than not, the biggest hold-up is waiting for text and photos, so gather those early."
+      },
+      {
+        "id": "b-48",
+        "type": "heading",
+        "level": 3,
+        "text": "Do I need a website if I already have a Google Business Profile?"
+      },
+      {
+        "id": "b-49",
+        "type": "text",
+        "text": "Your profile helps people find you on Google Maps, but it gives you limited space and limited control. A website lets you explain your services properly, show prices and photos, build trust and rank for more searches. It supports your profile rather than replacing it."
+      }
+    ]
+  },
+  {
     "id": "post-1798539711658",
     "title": "Republic Day Marketing Ideas for Small Businesses in 2027",
     "slug": "republic-day-marketing-ideas-small-business",
@@ -1109,7 +1401,7 @@
     "status": "published",
     "featured": true,
     "publishedAt": "2026-09-22T10:00:00.000Z",
-    "updatedAt": "2026-12-20T12:59:48.000Z",
+    "updatedAt": "2027-01-01T15:40:33.000Z",
     "metaTitle": "React vs WordPress: Which Is Faster?",
     "metaDescription": "Compare custom React websites with WordPress on speed, Core Web Vitals, security and editing, and see which suits a small business in India.",
     "focusKeyword": "React vs WordPress website speed performance",
@@ -1248,7 +1540,7 @@
       {
         "id": "b-24",
         "type": "text",
-        "text": "With our founding offer, Starter websites are ₹8,999 and Standard websites are ₹13,999. Typical delivery is 10–21 days, and you can start with a ₹999 token. You can see what each includes on our [pricing page](/pricing) or read more about our [website development](/services/website-development) service."
+        "text": "With our founding offer, Starter websites are ₹8,999 and Standard websites are ₹13,999. Typical delivery is 10–21 days, and you can start with a ₹999 token. You can see what each includes on our [pricing page](/pricing) or read more about our [website development](/services/website-development) service. If you're comparing quotes from other designers too, our [guide to website design cost in India](/blog/website-design-cost-in-india) explains typical prices and the yearly costs to plan for."
       }
     ]
   },
